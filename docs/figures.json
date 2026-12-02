@@ -1218,7 +1218,63 @@
       "fulltext_hash": "fa39a695a2f88fa2b82347031cd4e44b016e03423e89b4347b991c949f36aafe",
       "extraction": "original-figure",
       "figure_id": "S3.F2"
+    },
+    "arxiv:2611.40295": {
+      "asset": "assets/figures/2611.40295-3368359e3fd9.webp",
+      "sha256": "3368359e3fd95c53c7477f3595f4cff791e0881aa0bf01940a9ea5c7e3391208",
+      "width": 1218,
+      "height": 383,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "顺着图看 VLT 如何先解释源/目标轨迹，再将不同层的提示隐藏状态耦合给视频生成器。",
+      "source_url": "https://arxiv.org/html/2611.40295#S3.F2",
+      "source_hash": "765b0e22524686624fccddad0f9c270bf0283a6a02567511a470b7615762b865",
+      "fulltext_hash": "b166695eb03c27b49160e17b1f390871dd693cdf22b221972868fb67a01b1551",
+      "extraction": "original-figure",
+      "figure_id": "S3.F2"
+    },
+    "arxiv:2611.41643": {
+      "asset": "assets/figures/2611.41643-3ed84adb846d.webp",
+      "sha256": "3ed84adb846d0b43555dd98fe288ca7f794a627013d5b863a669d5ea5712ad2a",
+      "width": 2039,
+      "height": 705,
+      "label": "Figure 1",
+      "kind": "方法框架图",
+      "reading_tip": "先看稠密教师轨迹怎样训练稀疏命令先验，再看可微世界模型如何把闭环奖励梯度送回流策略。",
+      "source_url": "https://arxiv.org/html/2611.41643#S3.F1",
+      "source_hash": "26ff2bf3a306c6719d43bc232faea89375c81a87dfd106948c48531ed29b7113",
+      "fulltext_hash": "53d6192e776bb440ac94a6f728ea02ea0152a6caacc9a1daa32cb54f3fb7e9cf",
+      "extraction": "original-figure",
+      "figure_id": "S3.F1"
+    },
+    "arxiv:2611.41760": {
+      "asset": "assets/figures/2611.41760-b54820fad353.webp",
+      "sha256": "b54820fad353c3548d8e8d3c5fe5a0e62afd97746e241ffc4ee8bd256f5c22ba",
+      "width": 828,
+      "height": 363,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "重点对照源视角与目标视角下同一人体网格的规范法线渲染，理解相机轨迹如何变成相对主体的可见几何条件。",
+      "source_url": "https://arxiv.org/html/2611.41760#S0.F2",
+      "source_hash": "3ae47dfb8e2ab7e84321ed2f71add717285241162edd1665b4d9a4aef94f2428",
+      "fulltext_hash": "b7dd5e2990cc34311c9cf195cda38a54ae2f68fc6cd096cf7509afba3079bd94",
+      "extraction": "original-figure",
+      "figure_id": "S0.F2"
+    },
+    "arxiv:2611.41909": {
+      "asset": "assets/figures/2611.41909-fe7be9ff2e12.webp",
+      "sha256": "fe7be9ff2e1257935311fdba4dcbf00c01dde02760cec9a3493b6dc70ca31a4e",
+      "width": 2045,
+      "height": 943,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "沿并行两路阅读：上方规划器怎样把新指令转成事件语义，下方渲染器怎样用语义检索旧缓存并生成当前片段。",
+      "source_url": "https://arxiv.org/html/2611.41909#S1.F2",
+      "source_hash": "6c1668970b45f17cbed217de346ba68532910a318bf51b73154616a50630618d",
+      "fulltext_hash": "08b2fc31448afb91cd2262570fb05509a8c00271c0a87a35f8450bd249186ea3",
+      "extraction": "original-figure",
+      "figure_id": "S1.F2"
     }
   },
-  "revision": "df079afc0194cb01aeb0"
+  "revision": "539fc2d368b343827427"
 }
