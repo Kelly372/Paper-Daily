@@ -1,0 +1,1511 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-04",
+  "target_date": "2026-12-03",
+  "window": {
+    "from": "2026-12-01",
+    "to": "2026-12-03",
+    "timezone": "Asia/Shanghai"
+  },
+  "generated_at": "2026-12-04T08:18:07.865Z",
+  "retrieved_at": "2026-12-04T02:28:27.479Z",
+  "sources": [
+    {
+      "source": "arXiv",
+      "status": "truncated",
+      "count": 1500,
+      "total": 1966,
+      "error": null,
+      "coverage": "2026-12-01 至 2026-12-03（Asia/Shanghai；API UTC 提交时间窗口 202611301600–202612041559；不等同于公告日）"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-03",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-03"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-02",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-02"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-01",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-01"
+    },
+    {
+      "source": "Hugging Face",
+      "status": "browser_assisted",
+      "count": 2,
+      "url": "https://huggingface.co/papers/date/2026-12-03",
+      "date": "2026-12-03",
+      "retrieved_at": "2026-12-04T03:26:40.744Z",
+      "coverage": "浏览可见的 Dec 3 Daily Papers 列表；手工核对 DriveBlox 与 Synchro 的论文页/元数据后补录；非完整 API 覆盖。"
+    },
+    {
+      "source": "Hugging Face",
+      "status": "browser_assisted",
+      "count": 1,
+      "url": "https://huggingface.co/papers/date/2026-12-02",
+      "date": "2026-12-02",
+      "retrieved_at": "2026-12-04T03:26:40.744Z",
+      "coverage": "浏览可见的 Dec 2 Daily Papers 列表；手工核对 DominoPlanner arXiv 元数据与摘要；非完整 API 覆盖。"
+    },
+    {
+      "source": "机器之心",
+      "status": "browser_assisted",
+      "count": 0,
+      "url": "https://www.jiqizhixin.com/articles",
+      "date": "2026-12-04",
+      "retrieved_at": "2026-12-04T03:26:40.744Z",
+      "coverage": "检查公开文章库入口及 dated search；可访问结果指向 Pro 登录页，无可验证的相关公开论文原文/文章可补录，不代表公众号全面覆盖。"
+    }
+  ],
+  "candidates_count": 1500,
+  "analysed_count": 24,
+  "quality_threshold": 70,
+  "papers": [
+    {
+      "key": "arxiv:2612.04959",
+      "arxiv_id": "2612.04959",
+      "doi": "",
+      "title": "What to Cache for Consistent Autoregressive Video Generation",
+      "abstract": "In autoregressive video generation, the historical key-value (KV) cache is crucial for long-term visual consistency, yet GPU memory and real-time constraints require it to remain bounded. Between the initial sink and recent window lies middle KV, which spans most of the history during long rollouts yet remains poorly understood, and is typically discarded or selected using online attention or similarity. Through extensive empirical analysis across diverse video generation backbones, we establish that retaining middle KV causally improves long-range consistency and reveal two key findings. (1) Attention to middle KV is broadly distributed rather than concentrated on specific historical frames or prompt-transition boundaries. (2) Middle KV serves as a continuous visual reference whose cached errors also propagate to later frames, so selecting history by similarity to the latest generated state risks reinforcing accumulated visual drift. Based on these findings, we propose SedimentKV, a training-free, content-agnostic KV-cache policy. SedimentKV maintains a bounded KV cache online during unknown-length video rollouts, preserving broad coverage of middle history while favoring earlier visual references with less accumulated drift. Extensive image-to-video and text-to-video evaluations up to 240 seconds across diverse backbones show that SedimentKV consistently improves long-horizon visual consistency while preserving visual quality, motion smoothness, and instruction following.",
+      "authors": [
+        "Yishan Huang",
+        "Xiaoxi Liang",
+        "Haonan An",
+        "Jiasheng Zhang",
+        "Renlong Chen"
+      ],
+      "url": "https://arxiv.org/abs/2612.04959",
+      "published": "2026-12-03T04:27:14Z",
+      "topics": [
+        "流式生成",
+        "运动与运动控制",
+        "视频生成",
+        "大模型"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04959v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 93,
+        "priority_topics": [
+          "流式生成"
+        ],
+        "title_zh": "自回归视频生成中该缓存什么",
+        "abstract_zh": "自回归视频生成依赖历史 KV 缓存保持长程一致性，但显存和实时约束要求缓存有界。论文系统研究 sink、middle、recent 三段中的 middle KV，发现它对一致性有因果作用，其注意力分布广泛，且缓存错误会向后传播。作者据此提出免训练、与内容无关的 SedimentKV：在线维护有界的中段历史库，覆盖整个历史，同时偏向保留漂移较少的早期视觉参照。在多种骨干的文生视频和图生视频评测中，最长测试至 240 秒，一致性提高且画质、运动平滑度和指令遵循保持稳定。",
+        "reason": "把流式长视频缓存从按注意力或相似度挑帧，改为依据中段历史的因果作用设计；论文同时做了受控干预和跨骨干长时评测。",
+        "introduction_zh": "长视频逐块生成时，完整 KV 历史会持续增长，简单滑窗又会丢失早期身份和场景信息。本文聚焦常被忽略的 middle KV：它覆盖最长的历史，却缺少清晰的保留依据。作者先用干预实验确认它如何影响后续生成，再据此提出在线有界缓存策略，在未知长度视频中兼顾历史覆盖和低漂移参照。",
+        "method_takeaway": "作者把 middle KV 看作持续供后续帧对照的视觉参照，因此用全历史水库式覆盖加早期偏置来选缓存，而不追逐当下注意力或最新画面的相似度。",
+        "framework_zh": "自回归视频模型通常把历史分成开头锚点 sink、近期窗口 recent 和两者之间的 middle。以往常删掉 middle，或按注意力高低、与最新状态的相似度挑帧；但论文发现 middle 的注意力并不集中在少数帧上，它更像一条连续的视觉参照，而且被污染的历史会把身份或布局错误带到后续生成。于是，SedimentKV 不尝试猜某一帧未来是否重要，而是用水库采样让整段中间历史都持续有机会留存。每条历史状态分配带时间权重的随机优先级，缓存满时按优先级替换，从而既覆盖长时间跨度，又较常保留较早、累计漂移较少的参照。\n\n推理时 sink 和 recent 仍按原模型方式保留，只有 middle 受有界水库管理，因此不改生成器参数，也不依赖某个特定内容相似度函数。对用户持续修改提示词的长视频，这意味着模型可以保有早期角色和环境，同时仍吸收新近动作。该策略的核心不是更强的语义检索，而是让缓存有统计上的时间覆盖，再用较早参照降低错误反馈。作者还通过遮挡、身份替换等干预检验缓存对未来帧的影响，因此算法动机来自机制证据，而不只是缓存压缩后的分数。",
+        "pipeline": "sink/recent/middle 分区 → 中段历史因果干预 → 有界水库与早期时间权重 → 接入原自回归生成器",
+        "results": "在多种自回归视频骨干的 T2V、I2V 测试中，视频最长 240 秒；SedimentKV 提升主体/背景一致性，并保持画质、运动平滑度和指令遵循。论文还报告受控历史污染会传播到未来帧。",
+        "limitations": "分析性保留：缓存策略针对具有 KV 历史的自回归视频生成器，最长时长和骨干范围仍由实验设置界定；时间偏置是通用启发式，尚未证明对所有内容或下游任务都最优。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出 middle KV 的机制问题及 SedimentKV 的设计依据。"
+          },
+          {
+            "section": "S3",
+            "claim": "通过保留、注意力分布和污染干预测试 middle KV 的因果作用。"
+          },
+          {
+            "section": "S4",
+            "claim": "给出水库覆盖与早期存活加权两项策略。"
+          },
+          {
+            "section": "S5",
+            "claim": "比较长达 240 秒的 T2V、I2V 结果及缓存预算。"
+          }
+        ],
+        "fulltext_hash": "c33a7420392ab5403cba13f13b25bc8547dbd421a3561283bd12f82e9b6a47dd",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 103,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出 middle KV 的机制问题及 SedimentKV 的设计依据。",
+          "url": "https://arxiv.org/html/2612.04959v1#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "通过保留、注意力分布和污染干预测试 middle KV 的因果作用。",
+          "url": "https://arxiv.org/html/2612.04959v1#S3"
+        },
+        {
+          "section": "S4",
+          "claim": "给出水库覆盖与早期存活加权两项策略。",
+          "url": "https://arxiv.org/html/2612.04959v1#S4"
+        },
+        {
+          "section": "S5",
+          "claim": "比较长达 240 秒的 T2V、I2V 结果及缓存预算。",
+          "url": "https://arxiv.org/html/2612.04959v1#S5"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "key": "arxiv:2612.03175",
+      "arxiv_id": "2612.03175",
+      "doi": "",
+      "title": "Vistral: Streaming Egocentric Video Generation Grounded in Exocentric 3D",
+      "abstract": "Video generation models often synthesize visually plausible yet scene-inconsistent content, hallucinating unobserved regions from learned priors. Over long autoregressive roll-outs, these hallucinations compound and cause the generated video to drift away from the actual environment. A simultaneous third-person exocentric video provides an independent observation of the physical scene that can ground first-person egocentric generation in reality. However, bridging the extreme viewpoint gap between third- and first-person cameras while maintaining this grounding over long horizons remains challenging. We present Vistral, a reality-grounded streaming exo-to-ego video generator. Given an initial egocentric frame and a target camera trajectory, Vistral lifts the exocentric video into a cached 3D point cloud once and renders it into each target egocentric view chunk by chunk. These rendered observations are injected into the history pathway of a frozen autoregressive video diffusion model at the temporal positions of the frames being denoised. Because every chunk is re-rendered directly from the observed 3D scene rather than prior generated frames, the grounding signal does not depend on the generated history, reducing long-horizon drift. On Ego-Exo4D, Vistral achieves the best image fidelity (PSNR, SSIM, LPIPS and CLIP-I) on both seen and unseen clips. Over 30-second roll-outs, it reduces FID by 32.4% (from 102.3 to 69.2) relative to autoregressive EgoX and depth error by 31% relative to the strongest baseline, and, compared with the same Helios backbone without exocentric input, it reduces FID by 21% and 3D point-tracking error by 53%. With the exocentric geometry cached, it generates a 30-second clip in 1.7 minutes on a single H100 GPU.",
+      "authors": [
+        "Yunyi Chen",
+        "Yang Gao",
+        "Wuyang Li",
+        "Yu-Cheng Chou",
+        "Xingrui Wang",
+        "Jiahao Wang",
+        "Jinghao Zheng",
+        "Shengze Jiang",
+        "Alexandre Alahi"
+      ],
+      "url": "https://arxiv.org/abs/2612.03175",
+      "published": "2026-12-02T05:13:11Z",
+      "topics": [
+        "流式生成",
+        "相机控制",
+        "视频生成",
+        "3D 重建"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.03175v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 92,
+        "priority_topics": [
+          "流式生成"
+        ],
+        "title_zh": "Vistral：以外视角三维场景为流式第一人称视频生成提供真实锚定",
+        "abstract_zh": "第一人称长视频生成会把起始视野之外的内容交给模型先验猜测，错误再随自回归生成累积。Vistral 输入初始第一人称帧、目标相机轨迹和同时拍摄的第三人称视频；它先把外视角视频提升为三维点云缓存，再按每个生成片段的相机位姿渲染，并把渲染结果插入冻结自回归视频扩散模型对应时间位置。因为每段都从观测场景重新获得条件，生成不再只依赖此前合成帧。在 Ego-Exo4D 上，模型在已见和未见场景均取得较好图像保真度；30 秒生成的 FID 相对自回归 EgoX 降低 32.4%，深度误差降低 31%。",
+        "reason": "以持久三维场景缓存解决第一人称流式视频中的视角差与长程漂移，贡献明确落在流式生成和场景几何锚定。",
+        "introduction_zh": "从单张第一人称图像持续生成时，视野外对象只能靠先验补全；一旦早期片段产生幻觉，后续片段会继续把错误当成历史。本文利用同时拍摄的第三人称视频作为真实场景证据，但关键困难是将外视角信息与每个新生成片段的第一人称时间和相机位姿对齐。Vistral 将场景提升为可重复渲染的三维缓存，并把条件延伸到每个自回归片段。",
+        "method_takeaway": "每个视频片段都从一次性建好的外视角三维场景缓存重新渲染当前第一人称观察，再把它放回生成序列对应的时间位置，避免让场景依据上一段合成结果不断漂移。",
+        "framework_zh": "Vistral 的输入不是单独的第一人称首帧，而是首帧、目标头部相机轨迹以及同步的外视角视频。外视角能看到第一人称画面之外的物体，但直接把它作为普通视频条件会遇到巨大视角差，也难以随着长视频中相机运动不断对齐。作者因此先用重建模型把外视角各帧提升到度量三维点云，并在整条生成过程中复用这份缓存。\n\n生成器按片段滚动。对于当前片段里的每个目标相机位姿，系统从点云渲染出对应视图，并根据可见性掩码去掉未被观测支撑的区域。关键处理是把这些渲染 token 放到视频骨干历史通道中、但使用它们所对应的目标时间位置；这使模型把它们当作当前帧的真实几何锚点，而不是更早的生成内容。骨干本身冻结，只训练 LoRA 适配这种条件输入。\n\n可以把它理解为每生成一段第一人称视频，就用固定的场景模型重新核对“这个时刻的相机应该看见什么”。因为锚点来自真实外视角观测，而非此前生成帧，错误不会随自回归历史反复自证。代价是方法依赖相机轨迹和质量足够的三维重建；高速运动、遮挡和错误轨迹会让渲染变稀疏，论文也没有证明系统可实时运行。",
+        "pipeline": "外视角视频重建三维缓存 → 按目标相机轨迹逐片段渲染 → 时间对齐后注入冻结视频扩散模型 → 生成第一人称长视频",
+        "results": "在 Ego-Exo4D 已见和未见片段上，图像保真度优于比较基线。30 秒滚动生成中，FID 相对自回归 EgoX 从 102.3 降到 69.2，深度误差相对最强基线下降 31%；复用缓存时单 H100 生成 30 秒约需 1.7 分钟。",
+        "limitations": "作者指出依赖已知第一人称轨迹；快速相机运动会造成稀疏、不稳定且遮挡严重的 warp，错误会传播到后续片段。仅在 Ego-Exo4D 测试，且速度仍慢于实时，未单独评估手部。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "说明外视角证据、流式漂移问题和核心贡献。"
+          },
+          {
+            "section": "S4",
+            "claim": "逐片段重渲染三维缓存并注入对应时间位置。"
+          },
+          {
+            "section": "S5",
+            "claim": "已见/未见场景、30 秒质量和速度比较。"
+          },
+          {
+            "section": "S6",
+            "claim": "列出轨迹依赖、遮挡和实时性限制。"
+          }
+        ],
+        "fulltext_hash": "237b50e4cef3059705a4a70069c1c38dd195940c567edb405e8c270e56dcd1b4",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 102,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "说明外视角证据、流式漂移问题和核心贡献。",
+          "url": "https://arxiv.org/html/2612.03175v1#S1"
+        },
+        {
+          "section": "S4",
+          "claim": "逐片段重渲染三维缓存并注入对应时间位置。",
+          "url": "https://arxiv.org/html/2612.03175v1#S4"
+        },
+        {
+          "section": "S5",
+          "claim": "已见/未见场景、30 秒质量和速度比较。",
+          "url": "https://arxiv.org/html/2612.03175v1#S5"
+        },
+        {
+          "section": "S6",
+          "claim": "列出轨迹依赖、遮挡和实时性限制。",
+          "url": "https://arxiv.org/html/2612.03175v1#S6"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S4.F2",
+          "caption": "Figure 2: Overview of Vistral. (a) A 30-second video is generated chunk by chunk; each chunk continues from the egocentric history (yellow) and is re-anchored from a 3D cache built once per video (purple). (b) Pi3X lifts every exocentric frame to a point cloud 𝒫i\\mathcal{P}_{i}, which is cached. (c) For chunk kk, the cached points are rendered with z-buffering along the egocentric poses cic_{i}, giving warped frames xiwarpx^{\\mathrm{warp}}_{i} and validity masks MiM_{i}; patches with M¯i​(p)<τ\\bar{M}_{i}(p)<\\tau are dropped. (d) The frozen autoregressive DiT (Helios [46]) receives the sink and recent frames at history positions, and the visible warp tokens H~texo\\tilde{H}^{\\mathrm{exo}}_{t} and noisy tokens zσz_{\\sigma} at shared target positions jj. Only a LoRA is trained.",
+          "url": "https://arxiv.org/html/2612.03175v1/overview_img.png",
+          "source_url": "https://arxiv.org/html/2612.03175v1#S4.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.04228",
+      "arxiv_id": "2612.04228",
+      "doi": "",
+      "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+      "abstract": "Single-player, multi-player, and source-video-based world exploration share a common challenge in modeling and managing observation context across views and time. We introduce Synchro, a video world model that unifies these settings through view-time autoregression. Synchro generates one video chunk of any view at a time, conditioned on a shared memory of all given and generated observations. This formulation facilitates joint learning of single- and multi-view generation, using shared context to maintain long-term consistency and cross-view synchronization. To support open-domain learning, we construct SyncOpenVid by re-rendering real-world videos into synchronized multi-view groups. We further introduce sparse view-time attention for efficient memory retrieval and marginal distribution matching distillation, which enables learning a many-view student from a two-view teacher. Together, these allow Synchro to generate up to four views in real time from open-domain images or videos over long rollouts, with only a 1.3B backbone. The same model also supports applications such as sparse-view and panorama-based exploration, joint first- and third-person generation, and out-of-sight dynamics. Synchro matches or outperforms recent models in memory consistency, cross-view synchronization, and camera control. Strong length extrapolation also emerges, as Synchro sustains consistent 60-second single-view rollouts despite training on clips of up to 20 seconds.",
+      "authors": [
+        "Zun Wang",
+        "Yicong Hong",
+        "Chongjian Ge",
+        "Jialu Li",
+        "Sihui Ji",
+        "Yidong Huang",
+        "Hao Tan",
+        "Yang Zhou",
+        "Mohit Bansal"
+      ],
+      "url": "https://arxiv.org/abs/2612.04228",
+      "published": "2026-12-02T17:46:05Z",
+      "topics": [
+        "相机控制",
+        "大模型",
+        "世界模型",
+        "3D 重建",
+        "流式生成"
+      ],
+      "sources": [
+        "arXiv",
+        "Hugging Face"
+      ],
+      "discovery_dates": [
+        "2026-12-03"
+      ],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04228v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 91,
+        "priority_topics": [
+          "流式生成",
+          "相机控制"
+        ],
+        "title_zh": "Synchro：用视角-时间自回归学习统一视频世界模型",
+        "abstract_zh": "单人探索、多人同步观察以及从源视频继续探索，都需要跨视角和时间维护同一世界的上下文。Synchro 把给定与已生成观察放进共享记忆，每次只生成某个视角的一段视频，再按视角-时间顺序推进；因此不同任务主要差别在于哪些视角已知以及生成顺序。作者构建同步多视角数据，设计基于相机位姿特征的稀疏视角-时间注意力，并用两视角教师通过边际分布匹配蒸馏四视角学生。1.3B 模型可实时生成最多四个同步视角，并支持 60 秒单视角长滚动及相机控制。",
+        "reason": "在一个共享上下文的分块自回归过程里联合维护多视角相机轨迹和画面，贡献覆盖流式视频世界模型与相机控制。",
+        "introduction_zh": "世界模型的单视角记忆、多视角同步和源视频续播通常各用不同架构，但本质都是在不同观察顺序下更新同一世界的上下文。直接同时生成多个未知视角难以建立同步，历史又会随视角数和时间增长。Synchro 改为逐视角逐片段生成，让已生成视角成为其他视角的参照，并把视角轴与时间轴统一纳入自回归次序。",
+        "method_takeaway": "将多视角生成改成共享记忆上的视角-时间自回归：每步先生成一个视角的一段，用它作为其他视角同步与长时一致性的已知参照。",
+        "framework_zh": "Synchro 不让模型一次性同时预测所有摄像机的未知画面，而把“先生成哪个视角、再推进哪个时间段”都写入同一条自回归序列。每生成一个 chunk，就把它并入共享观察记忆；下一步生成可以来自任何摄像机，并读取所有已给定和已生成片段。单人探索、多人观察和围绕源视频补视角因此是同一过程的不同初始化与排序方式。\n\n多视角和长时序会让记忆膨胀。作者使用稀疏视角-时间注意力，依据相机位姿特征为查询帧挑选固定数量的历史帧，同时保留每帧的位置关系，以降低计算并维持跨视角信息。开放域训练数据 SyncOpenVid 把真实视频重渲染成同步多视图；训练时用两视角教师，再用边际分布匹配蒸馏到最多四视角的学生，降低联合训练开销。\n\n从操作角度看，输入的相机轨迹决定谁在何时观察，模型则用共享记忆补出对应画面；相机控制不是外挂模块，而是串行生成接口的一部分。实验显示其可在 1.3B 规模下保持四视角同步和长时一致，但现有交互控制仍限于相机位姿，内存仍随时间和视角数线性增长。",
+        "pipeline": "给定图像/视频与多个相机轨迹 → 共享视角-时间记忆 → 稀疏位姿感知注意力逐视角生成 → 两视角教师蒸馏四视角学生",
+        "results": "1.3B 骨干实时生成最多四个视角，支持多视角同步和相机控制；在至多 20 秒训练片段上，单视角一致滚动可延伸到 60 秒。与近期方法相比，多视角同步、回访记忆与长程相机控制指标持平或更优。",
+        "limitations": "作者指出当前交互信号是相机位姿，尚未支持键盘动作或生成中提示/风格变化；同步训练数据由重渲染获得并继承重建模型错误；共享缓存仍随视角数和滚动长度线性增长，实验仅用 1.3B 骨干。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出视角-时间自回归统一多类世界探索任务。"
+          },
+          {
+            "section": "S2",
+            "claim": "描述共享记忆、稀疏注意力和训练/推理过程。"
+          },
+          {
+            "section": "S4.SS2",
+            "claim": "分别评测多人、源视频和单人探索。"
+          },
+          {
+            "section": "S6.SS0.SSS0.Px1",
+            "claim": "列出当前相机控制接口和数据、内存限制。"
+          }
+        ],
+        "fulltext_hash": "bb7a36ddc3d4cb3e96d4ca1c3076882d8bc469b1052247a931fe263984bf48b4",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 101,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出视角-时间自回归统一多类世界探索任务。",
+          "url": "https://arxiv.org/html/2612.04228v1#S1"
+        },
+        {
+          "section": "S2",
+          "claim": "描述共享记忆、稀疏注意力和训练/推理过程。",
+          "url": "https://arxiv.org/html/2612.04228v1#S2"
+        },
+        {
+          "section": "S4.SS2",
+          "claim": "分别评测多人、源视频和单人探索。",
+          "url": "https://arxiv.org/html/2612.04228v1#S4.SS2"
+        },
+        {
+          "section": "S6.SS0.SSS0.Px1",
+          "claim": "列出当前相机控制接口和数据、内存限制。",
+          "url": "https://arxiv.org/html/2612.04228v1#S6.SS0.SSS0.Px1"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S2.F3",
+          "caption": "Figure 3: Architecture. (a) Multi-view DiT block. The tokens of all views receive a view embedding; global-anchored cameras are added to the queries and keys before QK normalization, and frame-relative cameras scale and shift the attention output. Both camera adapters are zero-initialized. (b) Sparse view-time attention for one query chunk (view 2, time 5). It always reads the roots (sinking frames), the concurrent chunks of other views if generated, and its own previous chunk. The frame selector uses the block’s pooled queries and keys to score the remaining memory frames, then selects the top-KK frames as additional attention context.",
+          "url": "https://arxiv.org/html/2612.04228v1#S2.F3",
+          "source_url": "https://arxiv.org/html/2612.04228v1#S2.F3"
+        },
+        {
+          "id": "S3.F5",
+          "caption": "Figure 5: Training data construction pipeline. (a) SyncOpenVid: a real-world video is lifted to depth, cameras, and dynamic masks; new camera paths are sampled inside the reconstructed scene, and a 4D-guided video-to-video re-rendering model synthesizes each new view on the timeline of the source video. (b) SyncInfinigen: procedurally generated scenes with motion-captured humans, observed by four moving cameras. (c) Composition of the training data, with clip durations; for synchronized data, numbers count groups, and the average number of views per group is given in parentheses.",
+          "url": "https://arxiv.org/html/2612.04228v1/data.png",
+          "source_url": "https://arxiv.org/html/2612.04228v1#S3.F5"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.02403",
+      "arxiv_id": "2612.02403",
+      "doi": "",
+      "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+      "abstract": "Physically grounded video generation aims to synthesize visually realistic videos that faithfully obey physical laws. While existing approaches offer effective control over appearance and coarse motion, they struggle to model complex physical interactions and their underlying causal dependencies. To address this deficiency, we propose DominoPlanner, a framework that learns to compose code tools into physically grounded, executable plans, explicitly computing interactions and coordinating dependent events prior to video synthesis. To turn these symbolic plans into reliable generator inputs, we introduce PhyHarness to execute each plan and verify it against event specifications. It then routes the resulting numerical, structural, and appearance controls into frozen video generators across diverse conditioning modes. Training a planner to produce the verifiable plans requires supervision over tool execution. Therefore, we curate DominoPlanner-100K, a dataset of verified code tool trajectories and routing decisions. With it, we employ supervised finetuning to bootstrap tool composition and reinforcement learning to further refine decisions via solver feedback and selective video rollouts. Extensive experiments on PhyGenBench, VideoPhy-2, and the VBench-2.0 physics suite demonstrate consistent improvements across diverse general video generation backbones. To further evaluate cascading causal interactions beyond single events, we propose DominoChainBench, a benchmark of multistage event chains on which our method achieves substantial gains in causal consistency. In essence, physical reasoning becomes a policy over executable controls, shifting causal dynamics from implicit pixel prediction to verifiable code execution.",
+      "authors": [
+        "Jinfa Huang",
+        "Yusheng Xie",
+        "Yipeng Gao",
+        "Junzhe Sun",
+        "Tianyi Xiong",
+        "Chenxi Liu",
+        "Tan Wang",
+        "Quanzeng You",
+        "Mubarak Shah",
+        "Ali Thabet",
+        "Jiebo Luo"
+      ],
+      "url": "https://arxiv.org/abs/2612.02403",
+      "published": "2026-12-01T18:46:16Z",
+      "topics": [
+        "运动与运动控制",
+        "视频生成"
+      ],
+      "sources": [
+        "arXiv",
+        "Hugging Face"
+      ],
+      "discovery_dates": [
+        "2026-12-02"
+      ],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.02403v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 90,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "DominoPlanner：让物理动力学在视频生成中可编程",
+        "abstract_zh": "视频模型能画出逼真运动，但复杂接触和事件因果顺序难以仅靠像素预测保证。DominoPlanner 学习按任务组合代码工具，在生成前计算物理交互和依赖事件；PhyHarness 执行计划、对照事件规格验证，并把数值、结构和外观控制路由到冻结视频生成器。作者构造经验证的工具轨迹数据，以监督微调启动规划，再用求解器反馈和部分视频 rollouts 做强化学习。论文在多种生成骨干和物理基准上报告稳定提升，并提出包含 84 项任务、42 组正常/反事实对的 DominoChainBench 检验多阶段因果链。",
+        "reason": "以可执行物理计划决定该算什么、如何把算出的运动和事件顺序交给视频模型，方法和评价均直接针对物理运动控制。",
+        "introduction_zh": "生成模型可合成逼真视频，却难保证多个物体接触后按正确时间和依赖顺序运动；单独让语言模型改提示，或预先给轨迹，都无法表达“前一事件完成后才允许下一事件”。DominoPlanner 把物理求解与视频生成分工：代码工具负责可计算的时序和结构，扩散模型负责外观，并学习何时需要调用何种求解。",
+        "method_takeaway": "让规划器先选择并执行物理代码工具、验证事件依赖，再把数值、结构或参考视频按适合的条件通道送入冻结生成器，把物理因果从像素猜测变成可检验控制。",
+        "framework_zh": "DominoPlanner 面对的是带因果链的动作请求，例如若干物体必须先碰撞、再触发另一个机构。规划器不直接生成整段视频，而先决定哪些量可以精确计算、应调用哪些模拟器或几何工具，以及这些结果要如何交给视频模型。若是时刻或速度，就传数值条件；若是复杂多物体运动结构，就生成参考视频；外观仍交由冻结生成器负责。\n\nPhyHarness 保留规划器选择的工具路径和交接方式，并依次执行检查：运行代码、验证输出是否符合事件规格，必要时对程序做有界修复。只有通过验证的控制信息才进入视频生成。训练分两段：PairSFT 用配对请求比较直接生成与工具规划，只有工具路径带来可测收益时才监督；LazyRL 再用快速求解器评价全部计划，只对部分计划付出生成视频的高成本，并把视频分数用于后续更新。\n\n这种做法既不要求视频模型自己精确模拟所有动力学，也避免用合成渲染结果覆盖真实生成器的外观先验。多阶段反事实测试检查改变一个前置条件后，后续事件是否按规格停止。其代价是完整工具、验证和模型调用链复杂；性能还依赖工具覆盖、编码代理可靠性以及外部生成器可用性。",
+        "pipeline": "用户请求 → 学习规划计算路径与工具 → PhyHarness 执行并验证物理事件 → 将运动/结构条件交给冻结视频生成器",
+        "results": "在 DominoChainBench 上，因果链分数在 LTX-2.5 从 0.09 提至 0.33，在另一基线从 0.02 提至 0.30；在 PhyGenBench、VideoPhy-2 和 VBench-2.0 物理套件上，多种骨干均有提升。",
+        "limitations": "分析性保留：生成反馈代价高，论文通过 LazyRL 仅抽样部分视频 rollouts；工具覆盖和验证规格决定了可处理的物理关系范围。实际系统也依赖代码代理、模拟器及多个视频生成后端。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出计算与生成分工及训练反馈机制。"
+          },
+          {
+            "section": "S3",
+            "claim": "规划器及 PhyHarness 的工具计划和验证。"
+          },
+          {
+            "section": "S5",
+            "claim": "展示不同物理基准与因果链结果。"
+          },
+          {
+            "section": "S6",
+            "claim": "总结以可执行控制实现物理因果交接。"
+          }
+        ],
+        "fulltext_hash": "374c1ae121bb05b6c4a0423b09b33fef85eff4dcefae7f3a82395eb4a2f9c928",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 100,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出计算与生成分工及训练反馈机制。",
+          "url": "https://arxiv.org/html/2612.02403v1#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "规划器及 PhyHarness 的工具计划和验证。",
+          "url": "https://arxiv.org/html/2612.02403v1#S3"
+        },
+        {
+          "section": "S5",
+          "claim": "展示不同物理基准与因果链结果。",
+          "url": "https://arxiv.org/html/2612.02403v1#S5"
+        },
+        {
+          "section": "S6",
+          "claim": "总结以可执行控制实现物理因果交接。",
+          "url": "https://arxiv.org/html/2612.02403v1#S6"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "key": "arxiv:2612.04646",
+      "arxiv_id": "2612.04646",
+      "doi": "",
+      "title": "LangSteer: Inference-Time Steering of Generative Policies with Language-Derived Value Maps",
+      "abstract": "A robot helping a person in unstructured environments must adapt the same skill to many situations to align with the person's directed preference. Natural language is an intuitive interface for this kind of guidance, yet the dominant approach to language-conditioned manipulation fuses semantic interpretation with motion generation into a single learned model. Such a model must cover a combinatorial space of scene constraints and phrasings, and adapting to new situations or wordings typically requires retraining or fine-tuning the policy. Our key insight is that semantic task specification and low-level motion generation should be decoupled, so that resolving an instruction against the scene happens outside the policy and does not compromise action generation. We introduce LangSteer, an inference-time steering framework that uses a vision-language model to convert each instruction into a set of value maps over the 3D scene, and injects gradients of those maps into the policy's denoising loop. On CALVIN, across both $π_{0.5}$ and 3DDA, LangSteer stays within at most 3.1 percentage points of its unperturbed success rate under four systematic instruction perturbations, while the language-conditioned baseline loses up to 50.4 points and falls as low as 16.3% on the hardest axis. Additional experiments demonstrate LangSteer's ability to satisfy scene-grounded spatial and rotational preferences in simulation and on real hardware. Code is available at https://github.com/MIT-CLEAR-Lab/LangSteer.",
+      "authors": [
+        "Michal Lewkowicz",
+        "Aryan Naveen",
+        "Nick Walker",
+        "Nicholas Roy",
+        "Andreea Bobu"
+      ],
+      "url": "https://arxiv.org/abs/2612.04646",
+      "published": "2026-12-02T21:27:14Z",
+      "topics": [
+        "运动与运动控制",
+        "多模态",
+        "大模型",
+        "具身智能",
+        "3D 重建"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04646v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 88,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "LangSteer：用语言生成价值图，在推理时引导生成式机器人策略",
+        "abstract_zh": "语言条件策略把指令理解与动作生成耦合在同一模型里，遇到改写、含糊或场景约束时常需重新微调。LangSteer 将两者拆开：视觉语言模型结合指令和三维场景框生成空间价值图与目标朝向，再把价值图梯度注入冻结生成式策略的去噪过程，在保留已学接触丰富动作技能的同时选择符合当前约束的动作模式。在 CALVIN 的四种系统性指令扰动下，成功率最多仅比未扰动情况低 3.1 个百分点，而语言条件基线最高下降 50.4 个百分点；另在仿真和 Franka 实机展示空间及旋转偏好控制。",
+        "reason": "针对运动策略对自然语言改写和场景约束脆弱的问题，提出不改策略权重的推理期轨迹引导，并做了仿真和实机验证。",
+        "introduction_zh": "机器人既要理解人想要的结果，也要执行训练中学会的接触丰富动作；把两者压进一个语言条件策略，会让未见措辞或未明说的场景限制同时破坏理解和控制。LangSteer 把语义落地转成显式三维偏好，再在生成式策略采样时调整动作，不重训策略，因而可以单独检查语言解释是否与场景几何相符。",
+        "method_takeaway": "让视觉语言模型把“放到不拥挤的柜子里”等指令编译为空间与朝向价值图，再用其梯度引导动作去噪，保留基础策略的运动技能而只改变当前选择的动作模式。",
+        "framework_zh": "LangSteer 假设预训练生成策略已经会完成若干合理动作模式，例如把杯子放进柜子或放到架子上，难点是根据眼前场景判断用户当前偏好哪一种。系统先让 VLM 读取自然语言和对象三维框，把任务拆为若干阶段，并为每个阶段写出空间程序：正向价值图表示应靠近的区域，负向价值图表示要避开的区域，另加目标朝向。\n\n这些图形成一条轨迹代价函数。扩散策略在逐步去噪时，LangSteer计算代价对动作的梯度，并把它作为 classifier guidance 修正原有采样；流匹配策略则修正速度场。策略权重和原本语言接口都保持不变，基础模型负责接触和动作流畅性，价值图负责将语义约束锚定到当前场景。阶段切换器在阶段间推进，文章用抓取状态门和距离启发式触发切换。\n\n因此它不是用语言重新训练一个“更懂指令”的动作模型，而是在每个新场景中把语言转为可检查的几何约束，再从已学动作分布里偏向符合约束的轨迹。论文把语言扰动鲁棒性、空间表示对比和真实 Fr​​anka 操作分开验证。限制也来自这种分工：若基础策略根本没有所需动作模式，价值图无法创造新技能；VLM 生成的程序和检测框若错误，错误会直接进入引导。",
+        "pipeline": "指令与三维场景框 → VLM 生成分阶段正/负价值图与朝向 → 梯度引导冻结扩散/流匹配策略 → 机器人执行并切换阶段",
+        "results": "CALVIN 上分别使用 π0.5 和 3DDA；四种指令扰动使 LangSteer 成功率最多下降 3.1 个百分点，语言条件基线最多下降 50.4 个百分点，最难轴降至 16.3%。Isaac Sim 六场景的空间偏好成功率为 91%，下一高为 46%；另报告 Franka 实机评估。",
+        "limitations": "作者指出性能受基础策略已学动作模式限制；阶段切换采用抓取门和距离启发式；场景框误差或 VLM 程序幻觉会传入价值图。模板式蒸馏也可能降低原本措辞清楚任务的表现。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "将语义理解与运动生成解耦，并说明推理期引导的动机。"
+          },
+          {
+            "section": "S3",
+            "claim": "价值图构造及其梯度如何进入扩散/流匹配动作生成。"
+          },
+          {
+            "section": "S4",
+            "claim": "语言扰动、仿真空间偏好和实机评测设计。"
+          },
+          {
+            "section": "S5",
+            "claim": "总结性能边界和作者列出的限制。"
+          }
+        ],
+        "fulltext_hash": "78f0609d3b48b504df973ed8f42aec992740014649a4c617162a025efd48450a",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 98,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "将语义理解与运动生成解耦，并说明推理期引导的动机。",
+          "url": "https://arxiv.org/html/2612.04646v1#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "价值图构造及其梯度如何进入扩散/流匹配动作生成。",
+          "url": "https://arxiv.org/html/2612.04646v1#S3"
+        },
+        {
+          "section": "S4",
+          "claim": "语言扰动、仿真空间偏好和实机评测设计。",
+          "url": "https://arxiv.org/html/2612.04646v1#S4"
+        },
+        {
+          "section": "S5",
+          "claim": "总结性能边界和作者列出的限制。",
+          "url": "https://arxiv.org/html/2612.04646v1#S5"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F2",
+          "caption": "Fig. 2: LangSteer architecture. The VLM composer takes the instruction ℓ\\ell and a scene snapshot with 3D bounding boxes, decomposes the task into stages, and generates short programs that construct stage-specific value maps. At each stage, the map gradient steers the pretrained policy toward the desired behavior; a stage switcher then advances execution to the next subtask.",
+          "url": "https://arxiv.org/html/2612.04646v1/architecture.png",
+          "source_url": "https://arxiv.org/html/2612.04646v1#S3.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.02556",
+      "arxiv_id": "2612.02556",
+      "doi": "",
+      "title": "SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation",
+      "abstract": "Generalist vision-language-action(VLA) policies can generate task-level plans, but dexterous manipulation requires adapting ongoing actions to changing contact conditions while preserving task intent. We present SageVLA-D0, an asynchronous dual-system framework that, to our knowledge, is the first VLA framework to couple a generalist task-level planner with a dedicated high-frequency interaction expert pretrained on paired end-effector pose-wrench data. We adopt a two-stage pretraining paradigm: System 1 learns coordinated arm-hand planning from human and robot trajectories with vision-language data, followed by pose-wrench pretraining of System 0 with System 1 frozen. System 0 learns to predict future end-effector poses from pose-wrench histories, with future wrench prediction as auxiliary supervision. Hybrid guidance, combining cached vision-language context and System 1's predicted arm trajectory, is shared across pretraining and deployment. At deployment, System 1 plans at 10Hz, while System 0 refines arm motion at 40Hz using fresh physical feedback without repeated VLM inference. We further develop a reusable agentic skill that enables GPT to profile VLA inference, optimize code, and validate numerical equivalence and GPU latency. On an NVIDIA RTX 5090, it achieves 4.29x and 5.6x single-module inference speedups for System 1 and System 0. In simulation, standalone System 1 achieves 66.18% on DexJoCo, leading evaluated policies without tactile input, 53.79% on the 19-task DexVerse benchmark, leading compared methods, and 33.6% stable success on Bench2Dex. Across 6 real-world contact-rich dexterous manipulation tasks, the complete SageVLA-D0 system achieves 85.7% mean success, exceeding System 1 alone by 40.0%, $π_{0.5}$ by 32.38%, and ForceVLA by 52.38%.",
+      "authors": [
+        "Yangkun Zhu",
+        "Yifan Zhu",
+        "Chengyu Lin",
+        "Jiaqi Quan",
+        "Zilong Xie",
+        "Wensi Huang",
+        "Yang Li",
+        "Minghao Liu",
+        "Jinda Du",
+        "Xingyu Ji",
+        "Yao Mu",
+        "Tutian Tang",
+        "Haoxiang Ma",
+        "Junhao Cai",
+        "Dong Wei",
+        "Jianwei Niu",
+        "Xiaoxu Xu",
+        "Yuan Xie",
+        "Fengming Shi",
+        "Wenqiang Xu",
+        "Xueyue Zhu",
+        "Yifu Yuan",
+        "Ce Hao",
+        "Jinhui Ye",
+        "Shiquan Wang",
+        "Cewu Lu",
+        "Qiaojun Yu",
+        "Weinan Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.02556",
+      "published": "2026-12-01T17:56:47Z",
+      "topics": [
+        "运动与运动控制",
+        "多模态",
+        "大模型",
+        "具身智能"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.02556v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 88,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "SageVLA-D0：面向高频交互灵巧操作的双系统框架",
+        "abstract_zh": "接触丰富的灵巧操作需要根据力反馈快速调整正在执行的动作，同时不能丢失任务级意图。SageVLA-D0 让 System 1 在 10 Hz 规划手臂与手部动作；System 0 使用缓存的视觉语言上下文、System 1 预测的手臂轨迹及新鲜末端位姿和腕部力矩，在 40 Hz 细化手臂运动，手部仍遵循 System 1 计划。训练先学习任务规划，再在冻结任务策略的条件下用位姿-力矩配对数据预训练交互策略。六项真实接触任务中，完整系统平均成功率 85.7%，比 System 1 单独运行高 40 个百分点。",
+        "reason": "把高层任务意图与低层接触反馈分配给异步策略，并用显式轨迹保持两者对齐，是具身运动控制中的核心贡献。",
+        "introduction_zh": "插入、抽取和工具操作中的接触状态变化很快，低频任务策略虽然知道目标，却无法只靠视觉语言计划及时修正动作；单独使用力反馈也不知道应朝哪个任务目标调整。SageVLA-D0 用一个高层策略给出协调的手臂-手部计划，再由高频交互策略在计划约束下根据位姿和腕力修正手臂，减少频繁重跑大模型的需要。",
+        "method_takeaway": "把任务级语义和时间化手臂轨迹作为高频控制器的共同指导，使力反馈能快速修正接触动作，却不偏离高层目标。",
+        "framework_zh": "SageVLA-D0 将控制拆成两个异步时钟。System 1 以 10 Hz 读取视觉和指令，规划手臂与灵巧手的协同动作；它输出的并不只是抽象动作标签，还包括未来手臂轨迹和视觉语言上下文。System 0 以 40 Hz 运行，手部仍按高层计划执行，手臂则每 25 毫秒读取新的末端位姿与腕部力矩，在上述上下文和轨迹参照下做局部修正。\n\n这种混合指导解决了“低层有触觉但不知道为什么调整”的问题：语言视觉特征携带交互目的，时间索引轨迹指出当前处于计划哪一步，力矩变化则反映真实接触。训练时先预训练并冻结 System 1，再使用配对位姿-力矩序列预训练 System 0，部署和训练共享指导接口，避免训练时看到的条件与运行时不一致。论文还用代理式工程流程优化 VLA 推理，并验证数值等价和硬件延迟。\n\n实机结果显示高频修正能显著改善接触丰富任务，但最优频率不是越高越好：作者在 60 Hz 看到动作变慢或近乎停滞，平均成功率低于 40 Hz。另需注意任务级策略仍依赖专门演示数据，公开评测覆盖六类接触操作，尚不能说明所有机器人和接触材质都能直接迁移。",
+        "pipeline": "10 Hz VLA 输出手臂轨迹与手部计划 → 缓存语义/轨迹指导 → 40 Hz 策略结合位姿与腕力修正手臂 → 执行接触操作",
+        "results": "六项真实灵巧操作任务、七种设置下，完整系统平均成功率 85.71%，System 1 单独为 45.71%；力反馈和高频修正是主要增益。在 cross extraction 上，位姿-力预训练把成功率从 60% 提到 80%，峰值力从 37.55 N 降至 27.93 N。",
+        "limitations": "作者报告将 System 0 提升至 60 Hz 后，四任务平均成功率从 40 Hz 的 87.50% 降至 74.17%，显示控制频率需要与硬件和策略稳定性匹配。任务演示和不同机械手配置仍限制了广泛迁移结论。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出异步任务策略与接触交互策略的分工。"
+          },
+          {
+            "section": "S2.SS1",
+            "claim": "双系统总体结构和时间频率。"
+          },
+          {
+            "section": "S2.SS3",
+            "claim": "语义上下文与手臂轨迹如何联合指导。"
+          },
+          {
+            "section": "S2.SS4",
+            "claim": "System 0 的高频位姿-力反馈修正。"
+          },
+          {
+            "section": "S6.SS2.SSS2",
+            "claim": "真实任务的主结果。"
+          },
+          {
+            "section": "S8",
+            "claim": "讨论更高频率下性能下降等限制。"
+          }
+        ],
+        "fulltext_hash": "e7a00c7d5ef580eee67ee14968b78429432e24a13d12b0f017d290c634109a06",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 98,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出异步任务策略与接触交互策略的分工。",
+          "url": "https://arxiv.org/html/2612.02556v1#S1"
+        },
+        {
+          "section": "S2.SS1",
+          "claim": "双系统总体结构和时间频率。",
+          "url": "https://arxiv.org/html/2612.02556v1#S2.SS1"
+        },
+        {
+          "section": "S2.SS3",
+          "claim": "语义上下文与手臂轨迹如何联合指导。",
+          "url": "https://arxiv.org/html/2612.02556v1#S2.SS3"
+        },
+        {
+          "section": "S2.SS4",
+          "claim": "System 0 的高频位姿-力反馈修正。",
+          "url": "https://arxiv.org/html/2612.02556v1#S2.SS4"
+        },
+        {
+          "section": "S6.SS2.SSS2",
+          "claim": "真实任务的主结果。",
+          "url": "https://arxiv.org/html/2612.02556v1#S6.SS2.SSS2"
+        },
+        {
+          "section": "S8",
+          "claim": "讨论更高频率下性能下降等限制。",
+          "url": "https://arxiv.org/html/2612.02556v1#S8"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S0.F1",
+          "caption": "Figure 1: Overview of SageVLA-D0. Top: vision–language, manipulation, and force–torque training data. Center: System 1 plans coordinated arm–hand actions at 10 Hz, and System 0 refines the arm trajectory at 40 Hz. Left: real-world success rates across seven settings. Right: standalone System 1 on three simulation benchmarks, each shown on its own scale.",
+          "url": "https://arxiv.org/html/2612.02556v1/d0.png",
+          "source_url": "https://arxiv.org/html/2612.02556v1#S0.F1"
+        },
+        {
+          "id": "S2.F2",
+          "caption": "Figure 2: Dual-policy architecture. System 1 plans arm and hand actions. System 0 refines the arm plan using cached vision–language context and recent pose and wrist-wrench measurements. Bottom: the 98-dimensional action space and two training stages.",
+          "url": "https://arxiv.org/html/2612.02556v1/sagevla_d0_method.png",
+          "source_url": "https://arxiv.org/html/2612.02556v1#S2.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.00969",
+      "arxiv_id": "2612.00969",
+      "doi": "",
+      "title": "WorldLifter: Photorealistic, Controllable, and Physics-Grounded Scene Generation from a Single Image",
+      "abstract": "Scaling robot learning requires large amounts of visual experience paired with robot actions, yet collecting such data in the real world is costly and difficult to scale. Physics simulators offer controllable interactions and accurate dynamics, while foundation video models provide powerful priors for photorealistic generation. However, translating simulated interactions into realistic videos remains challenging, as generated appearance can drift from physical states, particularly under object motion, occlusion, and novel viewpoints. We introduce WorldLifter, a physics-grounded video generation framework that transforms a single real-world image into diverse, action-controllable robot interaction videos. An agent-driven pipeline reconstructs task-relevant objects for physical simulation, while a foundation video model renders their interactions without requiring a complete 3D scene. By grounding visual appearance in simulated geometry through 3D anchors, entity-centric scene memory, and cross-view attention, WorldLifter achieves accurate physical control and consistent visual generation across motion and unseen viewpoints. Experiments show that WorldLifter achieves superior physical accuracy and visual consistency over existing video generation methods. More importantly, policies trained from scratch and pretrained agents both benefit from WorldLifter-generated experience, achieving improved real-world performance and substantially outperforming conventional simulation and video generation baselines.",
+      "authors": [
+        "Lifu Wei",
+        "Songhe Wang",
+        "Shixun Huang",
+        "Siyuan Chen",
+        "Heng Zhang",
+        "Weijia Zeng",
+        "Caoliwen Wang",
+        "Yuyang Wang",
+        "Kwang Moo Yi",
+        "Chuang Gan",
+        "Bo Dong",
+        "Xiao Cui",
+        "Chao Liu",
+        "David J. Miller",
+        "Peter Yichen Chen"
+      ],
+      "url": "https://arxiv.org/abs/2612.00969",
+      "published": "2026-12-01T04:58:35Z",
+      "topics": [
+        "运动与运动控制",
+        "视频生成",
+        "具身智能",
+        "3D 重建"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.00969v2",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 87,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "WorldLifter：从单张图像生成逼真、可控且符合物理的场景",
+        "abstract_zh": "WorldLifter 从一张真实图像中选择性重建任务相关物体，将其置入物理模拟器，由模拟器决定机器人与物体的运动，再用视频生成模型合成逼真的主视角和新视角视频。为防止生成外观脱离物理状态，作者结合随物体表面运动的三维锚点、实体中心记忆和跨视角几何注意力，并用几何引导去噪保持外观与模拟一致。系统无需完整重建整个场景，支持多机器人、多种操作和腕部相机；生成的数据也提升了从零训练策略及预训练代理的现实机器人表现。",
+        "reason": "将模拟器的物理运动控制与视频模型的真实外观分开，再用实体记忆和跨视角锚定对齐，兼具可控视频生成和具身数据生成价值。",
+        "introduction_zh": "真实机器人数据昂贵，模拟器可精确控制接触和动力学，却常显得不真实；视频生成视觉逼真，却未必遵守模拟状态，尤其在遮挡、物体旋转和新视角下容易外观漂移。WorldLifter 从单张图像选择性提升出任务相关对象，不要求完整场景重建，再用物理模拟提供运动，让视频生成器维持源图外观。",
+        "method_takeaway": "让模拟器唯一决定物理状态，让首帧与实体中心三维记忆决定对象外观，并通过跨视角注意力把两者绑定，生成可用于训练的逼真机器人视频。",
+        "framework_zh": "WorldLifter 将“物体怎么动”和“物体看起来是什么样”拆成两条链。首先由代理从单张 RGB 图中恢复任务相关对象，并借机器人运动学先验确定尺度；随后把对象提升到合适的物理模拟器中，使接触、刚体运动和机器人动作由模拟器计算。系统不重建闭门抽屉里的所有物体，只构造当前操作必需的场景部分。\n\n视频生成模型读取真实首帧作为外观锚点，并根据模拟器输出的几何和运动渲染未来画面。为避免物体旋转或被遮挡后失去身份，方法维护对象局部坐标中的实体中心记忆，跟踪表面三维锚点随物体运动的位置，再用跨视角几何注意力在主相机和腕部相机间传递对应外观。几何引导去噪则让生成内容服从模拟状态，同时保留生成模型补充纹理和未观测表面的能力。\n\n这一分工使生成视频既能响应机器人动作又不要求穷尽式场景建模。作者将生成数据用于多平台策略学习并报告真实机器人收益；但论文也承认未观测物体只能由生成模型补出，大幅运镜时远背景可能变化，物理真实性则受模拟器和参数上限约束。",
+        "pipeline": "单图选择性场景提升 → 物理模拟产生动作/交互状态 → 三维锚点与实体记忆跟踪外观 → 几何引导视频生成多视角数据",
+        "results": "作者报告在多机器人操作和新视角生成中，物理准确度与视觉一致性优于比较视频生成器；用 WorldLifter 视频训练的策略在三个真实机器人平台上优于常规模拟器和视频生成基线。具体任务包含抓取、动态刚体和新相机视角。",
+        "limitations": "作者指出选择性重建看不到输入帧外物体，未知区域由视频先验填充；大幅相机运动时远背景可能变化；物理行为受模拟器模型和参数设置限制。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "阐明模拟控制与真实视觉生成的互补难题。"
+          },
+          {
+            "section": "S3",
+            "claim": "选择性物理提升及实体记忆、几何注意力生成流程。"
+          },
+          {
+            "section": "S4",
+            "claim": "视频保真、物理交互及真实机器人策略迁移实验。"
+          },
+          {
+            "section": "A8",
+            "claim": "列出未观测区域、运镜和模拟器限制。"
+          }
+        ],
+        "fulltext_hash": "c4d24f994ebfe01714aab85df9f8e25c6b76a10a413787726fec95b69b6bff45",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 97,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "阐明模拟控制与真实视觉生成的互补难题。",
+          "url": "https://arxiv.org/html/2612.00969v2#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "选择性物理提升及实体记忆、几何注意力生成流程。",
+          "url": "https://arxiv.org/html/2612.00969v2#S3"
+        },
+        {
+          "section": "S4",
+          "claim": "视频保真、物理交互及真实机器人策略迁移实验。",
+          "url": "https://arxiv.org/html/2612.00969v2#S4"
+        },
+        {
+          "section": "A8",
+          "claim": "列出未观测区域、运镜和模拟器限制。",
+          "url": "https://arxiv.org/html/2612.00969v2#A8"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F2",
+          "caption": "Figure 2: Overview of the WorldLifter pipeline. (a) Physics-aware agentic lifting: From a single RGB image, we recover the metric scale using a robot kinematic prior. An agent then selectively extracts and anchors task-relevant objects into optimal physical simulators via closed-loop visual feedback. (b) Physics-grounded generative rendering: Driven by simulated dynamics, a flow-matching video model (based on Wan2.2) synthesizes multi-view rollouts. Appearance is strictly preserved from the source frame via dynamic 3D anchors, entity-centric memory, and cross-view 3D attention.",
+          "url": "https://arxiv.org/html/2612.00969v2/pipeline.png",
+          "source_url": "https://arxiv.org/html/2612.00969v2#S3.F2"
+        },
+        {
+          "id": "S4.F3",
+          "caption": "Figure 3: Qualitative results. WorldLifter synthesizes photorealistic, physically grounded rollouts. Top (manipulation): Precise contact modeling and rigid-body interactions for varied robotic arms. Middle (embodiment): Complex humanoid dynamics in unconstrained environments, demonstrating novel view synthesis (orbiting camera) and granular physics (sand digging). Bottom (physics): High-fidelity rendering of advanced physical phenomena, validating the framework’s compatibility with diverse solvers, including fluid dynamics (swirling liquid), cloth deformation, and multi-body collisions.",
+          "url": "https://arxiv.org/html/2612.00969v2/exp_fig_ours.png",
+          "source_url": "https://arxiv.org/html/2612.00969v2#S4.F3"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.04169",
+      "arxiv_id": "2612.04169",
+      "doi": "",
+      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+      "abstract": "Video generative models promise driving simulators that can render arbitrary traffic scenarios, but this requires both precise control over the scene and consistency across long rollouts. Existing driving generators condition only on traffic participants and road layout, leaving the static world, and with it the ego motion, underspecified, while frame-level memories grow quickly and cannot tell which cached tokens belong to which instance. We present DriveBlox, a driving video diffusion model conditioned on a code-defined blocks world, a controllable abstraction of the world defined in code that a closed-loop coding agent builds from a single image or video. This representation densely specifies both instance motion and the ego trajectory, and enables instance-level KV caching: each instance's tokens are cached from its most complete observations and re-embedded where its block projects when it reappears, attending to far fewer tokens than frame-level caching. DriveBlox achieves the most accurate instance placement and ego-motion control among driving generators with competitive visual quality, faithfully places vehicles performing unseen maneuvers such as spin-outs, and substantially improves the identity consistency of returning vehicles. Project page: https://minseop-kwak.github.io/DriveBlox/.",
+      "authors": [
+        "Min-Seop Kwak",
+        "Hyelin Nam",
+        "Yunhao Luo",
+        "Praveen Abbaraju",
+        "Subrata Kumar Kundu",
+        "Seungryong Kim",
+        "Jeong Joon Park"
+      ],
+      "url": "https://arxiv.org/abs/2612.04169",
+      "published": "2026-12-02T17:01:22Z",
+      "topics": [
+        "运动与运动控制",
+        "主体控制",
+        "视频生成"
+      ],
+      "sources": [
+        "arXiv",
+        "Hugging Face"
+      ],
+      "discovery_dates": [
+        "2026-12-03"
+      ],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04169v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 87,
+        "priority_topics": [
+          "运动与运动控制",
+          "主体控制"
+        ],
+        "title_zh": "DriveBlox：通过代码定义的积木世界和实例级记忆驱动驾驶视频生成",
+        "abstract_zh": "驾驶视频生成需要同时控制道路、静态环境、车辆实例和自车运动，并在长滚动中保持对象身份。DriveBlox 由闭环代码代理将单张图像或视频抽象成可编辑的三维积木世界，每个静态或动态实例都有显式几何、位姿和身份；渲染视图条件输入视频扩散模型。作者进一步提出实例级 KV 缓存：缓存每个实例最完整观测到的 token，在车辆再次出现时按其当前投影位置重嵌入，减少帧级缓存开销并保持同一车辆的身份。论文报告在不牺牲竞争性画质的情况下改善实例摆放与自车运动控制，并能生成训练中未见的车辆动作。",
+        "reason": "积木世界提供实例与自车轨迹的显式运动控制，实例级缓存则解决长时车辆身份混淆，是驾驶视频世界模型的可编辑控制接口。",
+        "introduction_zh": "文本提示不足以精确控制驾驶场景，已有方法虽加入道路和交通参与者条件，却没有充分规定静态背景与自车运动；帧级 KV 缓存又难判断多个同类车辆分别属于谁。DriveBlox 把场景变成代码可编辑的实例级三维块，使交通状态、自车轨迹和静态环境共享一个控制表示，再用实例身份管理长时记忆。",
+        "method_takeaway": "把道路、背景和每辆车都做成带身份与位姿的代码块，并在车辆重现时按当前投影位置重新放回其缓存 token，从而把精确实例控制和长时身份一致性统一在同一场景表示里。",
+        "framework_zh": "DriveBlox 有两个相连阶段。先由闭环代码代理读取单张驾驶图像或视频，调用视觉感知工具逐步写出三维积木世界：道路、建筑、静态物件和每个动态车辆均成为可编辑对象。用户可以修改块的类别、位置或运动轨迹，系统将这些块渲染到目标视角，作为视频扩散模型的结构条件；因此模型无需单靠文本猜测自车如何移动或车辆应出现在哪里。\n\n长视频生成还需要记住哪些 token 属于哪辆车。帧级缓存虽然记录历史，却把同类对象混在时间序列里。DriveBlox 利用块世界中的实例 ID，在对象最清楚的观察时记下它的 token；当对象再次出现在场景里，依据当前块的投影把记忆重嵌入到正确位置。这样模型可在新视角或车辆暂时离开画面后继续识别同一实例，而且关注对象级而非整帧历史。\n\n在这个设计里，结构化场景负责几何与运动约束，扩散模型负责补出逼真的像素细节。它支持编辑反事实场景和自车轨迹，但效果仍依赖代理构建块世界和几何感知的准确度；论文结果应理解为驾驶域视频生成控制，而非一般开放世界都已解决。",
+        "pipeline": "图像/视频 → 代码代理构建实例级三维积木世界 → 渲染场景条件与实例 KV 记忆 → 视频扩散生成可控驾驶片段",
+        "results": "论文报告未见自旋等车辆动作有 98.1% 的帧将车辆放在受控位置；返回车辆重识别准确率为 45.6%，基线最高 11.0%。实例布局与自车运动控制领先比较驾驶生成器，视觉质量保持有竞争力。",
+        "limitations": "分析性保留：块世界构建依赖感知模型和代码代理的定位、实例聚类与轨迹设定，误差会进入控制条件；评测主要集中于驾驶视频与给定数据域，不能据此推断对任意真实道路的完整仿真能力。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "说明场景控制和长时身份一致性难点。"
+          },
+          {
+            "section": "S3.SS1",
+            "claim": "闭环代理如何从观测构建代码定义积木世界。"
+          },
+          {
+            "section": "S3.SS3",
+            "claim": "实例级 KV 记忆写入和重嵌入机制。"
+          },
+          {
+            "section": "S4.SS3",
+            "claim": "反事实动作和位置控制评测。"
+          },
+          {
+            "section": "S4.SS4",
+            "claim": "长时重识别一致性结果。"
+          }
+        ],
+        "fulltext_hash": "c9261499ec119988c30d397e11496492062326a635e65c7eb68a1ad86618fe44",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 97,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "说明场景控制和长时身份一致性难点。",
+          "url": "https://arxiv.org/html/2612.04169v1#S1"
+        },
+        {
+          "section": "S3.SS1",
+          "claim": "闭环代理如何从观测构建代码定义积木世界。",
+          "url": "https://arxiv.org/html/2612.04169v1#S3.SS1"
+        },
+        {
+          "section": "S3.SS3",
+          "claim": "实例级 KV 记忆写入和重嵌入机制。",
+          "url": "https://arxiv.org/html/2612.04169v1#S3.SS3"
+        },
+        {
+          "section": "S4.SS3",
+          "claim": "反事实动作和位置控制评测。",
+          "url": "https://arxiv.org/html/2612.04169v1#S4.SS3"
+        },
+        {
+          "section": "S4.SS4",
+          "claim": "长时重识别一致性结果。",
+          "url": "https://arxiv.org/html/2612.04169v1#S4.SS4"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S0.F1",
+          "caption": "Figure 1: Overview of DriveBlox. (I) A closed-loop coding agent turns a driving video or image into an editable code-defined blocks world. (II) Its rendering conditions a video DiT for weather, camera, and out-of-distribution edits. (III) Per-instance token memory keeps returning objects consistent with 24×\\times less memory and compute than a dense KV cache.",
+          "url": "https://arxiv.org/html/2612.04169v1/teaser_ult.png",
+          "source_url": "https://arxiv.org/html/2612.04169v1#S0.F1"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.04174",
+      "arxiv_id": "2612.04174",
+      "doi": "",
+      "title": "Fast and Adaptive Visual Memory for Video and World Models",
+      "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18$\\times$ fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
+      "authors": [
+        "Liyuan Zhu",
+        "Chao Liu",
+        "Julius Berner",
+        "Tao Sun",
+        "Ying Shen",
+        "Shengyu Huang",
+        "Tianye Li",
+        "Amrita Mazumdar",
+        "Rafał Karp",
+        "Enting Liu",
+        "Haithem Turki",
+        "Gordon Wetzstein",
+        "Iro Armeni",
+        "Shalini De Mello",
+        "Alex Trevithick"
+      ],
+      "url": "https://arxiv.org/abs/2612.04174",
+      "published": "2026-12-02T17:02:56Z",
+      "topics": [
+        "运动与运动控制",
+        "主体控制",
+        "视频生成",
+        "世界模型",
+        "流式生成"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04174v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 86,
+        "priority_topics": [
+          "流式生成"
+        ],
+        "title_zh": "面向视频与世界模型的快速自适应视觉记忆",
+        "abstract_zh": "长上下文视频模型若保存全部历史，注意力和 KV 缓存会不断增长；固定裁剪则可能丢失后续需要的证据。CodecMem 将视频编解码思想转为生成模型可直接读取的多尺度 tubelet 记忆：对新帧先用光流扭曲上一帧重建结果，只在预测失败、出现新内容或复杂运动处存储 tubelet，使模型仍可访问完整历史而减少冗余 token。该方法以超过 100 fps 的速度运行，在最长 60 秒的检索、跟踪和空间记忆测试中优于压缩记忆基线，并将推理 FLOPs 降至密集注意力的约 1/18；也在世界动作模型和长视频生成中展示应用。",
+        "reason": "在线按预测残差保存多尺度视觉 token，面向长时视频生成和世界模型提供完整但紧凑的可注意记忆，属于流式长视频生成的关键基础机制。",
+        "introduction_zh": "视频与世界模型处理长时序时，静态背景和重复帧也会消耗大量上下文；固定长度窗口则可能把稍后会用到的线索提前丢掉。传统视频编解码器只为运动补偿后无法解释的内容分配比特。CodecMem 将这一思路变成生成模型能直接注意的 tubelet token，并让记忆同时具备快速读取、自适应容量和完整历史覆盖。",
+        "method_takeaway": "每个新窗口先由上一帧重建加光流预测，只有预测不上的多尺度时空块才写入记忆，从而让长视频模型以较少 token 读取完整历史。",
+        "framework_zh": "CodecMem 把传统视频编码的“只存预测残差”迁移到视频扩散 Transformer。新观察到来时，编码器以自身重建的上一帧为参照，估计光流并对其进行运动补偿；若当前内容和补偿结果接近，就不重复存储；若出现遮挡揭示、快速运动或新的区域，则把对应的多尺度 tubelet 加入记忆。tubelet 与模型 VAE 的时空块对齐，能作为模型原生 token 直接读取，而不需先解码成传统压缩视频。\n\n模型生成时可以同时注意覆盖整段历史的 codec memory，而不是对每帧的全部 token 做密集注意，也不必只取近期窗口。由于记忆由模型逐步生成的内容也可在线更新，它可用于长视频生成、世界动作模型及多轮上下文任务。核心优势在于容量随内容变化：静态画面几乎不占预算，运动和新显露区域才增加表示。\n\n这类记忆更像视觉压缩，不是任务感知检索。作者指出选择仍由像素预测误差驱动，无法预判任务相关区域；如果一个物体离开视野又返回，相似内容会重复写入，因此完整历史并不等于无损或语义最优历史。",
+        "pipeline": "流式帧/生成结果 → 光流运动补偿预测 → 仅选择残差 tubelet 写入 → 长上下文模型直接注意完整 codec 记忆",
+        "results": "CodecMem 在最高 60 秒上下文的检索、跟踪和空间记忆联合基准上排名第一；相较密集注意力，推理 FLOPs 少约 18 倍。作者另报告 100+ fps 更新、世界动作模型评测及低成本长视频生成中的主体一致性提升。",
+        "limitations": "作者明确记忆仍有冗余：只依据相邻窗口，离开视野又返回的内容会重新编码；tubelet 选择是贪心且基于像素误差，不能按未来任务价值分配容量。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出快速、自适应、完整记忆的三项要求和 codec 思路。"
+          },
+          {
+            "section": "S4",
+            "claim": "Tubelet 编码与如何让 DiT 读取完整 codec memory。"
+          },
+          {
+            "section": "S5",
+            "claim": "联合长上下文基准及世界动作模型/视频生成结果。"
+          },
+          {
+            "section": "S4a",
+            "claim": "作者分析缓存重复和非任务感知选择限制。"
+          }
+        ],
+        "fulltext_hash": "65e53b4955243cb1322d6d424959660394e8b1285006e25331aec2ce29b134fc",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 96,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出快速、自适应、完整记忆的三项要求和 codec 思路。",
+          "url": "https://arxiv.org/html/2612.04174v1#S1"
+        },
+        {
+          "section": "S4",
+          "claim": "Tubelet 编码与如何让 DiT 读取完整 codec memory。",
+          "url": "https://arxiv.org/html/2612.04174v1#S4"
+        },
+        {
+          "section": "S5",
+          "claim": "联合长上下文基准及世界动作模型/视频生成结果。",
+          "url": "https://arxiv.org/html/2612.04174v1#S5"
+        },
+        {
+          "section": "S4a",
+          "claim": "作者分析缓存重复和非任务感知选择限制。",
+          "url": "https://arxiv.org/html/2612.04174v1#S4a"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S2.F2",
+          "caption": "Figure 2: CodecMem overview The codec keeps the full sink frame, predicts each later window by warping its previous reconstruction, and selects tubelets (green boxes) where the prediction error E∅E_{\\emptyset} (orange) is large, so their number follows the content. The frozen VAE encodes the video; the latents of the selected tubelets are cropped and pooled to one size, and a scale embedding marks their scale. The DiT reads the sink, this codec memory and the recent chunk with the prompt, and generates the next chunk (and actions, in a WAM).",
+          "url": "https://arxiv.org/html/2612.04174v1/method_figure.png",
+          "source_url": "https://arxiv.org/html/2612.04174v1#S2.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.02234",
+      "arxiv_id": "2612.02234",
+      "doi": "",
+      "title": "ENACT: Single-Image Human-Scene Interaction Motion from Language via Foundation-Model Orchestration",
+      "abstract": "Given a single image of a room and a text prompt, producing a 3D motion sequence of a virtual person performing the described action is out of reach for existing methods. Scene-conditioned methods need hours of paired (scene, motion, language) capture. Zero-shot methods need a pre-scanned 3D scene. Image-based methods produce only static poses. We propose a training-free pipeline that synthesizes scene-aware human-scene interaction (HSI) motion from a single RGB image and a free-form text prompt, with no HSI-specific training and no pre-scanned 3D scene. The key observation is that every needed capability already exists as a frozen foundation model: the bottleneck is composition, not capability. Our method, ENACT, uses a vision-language model (VLM) for high-level reasoning. The VLM parses the input image and prompt into one structured keyframe per sentence, listing the action verb, the body part, the target object, a six-bin contact yaw, an image-edit prompt, and a foot-grounding flag. The keyframe then drives seven frozen specialists: a monocular 3D model for the scene point cloud, an open-vocabulary segmenter for object localization, a single-view mesh reconstructor for object geometry, an instruction-following image editor for a synthetic interaction image, an image-conditioned human-mesh recoverer for pose initialization, a 2D-grounded 3D contact predictor for object affordance, and a constraint-conditioned motion diffusion model for motion synthesis. Per-keyframe contact poses are optimized under a whole-body diffusion prior, and the motion diffusion model connects successive keyframes into one continuous motion. ENACT achieves the lowest mean and maximum scene penetration and foot sliding among all baselines on a standard HSI benchmark, despite using the least input. It also generalizes to synthetic dataset and in-the-wild phone images, including chained multi-step interactions.",
+      "authors": [
+        "Sreehari Rajan",
+        "Kunal Bhosikar",
+        "Charu Sharma",
+        "Nikos Athanasiou"
+      ],
+      "url": "https://arxiv.org/abs/2612.02234",
+      "published": "2026-12-01T17:10:22Z",
+      "topics": [
+        "运动与运动控制",
+        "多模态",
+        "大模型",
+        "3D 重建"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.02234v2",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 84,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "ENACT：通过基础模型编排，从单张图像和语言生成与场景交互的人体运动",
+        "abstract_zh": "ENACT 从单张室内 RGB 图像和自由文本生成在该场景中完成指定动作的三维人体运动，不需专门的人-场景交互训练或预扫描三维场景。视觉语言模型将每个句子解析为一个接触关键帧，冻结的几何、分割、物体重建、图像编辑和人体模型提供场景与姿态线索；系统用接触约束优化关键姿态，再让运动扩散模型连接步行、交互和关键帧间过渡。标准 HSI 基准上，ENACT 的平均/最大场景穿透和脚滑均优于比较方法，也展示了多步交互和手机随拍图像的泛化。",
+        "reason": "将开放式指令拆成可落地的场景接触关键帧，再合成为连续人体运动，直接面向运动生成和人与场景交互。",
+        "introduction_zh": "现有场景条件人体交互模型依赖成对扫描场景和动作数据；零样本系统仍需预先扫描的三维场景，单图方法多只恢复静态姿势。ENACT 关注更容易获得的部署输入：普通室内照片加一句或多句动作描述。其创新主张是已有基础模型能力足够，瓶颈在于如何把语言、场景几何、接触姿态与运动生成串成可靠流水线。",
+        "method_takeaway": "把每个动作句子先变成明确的人体部位—目标物体接触关键帧，再用三维接触优化和分阶段运动扩散把这些关键帧连成连续动作。",
+        "framework_zh": "ENACT 先让 VLM 根据场景图像和文本为每个句子输出关键帧：动作动词、目标物体、接触身体部位、朝向以及是否需要脚部贴地。随后多个冻结模型补齐关键帧所需几何：单目模型恢复带米制尺度的点云，分割器定位目标与地面，单视图重建器补全物体网格；图像编辑器生成交互示意，人体网格模型给出姿态初始化，接触预测器提供物体可供性。\n\n关键姿态由优化器在人体先验下拟合，使身体接触到正确物体，同时避免穿透、脚滑和异常倾斜。 locomotion 不交给 VLM 随意编点，而由实测几何上的规划器生成碰撞可行路径。最后运动扩散模型分阶段填充：路径条件的步行、目标接触姿态条件的交互，以及相邻关键帧间的过渡，避免一个模型同时满足相互冲突的行走与接触约束。\n\n整个系统无需 HSI 专项训练，但高度依赖基础模型输出相互兼容；场景尺度、物体重建、VLM 解析或接触先验的错误会沿链条传递。基准只有 13 个标准场景，结果是训练免费编排的有力证据，仍需更广的真实场景和用户研究验证鲁棒性。",
+        "pipeline": "单图与指令 → 句级接触关键帧及三维场景恢复 → 接触姿态优化与碰撞可行路径 → 分阶段运动扩散合成连续动作",
+        "results": "在 AnyInteraction 的 13 个样例上，单 RGB 输入下平均穿透 0.030、最大穿透 0.085、脚滑 0.058，均为比较方法中的最佳或并列最佳；作者还展示未整理手机图像和多句串联交互。",
+        "limitations": "分析性保留：方法级联七个冻结专家，前级几何或语言解析误差可能累积；标准交互基准仅 13 例，且场景几何为单图估计，复杂遮挡或长动作链的稳定性仍需进一步证据。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "说明单图+自由指令的任务缺口及方法分解。"
+          },
+          {
+            "section": "S3",
+            "claim": "关键帧、几何接触优化、轨迹规划与分阶段运动合成。"
+          },
+          {
+            "section": "S4",
+            "claim": "穿透、脚滑与消融评测。"
+          },
+          {
+            "section": "A3",
+            "claim": "汇总流水线失败模式。"
+          }
+        ],
+        "fulltext_hash": "49629e2450abb7ce450ae1080b926a7ec08df6914f7ee649c4ac240a94940632",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 94,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "说明单图+自由指令的任务缺口及方法分解。",
+          "url": "https://arxiv.org/html/2612.02234v2#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "关键帧、几何接触优化、轨迹规划与分阶段运动合成。",
+          "url": "https://arxiv.org/html/2612.02234v2#S3"
+        },
+        {
+          "section": "S4",
+          "claim": "穿透、脚滑与消融评测。",
+          "url": "https://arxiv.org/html/2612.02234v2#S4"
+        },
+        {
+          "section": "A3",
+          "claim": "汇总流水线失败模式。",
+          "url": "https://arxiv.org/html/2612.02234v2#A3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F2",
+          "caption": "Figure 2: ENACT pipeline. A VLM [10] parses the input image and prompt into one keyframe per sentence (Eq. 1). Three image-only models recover the scene representation: MoGe [11], with metric scale from MoGe-2 [12], produces a metric scene point cloud, Grounded-SAM [13, 14, 15] produces per-object 2D masks, and SAM 3D [16] reconstructs complete object meshes. FLUX-Kontext [17] edits a person into the image. GVHMR [18] returns an SMPL-X pose initialization, and InteractVLM [19] emits the object affordance map. The matching human contact mask is supplied by the VLM, via the body-part field of the keyframe. Affordance snapping transfers the SAM 3D affordance onto the measured MoGe surface, and contact-fit optimizes an SMPL-X body under a DPoser-X [20] prior. Kimodo [21] infills the motion in phases: walking conditioned on the planner’s trajectory, interaction conditioned on the optimized end pose, and (between consecutive keyframes) transitions conditioned on the two adjacent poses.",
+          "url": "https://arxiv.org/html/2612.02234v2/architecture_latest.png",
+          "source_url": "https://arxiv.org/html/2612.02234v2#S3.F2"
+        },
+        {
+          "id": "A6.T8",
+          "caption": "Table 8: Phase-level APD over repeated full-pipeline runs (44 scenes ×\\times 55 runs).",
+          "url": "https://arxiv.org/html/2612.02234v2#A6.T8",
+          "source_url": "https://arxiv.org/html/2612.02234v2#A6.T8"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.04330",
+      "arxiv_id": "2612.04330",
+      "doi": "",
+      "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "abstract": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
+      "authors": [
+        "Yang Yi",
+        "Heqing Yang",
+        "Haojun Xu",
+        "Linjiang Huang",
+        "Si Liu"
+      ],
+      "url": "https://arxiv.org/abs/2612.04330",
+      "published": "2026-12-02T18:52:12Z",
+      "topics": [
+        "运动与运动控制",
+        "大模型",
+        "具身智能",
+        "3D 重建"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04330v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 83,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "先排练再行动：面向机器人操作的闭环场景重建",
+        "abstract_zh": "StageCraft 将机器人动作执行前的空间假设显式化：从 RGB 观察、估计深度、物体掩码、相机标定和机器人状态中重建任务相关的可编辑三维场景，在可复位物理沙箱中排练候选动作。失败后代理检查问题并修改动作或场景；只有通过任务审查、源观察新鲜度核验和速度限制检查的轨迹才发往真实执行环境，执行结果再用于更新场景与可复用技能。它无需任务专项训练，在 34 个任务族的 46 个 RoboDojo 实例中成功 21 个，并把多数试错转入沙箱。",
+        "reason": "以显式三维重建和物理排练验证动作可行性，再守门式转移到机器人，是具身运动控制和场景建模的直接贡献。",
+        "introduction_zh": "VLA 或智能体提出的动作可能看起来合理，却不暴露它依赖的几何假设，也无法在执行前知道是否碰撞或违反速度限制。将真实机器人作为第一次验证既耗时又有安全风险。StageCraft 借鉴代码代理先测试再部署，将当前任务场景重建成可重置物理沙箱，让候选动作先在其中排练、检查、修改，再将审核过的轨迹送回真实环境。",
+        "method_takeaway": "把重建场景变成可复位的物理排练场，并以观察身份、任务审查和速度限制作为动作转移门槛，只把通过验证的轨迹送到机器人。",
+        "framework_zh": "StageCraft 按 observe–reconstruct–rehearse–transfer 闭环工作。系统先核对相机和机器人观察是否属于当前时刻，再根据 RGB、估计深度和关节状态构建任务相关 OpenUSD 场景；场景评估器判断现有沙箱是否仍与现实对齐，若不匹配才重新建模。这样的身份和新鲜度边界避免把旧场景中的演练误当成当前现实。\n\n策略提出候选双臂动作后，系统不直接下发，而在可复位 PhysX 沙箱中执行短段运动，检查碰撞、关节和任务目标。若失败，智能体查看失败证据，决定修改动作或场景，再次排练；通过审查后生成一次性轨迹令牌，要求源观察仍有效并满足速度限制才可转移。真实执行反馈再更新场景、资产池和经过验证的技能。\n\n它没有为每个任务训练专门控制策略，主要成本转为重建与仿真检查；RoboDojo 上 61.6% 控制步骤发生在沙箱，直接机械臂命令减少。但深度估计误差、模拟与真实差异及审查规则会影响放行；45.65% 成功率也说明此框架是安全的验证与规划架构，不是所有任务都能成功的保证。",
+        "pipeline": "相机观察与机器人状态 → 重建/更新可编辑三维场景 → PhysX 沙箱排练并修订动作 → 通过观察、任务和速度门控后执行",
+        "results": "在 34 个 RoboDojo 任务族、46 个实例中成功 21 个，成功率 45.65%，平均原生终分 54.02/100。61.6% 控制步骤转入沙箱；共享成功案例中机械臂移动命令比 Agent-as-Policy 少 55.7%。",
+        "limitations": "分析性保留：通过深度估计和场景重建构建沙箱，模拟误差可能导致错误放行或过度拒绝；单次布局/种子和有限基准规模不足以证明真实场景下的普适安全性。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出动作先排练以显式检验几何假设。"
+          },
+          {
+            "section": "S3",
+            "claim": "观察约束、场景重建、沙箱排练和守门转移机制。"
+          },
+          {
+            "section": "S4.SS2",
+            "claim": "RoboDojo 原生结果。"
+          },
+          {
+            "section": "S4.SS4",
+            "claim": "真实环境机械臂命令效率比较。"
+          },
+          {
+            "section": "S6",
+            "claim": "总结性能和系统定位。"
+          }
+        ],
+        "fulltext_hash": "6f3174d152c93a80380f53832b77cba04986d0b3a2712da4948f1722d5b99016",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 93,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出动作先排练以显式检验几何假设。",
+          "url": "https://arxiv.org/html/2612.04330v1#S1"
+        },
+        {
+          "section": "S3",
+          "claim": "观察约束、场景重建、沙箱排练和守门转移机制。",
+          "url": "https://arxiv.org/html/2612.04330v1#S3"
+        },
+        {
+          "section": "S4.SS2",
+          "claim": "RoboDojo 原生结果。",
+          "url": "https://arxiv.org/html/2612.04330v1#S4.SS2"
+        },
+        {
+          "section": "S4.SS4",
+          "claim": "真实环境机械臂命令效率比较。",
+          "url": "https://arxiv.org/html/2612.04330v1#S4.SS4"
+        },
+        {
+          "section": "S6",
+          "claim": "总结性能和系统定位。",
+          "url": "https://arxiv.org/html/2612.04330v1#S6"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "key": "arxiv:2612.04354",
+      "arxiv_id": "2612.04354",
+      "doi": "",
+      "title": "Rover: Interaction-Preserving Video Reshooting",
+      "abstract": "Extending video reshooting from general scenes to object interactions requires preserving contact, motion, and object state across viewpoints. However, existing synchronized multi-view datasets offer limited coverage of interaction dynamics under diverse camera trajectories. We present Rover for interaction-preserving video reshooting. Our approach distills interaction and dynamics priors from a pretrained video generator through ObjAlive, a collection of 13.5K filtered videos produced via image-to-video generation. The collection covers contact-rich manipulation, fluid motion, deformation, topology changes, articulation, and appearance changes. We combine it with synchronized multi-view and real single-view videos to fine-tune a video diffusion model conditioned on source videos and target-view warps. Blinded four-way human evaluation favors Rover, which receives 71.6% and 63.6% of interaction-fidelity votes on held-out human-object interaction and robotic manipulation videos, respectively. Among the compared methods, Rover also achieves the best source-output consistency (MEt3R) in both domains and the best hand-pose consistency (PA-MPJPE) on human-object videos. These results indicate generalization to robotic manipulation without robot-specific fine-tuning. A controlled, step-matched ablation demonstrates the benefit of ObjAlive for preserving contact and non-rigid dynamics.",
+      "authors": [
+        "Chaoyue Song",
+        "Tianshi Cao",
+        "Kangxue Yin",
+        "Shengyu Huang",
+        "Tianchang Shen",
+        "Zan Gojcic",
+        "Fayao Liu",
+        "Guosheng Lin",
+        "Jiawei Ren"
+      ],
+      "url": "https://arxiv.org/abs/2612.04354",
+      "published": "2026-12-02T18:59:32Z",
+      "topics": [
+        "运动与运动控制",
+        "视频生成",
+        "具身智能",
+        "3D 重建",
+        "相机控制"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.04354v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 89,
+        "priority_topics": [
+          "相机控制"
+        ],
+        "title_zh": "Rover：保留物体交互的视频重拍",
+        "abstract_zh": "给定源视频和目标相机轨迹，Rover 合成新视角，同时尽量保留手与物体接触、形变和事件状态。作者观察到预训练视频生成器已学得丰富的交互先验，于是构造 ObjAlive：从图像生成并筛选 1.35 万段包含接触操作、流体、形变、拓扑变化等动态的视频，再用双重重投影产生不完整几何观察，训练重拍模型补全新视角。模型同时保留未扭曲源视频作为外观和动态锚点，以目标视角 warp 提供空间条件，并编码相机射线和源-目标像素对应关系。盲选四选一评测中，交互保真度投票在人-物视频为 71.6%，机器人操作视频为 63.6%。",
+        "reason": "在目标相机轨迹控制下重拍接触丰富视频，并以生成数据补足多视角交互数据稀缺，方向和机制都由全文贡献支撑。",
+        "introduction_zh": "一般新视角合成能保持场景外观，却容易在手遮挡物体、接触点变化、非刚性形变和物体状态转换时生成物理上错误的内容。现有多视角数据覆盖丰富相机运动，但缺少大量接触事件；专门交互数据又受限于固定机位和少量物体。Rover 从图像生成交互视频来扩充动态先验，并把源视角、目标几何和相机轨迹组合用于重拍。",
+        "method_takeaway": "先用预训练 I2V 模型批量造出并筛选交互事件，再以未变形源视频作为动态锚点、目标视角几何 warp 作为空间锚点，训练模型在新机位下补全而不丢失接触关系。",
+        "framework_zh": "Rover 处理的是“同一段交互换一个机位重拍”，不是从文本凭空生成动作。目标相机轨迹给出观察路径，深度和相机参数把源视频投影到目标视角，但这些 warp 会因遮挡和未观测区域而缺失，也可能扭曲手指、把手等细结构。为此作者将未变形源视频单独保留，让模型始终能看到原始交互与外观；目标视角 warp 则负责给出空间位置线索。\n\n模型再用相机射线描述目标视点，并用时间对齐的坐标编码告诉注意力目标像素来自源图像哪里。更特别的是 ObjAlive 数据：从物体图像提示生成大量接触、关节运动、液体、形变和状态变化视频，经过动态与画质筛选后，与同步多视角及真实单视角视频混合训练。模型由此学会在几何 warp 缺信息时，用生成器中已有的交互动力学先验补全。\n\n对于长视频，额外历史条件和静态背景记忆帮助跨窗口延续。主要证据来自人类盲评和控制变量训练数据消融，而非下游机器人策略成功率，因此“交互更像”不能直接等同于物理正确或更适合机器人控制。",
+        "pipeline": "I2V 生成并筛选 ObjAlive 交互片段 → 源视频与目标视角几何 warp 双条件 → 相机/坐标编码交叉注意力 → 按相机轨迹生成新视角",
+        "results": "盲选四选一评测的人-物交互保真度获得 71.6% 投票，机器人操作视频获 63.6%；ObjAlive 控制变量消融中有 69.0% 的交互保真度判断偏好使用该数据训练的模型。",
+        "limitations": "作者说明 ObjAlive 的覆盖和真实性受源图、事件提示及底层视频生成器影响；长视频历史条件会累积错误，动态物体掩码也可能污染静态背景记忆。多步扩散和几何处理仍慢，且人类偏好不能证明真实物理正确性或策略效用。",
+        "evidence": [
+          {
+            "section": "S1",
+            "claim": "提出交互保真重拍任务、ObjAlive 和主要实验结论。"
+          },
+          {
+            "section": "S3.SS1",
+            "claim": "问题设定和 Rover 总体方法。"
+          },
+          {
+            "section": "S3.SS2",
+            "claim": "ObjAlive 生成、过滤与覆盖范围。"
+          },
+          {
+            "section": "S3.SS3",
+            "claim": "源/warp 条件、相机坐标编码和模型训练。"
+          },
+          {
+            "section": "A5.SS0.SSS0.Px1",
+            "claim": "总结长视频错误、掩码与物理正确性限制。"
+          }
+        ],
+        "fulltext_hash": "f52c3124027c5a25b00c93690cdd37b12f085f5d2897637690f8c944fe567a0f",
+        "analysed_at": "2026-12-04T03:40:00.000Z"
+      },
+      "preference_bonus": 2.5,
+      "ranking_score": 91.5,
+      "evidence": [
+        {
+          "section": "S1",
+          "claim": "提出交互保真重拍任务、ObjAlive 和主要实验结论。",
+          "url": "https://arxiv.org/html/2612.04354v1#S1"
+        },
+        {
+          "section": "S3.SS1",
+          "claim": "问题设定和 Rover 总体方法。",
+          "url": "https://arxiv.org/html/2612.04354v1#S3.SS1"
+        },
+        {
+          "section": "S3.SS2",
+          "claim": "ObjAlive 生成、过滤与覆盖范围。",
+          "url": "https://arxiv.org/html/2612.04354v1#S3.SS2"
+        },
+        {
+          "section": "S3.SS3",
+          "claim": "源/warp 条件、相机坐标编码和模型训练。",
+          "url": "https://arxiv.org/html/2612.04354v1#S3.SS3"
+        },
+        {
+          "section": "A5.SS0.SSS0.Px1",
+          "claim": "总结长视频错误、掩码与物理正确性限制。",
+          "url": "https://arxiv.org/html/2612.04354v1#A5.SS0.SSS0.Px1"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F5",
+          "caption": "Figure 5: Overview of Rover. We reproject the source video using depth and cameras to obtain a target-view warp. The noisy target latent, warp latent, and warp-conditioning mask are concatenated along the channel dimension and tokenized, then processed jointly with source tokens. In each DiT block, camera and coordinate encoders embed source/target Plücker rays and source/warped coordinate maps into the query/key inputs of self-attention, guiding source–target matching.",
+          "url": "https://arxiv.org/html/2612.04354v1/Method_Overview.png",
+          "source_url": "https://arxiv.org/html/2612.04354v1#S3.F5"
+        }
+      ]
+    }
+  ],
+  "screening": [
+    {
+      "key": "arxiv:2612.04959",
+      "title": "What to Cache for Consistent Autoregressive Video Generation",
+      "decision": "include",
+      "reason": "把流式长视频缓存从按注意力或相似度挑帧，改为依据中段历史的因果作用设计；论文同时做了受控干预和跨骨干长时评测。"
+    },
+    {
+      "key": "arxiv:2612.04928",
+      "title": "Learning Memory Update Policies for Streaming Video Understanding through Reinforcement Learning",
+      "decision": "exclude",
+      "reason": "全文研究的是流式视频理解的记忆更新策略，而非流式视频生成或其他优先控制方向。方法与实验扎实，但在 12 篇上限内优先直接匹配本期视频生成、运动控制和世界模型贡献的论文。"
+    },
+    {
+      "key": "arxiv:2612.04646",
+      "title": "LangSteer: Inference-Time Steering of Generative Policies with Language-Derived Value Maps",
+      "decision": "include",
+      "reason": "针对运动策略对自然语言改写和场景约束脆弱的问题，提出不改策略权重的推理期轨迹引导，并做了仿真和实机验证。"
+    },
+    {
+      "key": "arxiv:2612.04354",
+      "title": "Rover: Interaction-Preserving Video Reshooting",
+      "decision": "include",
+      "reason": "在目标相机轨迹控制下重拍接触丰富视频，并以生成数据补足多视角交互数据稀缺，方向和机制都由全文贡献支撑。"
+    },
+    {
+      "key": "arxiv:2612.04330",
+      "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "decision": "include",
+      "reason": "以显式三维重建和物理排练验证动作可行性，再守门式转移到机器人，是具身运动控制和场景建模的直接贡献。"
+    },
+    {
+      "key": "arxiv:2612.04174",
+      "title": "Fast and Adaptive Visual Memory for Video and World Models",
+      "decision": "include",
+      "reason": "在线按预测残差保存多尺度视觉 token，面向长时视频生成和世界模型提供完整但紧凑的可注意记忆，属于流式长视频生成的关键基础机制。"
+    },
+    {
+      "key": "arxiv:2612.04110",
+      "title": "SpatioSight: From Motion Intent to Spatially Informed Flight Actions for Aerial Vision-Language Navigation",
+      "decision": "exclude",
+      "reason": "聚焦航拍视觉语言导航的任务级路径选择与飞行回退，方向相关但主要贡献是导航流程，不是本期优先的视频生成、运动控制机制或相机控制方法。"
+    },
+    {
+      "key": "arxiv:2612.03708",
+      "title": "DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation",
+      "decision": "exclude",
+      "reason": "多相机驾驶世界模型与实时生成方向高度相关，但本期已纳入 DriveBlox、Synchro 等更聚焦实例控制、记忆或跨视角同步的工作；未在 12 篇内重复扩展同类驾驶世界模型。"
+    },
+    {
+      "key": "arxiv:2612.03471",
+      "title": "Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics",
+      "decision": "exclude",
+      "reason": "全文未能取得，只有元数据，无法按章节证据完成分析；不根据摘要补写方法或实验。"
+    },
+    {
+      "key": "arxiv:2612.03175",
+      "title": "Vistral: Streaming Egocentric Video Generation Grounded in Exocentric 3D",
+      "decision": "include",
+      "reason": "以持久三维场景缓存解决第一人称流式视频中的视角差与长程漂移，贡献明确落在流式生成和场景几何锚定。"
+    },
+    {
+      "key": "arxiv:2612.03019",
+      "title": "RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos",
+      "decision": "exclude",
+      "reason": "研究跨具身动作-接触世界模型，主题相关；本期具身类别已选择 SageVLA-D0 和 StageCraft 等有更直接控制接口及更可核验实验贡献的论文。"
+    },
+    {
+      "key": "arxiv:2612.02556",
+      "title": "SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation",
+      "decision": "include",
+      "reason": "把高层任务意图与低层接触反馈分配给异步策略，并用显式轨迹保持两者对齐，是具身运动控制中的核心贡献。"
+    },
+    {
+      "key": "arxiv:2612.02234",
+      "title": "ENACT: Single-Image Human-Scene Interaction Motion from Language via Foundation-Model Orchestration",
+      "decision": "include",
+      "reason": "将开放式指令拆成可落地的场景接触关键帧，再合成为连续人体运动，直接面向运动生成和人与场景交互。"
+    },
+    {
+      "key": "arxiv:2612.01730",
+      "title": "Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence",
+      "decision": "exclude",
+      "reason": "论文全文下载失败且没有可用章节证据，保留失败状态，不基于摘要推断。"
+    },
+    {
+      "key": "arxiv:2612.01632",
+      "title": "Re-enact, Don't Reconstruct: Compiling Human Videos into Physically Grounded Humanoid Data",
+      "decision": "exclude",
+      "reason": "从人类视频编译物理可行的人形机器人数据，运动和具身方向相关，但本期篇幅优先直接研究视频生成控制及闭环机器人执行的论文。"
+    },
+    {
+      "key": "arxiv:2612.01211",
+      "title": "FaB-Fly: Foresight and Backtracking for Aerial Vision-and-Language Navigation",
+      "decision": "exclude",
+      "reason": "无人机导航的前瞻选择与回退恢复有完整实验，但不属于本期优先的生成式运动/相机控制或视频生成贡献。"
+    },
+    {
+      "key": "arxiv:2612.01190",
+      "title": "ARLIFT: Training-Free Resolution Extrapolation for Few-Step Autoregressive Video Generation",
+      "decision": "exclude",
+      "reason": "ARLIFT 关注自回归视频分辨率外推，技术质量可读，但本期长时生成和控制方向已有更贴合的 SedimentKV 与 Vistral，篇幅有限不重复纳入。"
+    },
+    {
+      "key": "arxiv:2612.00969",
+      "title": "WorldLifter: Photorealistic, Controllable, and Physics-Grounded Scene Generation from a Single Image",
+      "decision": "include",
+      "reason": "将模拟器的物理运动控制与视频模型的真实外观分开，再用实体记忆和跨视角锚定对齐，兼具可控视频生成和具身数据生成价值。"
+    },
+    {
+      "key": "arxiv:2612.04759",
+      "title": "Nostos: Towards Place Permanence in Interactive World Generation",
+      "decision": "exclude",
+      "reason": "交互世界生成中的地点恒常性与长程场景记忆相关，但本期已有多篇视频世界模型和记忆工作，未在当前优先方向中达到纳入优先级。"
+    },
+    {
+      "key": "arxiv:2612.04715",
+      "title": "4Sight: Feed-Forward 4D Reconstruction in the Dark",
+      "decision": "exclude",
+      "reason": "低光条件下的前馈 4D 重建有明确任务和基准结果，但 3D/4D 重建是辅助用户覆盖方向；本期名额优先流式生成和控制贡献。"
+    },
+    {
+      "key": "arxiv:2612.04359",
+      "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+      "decision": "exclude",
+      "reason": "WAMderer 的相机轨迹与视频一致性主题吻合，但与本期已选 Synchro、Vistral 存在较强世界模型/相机生成重叠；在 12 篇上限下暂不重复纳入。"
+    },
+    {
+      "key": "arxiv:2612.04169",
+      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+      "decision": "include",
+      "reason": "积木世界提供实例与自车轨迹的显式运动控制，实例级缓存则解决长时车辆身份混淆，是驾驶视频世界模型的可编辑控制接口。"
+    },
+    {
+      "key": "arxiv:2612.02403",
+      "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+      "decision": "include",
+      "reason": "以可执行物理计划决定该算什么、如何把算出的运动和事件顺序交给视频模型，方法和评价均直接针对物理运动控制。"
+    },
+    {
+      "key": "arxiv:2612.04228",
+      "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+      "decision": "include",
+      "reason": "在一个共享上下文的分块自回归过程里联合维护多视角相机轨迹和画面，贡献覆盖流式视频世界模型与相机控制。"
+    }
+  ],
+  "digest_id": "08f26e05aa56149a532f"
+}

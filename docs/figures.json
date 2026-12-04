@@ -1274,7 +1274,247 @@
       "fulltext_hash": "08b2fc31448afb91cd2262570fb05509a8c00271c0a87a35f8450bd249186ea3",
       "extraction": "original-figure",
       "figure_id": "S1.F2"
+    },
+    "arxiv:2612.00969": {
+      "asset": "assets/figures/2612.00969-02cff2754beb.webp",
+      "sha256": "02cff2754bebfb6bbe8cb0462e662d537a5ca318a9b7758d324d14697028cc51",
+      "width": 840,
+      "height": 450,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "区分模拟器决定物理运动、实体记忆固定外观、视频模型补全真实视觉的三条路径。",
+      "source_url": "https://arxiv.org/pdf/2612.00969#page=4",
+      "source_hash": "bf76e767a4af40d326f6eb5f6d9a852d5d101e997979ab7c9e60db52f5f18298",
+      "fulltext_hash": "c4d24f994ebfe01714aab85df9f8e25c6b76a10a413787726fec95b69b6bff45",
+      "extraction": "pdf-crop",
+      "page": 4,
+      "crop": {
+        "left": 90,
+        "top": 95,
+        "width": 840,
+        "height": 450
+      }
+    },
+    "arxiv:2612.02234": {
+      "asset": "assets/figures/2612.02234-87835da64b70.webp",
+      "sha256": "87835da64b70cf09a836ddffa3403c3ffaa8aaea6afa0f595f8c25c966431b18",
+      "width": 640,
+      "height": 455,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "从句级接触关键帧开始，跟踪三维接触优化、无碰撞路径和分阶段人体运动生成。",
+      "source_url": "https://arxiv.org/pdf/2612.02234#page=4",
+      "source_hash": "e5c1f9e9de8b48f7469be51251e8c26aea4677c05d2e6be1d0f8de96ccaec861",
+      "fulltext_hash": "49629e2450abb7ce450ae1080b926a7ec08df6914f7ee649c4ac240a94940632",
+      "extraction": "pdf-crop",
+      "page": 4,
+      "crop": {
+        "left": 190,
+        "top": 105,
+        "width": 640,
+        "height": 455
+      }
+    },
+    "arxiv:2612.02403": {
+      "asset": "assets/figures/2612.02403-1a43356f5c60.webp",
+      "sha256": "1a43356f5c60992ace302cc60e28eb3d45fa8a38338e634bb132032f5a4be7c4",
+      "width": 835,
+      "height": 465,
+      "label": "Figure 3",
+      "kind": "方法框架图",
+      "reading_tip": "先看规划器选择代码工具，再看 PhyHarness 怎样执行并验证生成所需的因果事件规格。",
+      "source_url": "https://arxiv.org/pdf/2612.02403#page=4",
+      "source_hash": "a0d0af1e487ce22f37d69fb7937c502d350e3ed7688357608682b7ccba7756d5",
+      "fulltext_hash": "374c1ae121bb05b6c4a0423b09b33fef85eff4dcefae7f3a82395eb4a2f9c928",
+      "extraction": "pdf-crop",
+      "page": 4,
+      "crop": {
+        "left": 105,
+        "top": 85,
+        "width": 835,
+        "height": 465
+      }
+    },
+    "arxiv:2612.02556": {
+      "asset": "assets/figures/2612.02556-e8a258144c5c.webp",
+      "sha256": "e8a258144c5c050a1ae34290642e809d0b7eff12ba378f5b1c1119495875a2ca",
+      "width": 730,
+      "height": 590,
+      "label": "Figure 2",
+      "kind": "系统框架图",
+      "reading_tip": "对照 10 Hz 任务规划和 40 Hz 接触修正，追踪语义上下文与时间化轨迹怎样约束力反馈。",
+      "source_url": "https://arxiv.org/pdf/2612.02556#page=3",
+      "source_hash": "bf2a44031cccf46111cf73337f937fcaf83b5e7194062c3324619cef95ad9999",
+      "fulltext_hash": "e7a00c7d5ef580eee67ee14968b78429432e24a13d12b0f017d290c634109a06",
+      "extraction": "pdf-crop",
+      "page": 3,
+      "crop": {
+        "left": 145,
+        "top": 530,
+        "width": 730,
+        "height": 590
+      }
+    },
+    "arxiv:2612.03175": {
+      "asset": "assets/figures/2612.03175-58d34a910950.webp",
+      "sha256": "58d34a910950c2fb0738ef05e70ddbce146471e4c93c156adc708c303b7a0a96",
+      "width": 820,
+      "height": 450,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "沿外视角三维缓存、目标位姿渲染和逐片段生成阅读，注意真实几何锚点如何抑制自回归漂移。",
+      "source_url": "https://arxiv.org/pdf/2612.03175#page=4",
+      "source_hash": "61c16de6bdf90c722cefa69e2d202afe7704ebef082cb5f9344a12ff5c42fa40",
+      "fulltext_hash": "237b50e4cef3059705a4a70069c1c38dd195940c567edb405e8c270e56dcd1b4",
+      "extraction": "pdf-crop",
+      "page": 4,
+      "crop": {
+        "left": 100,
+        "top": 120,
+        "width": 820,
+        "height": 450
+      }
+    },
+    "arxiv:2612.04169": {
+      "asset": "assets/figures/2612.04169-459c4ab0bc19.webp",
+      "sha256": "459c4ab0bc19f1de18b3d8415e34c97368f36fd6c603f49542c5774fd2e550d8",
+      "width": 675,
+      "height": 320,
+      "label": "Figure 1",
+      "kind": "系统框架图",
+      "reading_tip": "沿代码定义场景、实例级缓存和闭环生成三部分看驾驶视频如何接受可执行的运动控制。",
+      "source_url": "https://arxiv.org/pdf/2612.04169#page=1",
+      "source_hash": "4b24857f009b2b7475bfc6f8a6b569fac711e1654022ae858a12dfb661380203",
+      "fulltext_hash": "c9261499ec119988c30d397e11496492062326a635e65c7eb68a1ad86618fe44",
+      "extraction": "pdf-crop",
+      "page": 1,
+      "crop": {
+        "left": 175,
+        "top": 725,
+        "width": 675,
+        "height": 320
+      }
+    },
+    "arxiv:2612.04174": {
+      "asset": "assets/figures/2612.04174-3334f466bbf8.webp",
+      "sha256": "3334f466bbf89cfb92208114b3649059cf011d3b28da580d9ddc62936ffbeb1b",
+      "width": 820,
+      "height": 360,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "从运动补偿预测开始，追踪哪些视觉区域被写入多尺度 tubelet 记忆以减少长视频注意力成本。",
+      "source_url": "https://arxiv.org/pdf/2612.04174#page=3",
+      "source_hash": "b9f6cbf946e210e0f1d7ff50dacf235730b647090c3d190edd0675a01bab6bee",
+      "fulltext_hash": "65e53b4955243cb1322d6d424959660394e8b1285006e25331aec2ce29b134fc",
+      "extraction": "pdf-crop",
+      "page": 3,
+      "crop": {
+        "left": 100,
+        "top": 90,
+        "width": 820,
+        "height": 360
+      }
+    },
+    "arxiv:2612.04228": {
+      "asset": "assets/figures/2612.04228-df7b6467001f.webp",
+      "sha256": "df7b6467001f7687177da74da5b1953785983481e8c5b3907dae992a2ef56f4a",
+      "width": 770,
+      "height": 390,
+      "label": "Figure 3",
+      "kind": "方法框架图",
+      "reading_tip": "观察多视角 DiT 如何逐视角生成，并通过共享记忆和稀疏注意力保持不同视角同步。",
+      "source_url": "https://arxiv.org/pdf/2612.04228#page=5",
+      "source_hash": "bf53cf79b41cf251031e36f732e9fd1fee178ddfeeee73a1eaaf097d3a4ecb70",
+      "fulltext_hash": "bb7a36ddc3d4cb3e96d4ca1c3076882d8bc469b1052247a931fe263984bf48b4",
+      "extraction": "pdf-crop",
+      "page": 5,
+      "crop": {
+        "left": 125,
+        "top": 110,
+        "width": 770,
+        "height": 390
+      }
+    },
+    "arxiv:2612.04330": {
+      "asset": "assets/figures/2612.04330-94afa4fa1550.webp",
+      "sha256": "94afa4fa1550f8eb762c598818b0839a6d50a823cb45ab2a6ab5e9930292be24",
+      "width": 840,
+      "height": 420,
+      "label": "Figure 2",
+      "kind": "系统框架图",
+      "reading_tip": "沿场景重建、可复位沙箱排练和守门式真实执行阅读闭环，留意观察新鲜度和速度检查。",
+      "source_url": "https://arxiv.org/pdf/2612.04330#page=6",
+      "source_hash": "2179b3d25ea1ba5b0e664af1070e130abf3385f6fa9737156c94f96fa100ce94",
+      "fulltext_hash": "6f3174d152c93a80380f53832b77cba04986d0b3a2712da4948f1722d5b99016",
+      "extraction": "pdf-crop",
+      "page": 6,
+      "crop": {
+        "left": 90,
+        "top": 100,
+        "width": 840,
+        "height": 420
+      }
+    },
+    "arxiv:2612.04354": {
+      "asset": "assets/figures/2612.04354-6c06fa181d03.webp",
+      "sha256": "6c06fa181d038185c59333ad677b1e63beed54aeb7fb5b964020795b794d2e4a",
+      "width": 820,
+      "height": 330,
+      "label": "Figure 5",
+      "kind": "方法框架图",
+      "reading_tip": "对照源视频和目标视角 warp 两路条件，理解相机编码怎样帮助保留接触交互。",
+      "source_url": "https://arxiv.org/pdf/2612.04354#page=5",
+      "source_hash": "43d43526013458b670a0662fdceb7459c629f55a333c2940ce91f3fe977e2a89",
+      "fulltext_hash": "f52c3124027c5a25b00c93690cdd37b12f085f5d2897637690f8c944fe567a0f",
+      "extraction": "pdf-crop",
+      "page": 5,
+      "crop": {
+        "left": 100,
+        "top": 270,
+        "width": 820,
+        "height": 330
+      }
+    },
+    "arxiv:2612.04646": {
+      "asset": "assets/figures/2612.04646-627baa23b777.webp",
+      "sha256": "627baa23b777be666cddf195c036a256df803fe90bb06652a510e1aa7c3fcdfb",
+      "width": 840,
+      "height": 540,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "从指令和场景框进入分阶段价值图，再跟随代价梯度如何引导冻结策略去噪。",
+      "source_url": "https://arxiv.org/pdf/2612.04646#page=3",
+      "source_hash": "e412b788ee7dbc7c601a959cb4946f2f62b805a0e1806b81106f947f1fb3230b",
+      "fulltext_hash": "78f0609d3b48b504df973ed8f42aec992740014649a4c617162a025efd48450a",
+      "extraction": "pdf-crop",
+      "page": 3,
+      "crop": {
+        "left": 90,
+        "top": 80,
+        "width": 840,
+        "height": 540
+      }
+    },
+    "arxiv:2612.04959": {
+      "asset": "assets/figures/2612.04959-d50f9a41619a.webp",
+      "sha256": "d50f9a41619abea592a19ab169811830faf4241026a194d786f0c7da7d375ab0",
+      "width": 780,
+      "height": 350,
+      "label": "Figure 6",
+      "kind": "机制与方法图",
+      "reading_tip": "先看三种 KV 保留策略的对照，再追踪有界水库如何覆盖 middle 历史并偏向较早参照。",
+      "source_url": "https://arxiv.org/pdf/2612.04959#page=8",
+      "source_hash": "db6bd512461911216da90aa727360ff9f5206c470902739cddbb748c4961e8a0",
+      "fulltext_hash": "c33a7420392ab5403cba13f13b25bc8547dbd421a3561283bd12f82e9b6a47dd",
+      "extraction": "pdf-crop",
+      "page": 8,
+      "crop": {
+        "left": 110,
+        "top": 630,
+        "width": 780,
+        "height": 350
+      }
     }
   },
-  "revision": "539fc2d368b343827427"
+  "revision": "53b35310b6371b68542c"
 }
