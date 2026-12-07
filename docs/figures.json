@@ -1514,7 +1514,105 @@
         "width": 780,
         "height": 350
       }
+    },
+    "arxiv:2612.06016": {
+      "asset": "assets/figures/2612.06016-7b08fd081130.webp",
+      "sha256": "7b08fd0811300837e7fdb93dfd86e0fec178b3bb1347c18b5ee2e91d6083cc8e",
+      "width": 1596,
+      "height": 623,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "沿图中 LCG 到 RGG 的路径看指令怎样变成目标相机/点图，再转成目标视角的几何条件。",
+      "source_url": "https://arxiv.org/html/2612.06016v1#S3.F2",
+      "source_hash": "82b98df468ba1829361d0b80c833d0e6e1c2ce99e0d9d8c7b8be392c0087dbc5",
+      "fulltext_hash": "5e984c1060d065e74aa1b831fde26c6e326c725c06eef923744d7c9bfe8e11d8",
+      "extraction": "original-figure",
+      "figure_id": "S3.F2"
+    },
+    "arxiv:2612.06133": {
+      "asset": "assets/figures/2612.06133-d136f66ff8ea.webp",
+      "sha256": "d136f66ff8ea398fbecb31bc9aabff994350c28730a2c94abac5c2cdbdca9d7f",
+      "width": 1600,
+      "height": 900,
+      "label": "Figure 1",
+      "kind": "任务动机图",
+      "reading_tip": "看不同揭示历史如何导致当前视图相同但正确首选动作不同，理解记忆问题。",
+      "source_url": "https://arxiv.org/html/2612.06133v1#S1.F1",
+      "source_hash": "8f486d998af2623b3f8aea46834b004e3eec8336926fbd679a34239f21f5a2c2",
+      "fulltext_hash": "38d96c7b7aa363dae4065c404d9cdfd6bae1423864b08e6c36110076a52f7227",
+      "extraction": "original-figure",
+      "figure_id": "S1.F1"
+    },
+    "arxiv:2612.06159": {
+      "asset": "assets/figures/2612.06159-e8faef728bc3.webp",
+      "sha256": "e8faef728bc3ca727a076aaabb0cd8f5c0b4c44e56a01f41d16a57ce81ad8e36",
+      "width": 2200,
+      "height": 1019,
+      "label": "Fig. 3",
+      "kind": "方法框架图",
+      "reading_tip": "看生成动作、跟踪器和可微世界模型之间的反馈闭环，特别留意执行误差如何回传。",
+      "source_url": "https://arxiv.org/html/2612.06159v1#S3.F3",
+      "source_hash": "a4b5343f911005e454ecb21621a5e79207f1a3394715b59ef74712590ea4c2e1",
+      "fulltext_hash": "3eb59f1a5365f9439f81a46a7290acba20be560612ad10433d46ddb766fe1bdc",
+      "extraction": "original-figure",
+      "figure_id": "S3.F3"
+    },
+    "arxiv:2612.06805": {
+      "asset": "assets/figures/2612.06805-938e937a4881.webp",
+      "sha256": "938e937a4881ae27431eb474e86f0bdde31db94ccafe57d1dcc18712198aecda",
+      "width": 1389,
+      "height": 846,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "对照理解和生成两条路径，关注时间线文本如何对齐因果动作槽位及并行生成。",
+      "source_url": "https://arxiv.org/html/2612.06805v1#S2.F2",
+      "source_hash": "ff56a5a0e8dab36a3d17a2e1efb3dfd6f97be11586f97cfd2df1870c376826e6",
+      "fulltext_hash": "b14ca7ebcbdbb399ea1b509aaf15788b6c3673c8d81a1f3b4949a23094831810",
+      "extraction": "original-figure",
+      "figure_id": "S2.F2"
+    },
+    "arxiv:2612.06860": {
+      "asset": "assets/figures/2612.06860-4e7e47ff6beb.webp",
+      "sha256": "4e7e47ff6beb508d41c7528bed368db513372be47ba4dcc37c376b6312b14a0d",
+      "width": 2200,
+      "height": 897,
+      "label": "Figure 1",
+      "kind": "方法框架图",
+      "reading_tip": "顺着系统框图看语言规格如何进入预测求解，再由执行反馈触发分层修正。",
+      "source_url": "https://arxiv.org/html/2612.06860v1#S3.F1",
+      "source_hash": "5938d984a9e9d2302cf6b5ff84b385891612d45b1b1f072029da7d1432699004",
+      "fulltext_hash": "4c0be77237d769d93adaa60151ad5663a3dfc39b903152db42e73d63c9a92e2b",
+      "extraction": "original-figure",
+      "figure_id": "S3.F1"
+    },
+    "arxiv:2612.07343": {
+      "asset": "assets/figures/2612.07343-8b269cd8f284.webp",
+      "sha256": "8b269cd8f284376b38fa64df8e110bc5e83c38554e7be4f41b1de31e0b58d935",
+      "width": 2200,
+      "height": 1097,
+      "label": "Figure 1",
+      "kind": "方法框架图",
+      "reading_tip": "按图中 read-compose-act 三步看稀疏探针如何恢复隐藏场，并与物理定律组合预测新运动。",
+      "source_url": "https://arxiv.org/html/2612.07343v1#S1.F1",
+      "source_hash": "b0972f4c8bb7b9cb4efcc277522eea3c729a47e86f028cd57b9af184ec3deae4",
+      "fulltext_hash": "b884671f93d7e78c52e0fdc287ef46d32d5c95d445311e2a90612a1959ee8d05",
+      "extraction": "original-figure",
+      "figure_id": "S1.F1"
+    },
+    "arxiv:2612.07450": {
+      "asset": "assets/figures/2612.07450-04815551a3db.webp",
+      "sha256": "04815551a3dbbda512db939e1991c916f047c5da22c6c7d0de327f3dc6ba5bcd",
+      "width": 1600,
+      "height": 900,
+      "label": "Figure 1",
+      "kind": "动机与方法概览图",
+      "reading_tip": "观察多视角与触觉输入为何会让现有策略退化，以及 AM-TEC 如何按 token 路由额外专家计算。",
+      "source_url": "https://arxiv.org/html/2612.07450v1#S1.F1",
+      "source_hash": "252e960c2fb066019964f0b8d6716e1b5e0f0a8a0679b5d02f85b1593b37807d",
+      "fulltext_hash": "6b9346c542a574578f48f6b577a548dfe189d00fa8d21bd9a5f1ce85af9dacc3",
+      "extraction": "original-figure",
+      "figure_id": "S1.F1"
     }
   },
-  "revision": "53b35310b6371b68542c"
+  "revision": "2ec19dff5a170804d211"
 }
