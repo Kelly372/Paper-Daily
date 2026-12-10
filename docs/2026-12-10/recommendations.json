@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-10",
+  "target_date": "2026-12-09",
+  "window": {
+    "from": "2026-12-07",
+    "to": "2026-12-09",
+    "timezone": "Asia/Shanghai"
+  },
+  "generated_at": "2026-12-10T03:30:55.931Z",
+  "retrieved_at": "2026-12-10T03:01:10.778Z",
+  "sources": [
+    {
+      "source": "arXiv",
+      "status": "truncated",
+      "count": 1500,
+      "total": 1649,
+      "error": null,
+      "coverage": "2026-12-07 至 2026-12-09（Asia/Shanghai；API UTC 提交时间窗口 202612061600–202612101559；不等同于公告日）"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-09",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-09"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-08",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-08"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-07",
+      "status": "failed",
+      "count": 0,
+      "error": "huggingface.co: fetch failed (ECONNRESET)",
+      "url": "https://huggingface.co/api/daily_papers?date=2026-12-07"
+    },
+    {
+      "source": "本地缓存",
+      "status": "cached_fallback",
+      "count": 42,
+      "cached_at": "2026-12-09T03:01:36.144Z",
+      "coverage": "接口失败或部分返回；仅补回窗口内缺失记录，缓存时间 2026-12-09T03:01:36.144Z"
+    },
+    {
+      "source": "Hugging Face",
+      "status": "browser_assisted",
+      "count": 8,
+      "url": "https://huggingface.co/papers/date/2026-12-09",
+      "date": "2026-12-09",
+      "retrieved_at": "2026-12-10T03:01:00.732Z",
+      "coverage": "网页辅助核验当日列表，补录8篇相关论文；非完整列表覆盖。论文元数据来自arXiv原始记录。"
+    },
+    {
+      "source": "机器之心",
+      "status": "browser_assisted",
+      "count": 0,
+      "url": "https://www.jiqizhixin.com/articles",
+      "date": "2026-12-09",
+      "retrieved_at": "2026-12-10T03:01:00.737Z",
+      "coverage": "检查公开文章库及2026年12月9日站内域名搜索；网页仅返回导航/登录，检索未核验出当日原论文，存在覆盖缺口，不覆盖公众号私有内容。"
+    }
+  ],
+  "candidates_count": 1542,
+  "analysed_count": 9,
+  "quality_threshold": 70,
+  "papers": [
+    {
+      "key": "arxiv:2612.13428",
+      "arxiv_id": "2612.13428",
+      "doi": "",
+      "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+      "abstract": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \\textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50\\% replacement on VBench Short and Long, while a nominal 75\\% budget achieves a 2.14$\\times$ speedup and 51.7\\% peak memory reduction at 921 frames alongside a 4.19$\\times$ faster layer selection.",
+      "authors": [
+        "Liuzhou Zhang",
+        "Disen Lan",
+        "Harold Haodong Chen",
+        "Yuanlei Wang",
+        "Jingwen Wu",
+        "Kexu Cheng",
+        "Zhenhao Zhang",
+        "Haoqin Hong",
+        "Xinye Li",
+        "Harry Yang"
+      ],
+      "url": "https://arxiv.org/abs/2612.13428",
+      "published": "2026-12-08T16:05:38Z",
+      "topics": [
+        "流式生成",
+        "视频生成",
+        "大模型"
+      ],
+      "sources": [
+        "arXiv",
+        "Hugging Face"
+      ],
+      "discovery_dates": [
+        "2026-12-09"
+      ],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.13428v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 88,
+        "priority_topics": [
+          "流式生成"
+        ],
+        "title_zh": "VHA：联合写入跨帧记忆，加速自回归视频生成",
+        "abstract_zh": "混合注意力能限制自回归视频生成中不断增长的KV缓存，但将预训练模型转为这种结构，需要让紧凑记忆更新与分块生成一致，并避免替换层的误差沿网络累积。本文提出视频混合注意力VHA，将重叠局部softmax窗口与多帧联合记忆更新结合：所有离开窗口的相关帧在同一历史先验下通过一次线性求解写入，消除逐帧处理顺序依赖，同时保留时间位置。离散层选择DLS通过全网络特征对齐，在固定预算下联合挑选替换层。结合三阶段蒸馏，50%替换在VBench短、长视频上保持教师级质量；名义75%预算在921帧时获得2.14倍加速和51.7%峰值显存下降，选层速度提升4.19倍。",
+        "reason": "直接研究流式视频的历史KV压缩与更新；联合写入和选层均有独立消融，适合与前期长时记忆论文对照。",
+        "introduction_zh": "自回归视频越生成越长，完整KV缓存的容量和读取成本就越大。只留下局部窗口会忘记远处内容，把历史压成固定状态又可能丢失人物细节。本文指出，视频按chunk一起生成，相关帧也一起离开窗口，因此逐帧更新记忆会引入人为的写入顺序偏差。另一个问题是替换多个注意力层时，单层看起来很小的误差会沿深度传播。作者分别用跨帧联合拟合和整网离散选层解决这两个问题。",
+        "method_takeaway": "把离开局部窗口的一组干净帧共同拟合进同一记忆状态，再根据整网误差联合决定哪些注意力层适合压缩。",
+        "framework_zh": "生成当前chunk时，模型同时读两种历史：最近几帧的完整KV保留在局部softmax窗口，更早的内容则由每个头的固定大小矩阵概括。当前查询既读取局部细节，也从历史矩阵取出信息，经学习门控合并。整个去噪过程中历史矩阵保持只读，避免把尚未完成的噪声预测写进记忆。\n\n一个chunk生成完成后，末尾重叠帧继续留在局部窗口，其余离窗帧才被写入。作者不按第一帧、第二帧依次覆盖旧记忆，而让整组帧同时约束一个新矩阵：它既不能无故偏离经过通道遗忘后的旧状态，又要能够用各帧的key重建对应value。该加权最小二乘目标能通过一次线性求解完成。帧在程序中先后排列不再改变结果，但key仍带原始位置RoPE，因此并没有抹去视频时间。只写离窗的干净帧也避免重复计入重叠帧。\n\n模型转换先逐层拟合原注意力输出，再在固定替换数量下搜索整组层，最后联合蒸馏。DLS在真实离散替换结构上比较师生中间特征，考虑上游替换对下游的影响。最终收益来自紧凑记忆和谨慎替换共同作用，不能把它理解为直接裁剪原KV就获得同样效果。",
+        "pipeline": "历史局部KV与固定记忆 → 分块去噪只读 → 离窗干净帧联合写入 → 下一chunk",
+        "results": "作者在832×480、四GPU设置下报告：921帧时50%替换加速1.55倍，名义75%替换加速2.14倍、峰值显存下降51.7%；50%配置VBench Short/Long为87.83/86.68。关掉记忆读取后Long降至85.44。选层时间由ARR的243.83分钟降为58.14分钟。峰值显存统计为各卡峰值之和，不能当作同步总峰值。",
+        "limitations": "分析保留：固定容量状态仍可能损失细粒度历史；更多替换层带来质量与效率权衡。结果依赖特定骨干、四GPU部署及蒸馏，不代表任意现有模型无需训练即可获得相同加速。",
+        "evidence": [
+          {
+            "section": "S3.SS2.SSS0.Px3",
+            "claim": "联合多帧KV拟合与一次线性求解"
+          },
+          {
+            "section": "S3.SS3.SSS0.Px2",
+            "claim": "离散层集合按整网特征对齐选择"
+          },
+          {
+            "section": "S4.SS2.SSS0.Px2",
+            "claim": "长序列效率"
+          },
+          {
+            "section": "S4.SS3",
+            "claim": "记忆与更新消融"
+          }
+        ],
+        "fulltext_hash": "c0eb3c63b3980c074a9ec07c8eb2d1883f621ab1086852485933a2dcfb3d84d0",
+        "analysed_at": "2026-12-10T03:21:09.964Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 98,
+      "evidence": [
+        {
+          "section": "S3.SS2.SSS0.Px3",
+          "claim": "联合多帧KV拟合与一次线性求解",
+          "url": "https://arxiv.org/html/2612.13428v1#S3.SS2.SSS0.Px3"
+        },
+        {
+          "section": "S3.SS3.SSS0.Px2",
+          "claim": "离散层集合按整网特征对齐选择",
+          "url": "https://arxiv.org/html/2612.13428v1#S3.SS3.SSS0.Px2"
+        },
+        {
+          "section": "S4.SS2.SSS0.Px2",
+          "claim": "长序列效率",
+          "url": "https://arxiv.org/html/2612.13428v1#S4.SS2.SSS0.Px2"
+        },
+        {
+          "section": "S4.SS3",
+          "claim": "记忆与更新消融",
+          "url": "https://arxiv.org/html/2612.13428v1#S4.SS3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S0.F1",
+          "caption": "Figure 1: Overview of qualitative results and efficiency of our proposed VHA and DLS. (a) Samples generated by VHA (50% replacement). (b) Our Discrete Layer Selection (DLS) cuts selection time by 4.19×4.19\\times over the isolated layer-ranking baseline (ARR). (c, d) At 921 frames (75% replacement), VHA accelerates generation by 2.14×2.14\\times and reduces peak memory by 51.7%51.7\\% over Causal Forcing [39].",
+          "url": "https://arxiv.org/html/2612.13428v1#S0.F1",
+          "source_url": "https://arxiv.org/html/2612.13428v1#S0.F1"
+        },
+        {
+          "id": "S2.F2",
+          "caption": "Figure 2: Overview of VHA and DLS. (a) VHA keeps memory read-only during denoising, retains overlap locally, and commits outgoing clean frames via a single joint solve with channel-wise retention. (b) DLS learns layer scores by aligning frozen teacher–student features under an exact Top-KK budget. (Bottom) conversion-to-inference pipeline (schematic layer choices).",
+          "url": "https://arxiv.org/html/2612.13428v1#S2.F2",
+          "source_url": "https://arxiv.org/html/2612.13428v1#S2.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.12018",
+      "arxiv_id": "2612.12018",
+      "doi": "",
+      "title": "Plan2Stream: Real-Time Long Audio-Video Generation with Continuous Planning",
+      "abstract": "Streaming generation faces a trade-off: larger temporal chunks can improve temporal coherence, while smaller chunks reduce output latency. Plan-then-synthesis designs offer a way to ease this tension by using compact long-range plans to guide synthesis in shorter chunks. However, real-time long streaming poses two challenges: waiting for the full plan delays output, while using all accumulated plans increases cost and extends the plan context beyond the lengths seen during training. To address these challenges, we present Plan2Stream, a two-stage system that continuously plans ahead of synthesis, so synthesis begins once the first plan chunk is ready and each short synthesis chunk receives future guidance throughout denoising. Our Training-Aligned Rolling Guidance and Plan-Aligned RoPE keep the plan context bounded and temporally aligned with synthesis while preserving the short-clip training layout. To enable high-quality output in real time, we jointly distill both stages for four-step generation using an on-policy hybrid formulation that unifies distinct audio and video objectives through their respective conditional moments. We extend training to long self-generated rollouts and use a distributed runtime to overlap planning, synthesis, and decoding for continuous output. Plan2Stream supports eight text-, image-, and audio-conditioned tasks with a single model, and generates hour-scale streams with an end-to-end throughput of 58 FPS at $640 \\times 352$ and 24 FPS at $960 \\times 544$.",
+      "authors": [
+        "Lin Zhao",
+        "Xinru Jiang",
+        "Zhengang Li",
+        "Hyeonho Jeong",
+        "Hongwu Peng",
+        "Haoran You",
+        "Ohiremen Dibua",
+        "Yan Kang",
+        "Xue Lin",
+        "Yifan Gong"
+      ],
+      "url": "https://arxiv.org/abs/2612.12018",
+      "published": "2026-12-07T20:09:48Z",
+      "topics": [
+        "流式生成",
+        "视频生成"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.12018v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 88,
+        "priority_topics": [
+          "流式生成"
+        ],
+        "title_zh": "Plan2Stream：一边提前规划、一边实时合成音视频",
+        "abstract_zh": "长chunk有利于联合建模时间关系，小chunk则降低流式输出延迟。Plan2Stream以共享权重并行执行低分辨率长段规划与高分辨率短段合成，让合成持续获得未来规划条件。训练对齐的滚动指导限制规划上下文，同时保持短片训练时的条件布局；Plan-Aligned RoPE在有界坐标中对齐规划、当前视频与缓存。音频和视频采用不同噪声构造的混合在策略蒸馏，将两阶段压至四步，并在生成历史上进行长轨迹训练。分布式运行重叠规划、合成和解码，支持八项视频/音视频任务和小时级连续生成；四GPU端到端速度约为360p的58FPS、540p的24FPS。",
+        "reason": "核心贡献直接针对实时音视频流，包含规划窗口、RoPE、分模态蒸馏及端到端延迟证据；与此前长时位置编码讨论相关。",
+        "introduction_zh": "流式生成如果每次只看极短片段，容易缺少对下一段动作和声音的准备；一次联合生成很长片段又会让用户等待。先做好完整规划再合成，也会随视频变长而推迟首帧。本文让低成本规划持续领先合成，将长时间建模和短时间输出同时运行，并解决规划缓存无界增长、时间坐标外推及音视频少步蒸馏质量不均衡的问题。",
+        "method_takeaway": "用持续领先的低分辨率长段计划指导短chunk合成，并让规划窗口和位置坐标一起滚动，维持有限成本与低输出延迟。",
+        "framework_zh": "系统用同一组13B总参数、每token约3B激活参数的多模态MoE运行两个阶段。规划以一半宽、高和帧率生成8/3秒内容，合成以24FPS生成2/3秒完整片段。第一份计划完成即可开始输出，规划器同时准备下一段；合成查询读取已完成计划的KV，计划从不依赖合成，因此两条计算可以并行。未来信息来自系统提前生成的计划，并非提前取得真实未来视频。\n\n不能把所有计划无限堆给合成器。滚动窗口保留固定时长，当前输出之前和之后各有多少计划、窗口在哪个完整规划块末尾推进，都匹配短视频训练的布局。位置编码同步更新：规划器把当前块及最近历史整体平移至固定上界；合成器以规划窗口左端为原点，对计划、当前块和最近历史共同平移。初始sink另行放到有界偏移，避免它和当前视频的相对距离持续增大。\n\n两个阶段均压到四次去噪。视频使用独立重新加噪的DMD式更新，音频保留一部分预测噪声残差形成MMD式更新，以兼顾画面和声音；师生获得相同生成历史及可见计划。最后进行长轨迹训练，并按规划轻、合成重的负载分配GPU，同时重叠解码。实时性能是这些模型与运行系统共同作用的结果。",
+        "pipeline": "任务输入 → 提前生成紧凑计划 → 滚动条件指导短chunk合成 → 重叠解码输出",
+        "results": "四张H100上，960×544端到端24.12FPS、首输出2.65秒；640×352为57.80FPS、2.03秒。180秒消融的后30秒VQ，全球时间坐标为1.57，Plan-Aligned RoPE为4.39；移除未来计划指导则由4.39降至3.31。长计划/短合成相较长/长方案，首输出从5.99降至2.65秒，FVD由446.06变为449.58。",
+        "limitations": "实时540p依赖四张H100，不能理解为单卡24FPS。训练含内部数据，复现可得性受限；小时级运行展示不等于对小时级复杂叙事一致性的全面定量验证。固定窗口与sink重定位仍不能完整保存无限久的事件历史。",
+        "evidence": [
+          {
+            "section": "S3.SS2",
+            "claim": "两阶段并发及有界滚动窗口"
+          },
+          {
+            "section": "S3.SS3",
+            "claim": "规划对齐的RoPE与sink位置"
+          },
+          {
+            "section": "S4.SS2",
+            "claim": "音视频不同噪声构造的混合蒸馏"
+          },
+          {
+            "section": "S6.SS4",
+            "claim": "端到端四H100吞吐和首输出"
+          },
+          {
+            "section": "S6.SS5.SSS3",
+            "claim": "位置编码消融"
+          }
+        ],
+        "fulltext_hash": "3b418156f16ee914b569734ecea6d238efa6082fee30c178f1932151ea9f87f1",
+        "analysed_at": "2026-12-10T03:21:09.982Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 98,
+      "evidence": [
+        {
+          "section": "S3.SS2",
+          "claim": "两阶段并发及有界滚动窗口",
+          "url": "https://arxiv.org/html/2612.12018v1#S3.SS2"
+        },
+        {
+          "section": "S3.SS3",
+          "claim": "规划对齐的RoPE与sink位置",
+          "url": "https://arxiv.org/html/2612.12018v1#S3.SS3"
+        },
+        {
+          "section": "S4.SS2",
+          "claim": "音视频不同噪声构造的混合蒸馏",
+          "url": "https://arxiv.org/html/2612.12018v1#S4.SS2"
+        },
+        {
+          "section": "S6.SS4",
+          "claim": "端到端四H100吞吐和首输出",
+          "url": "https://arxiv.org/html/2612.12018v1#S6.SS4"
+        },
+        {
+          "section": "S6.SS5.SSS3",
+          "claim": "位置编码消融",
+          "url": "https://arxiv.org/html/2612.12018v1#S6.SS5.SSS3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S6.T2",
+          "caption": "Table 2: Audio–video generation at 60 seconds. We report results on StreamAV-Bench Progressive cases and 100 prompts constructed by our pipeline. Params. reports total parameters in billions, with Plan2Stream’s approximately 3B active parameters per token in parentheses. Bold and underlined indicate the best and second-best results.",
+          "url": "https://arxiv.org/html/2612.12018v1#S6.T2",
+          "source_url": "https://arxiv.org/html/2612.12018v1#S6.T2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.12341",
+      "arxiv_id": "2612.12341",
+      "doi": "",
+      "title": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+      "abstract": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content. Existing methods typically preserve history through post-hoc selection or compression of previously generated visual representations and reuse them as static context. While effective for preserving past information, these static memories cannot adapt to evolving video dynamics and may lead to quality degradation during long rollouts. In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution. Specifically, memory is represented as compact latent tokens that are jointly denoised with video tokens in a shared diffusion transformer. At each step, the previous memory state guides video synthesis, while newly generated content is incorporated into the next memory state to support subsequent generation. To mitigate optimization conflicts between video generation and memory evolution, we introduce Dual-LoRA Self-Attention, which decouples their parameter adaptations. We further introduce a Historical Readout Task that explicitly supervises the evolving memory to retain future-useful information, such as subject identity. Extensive experiments on LTX and Wan demonstrate improved short-video quality and long-horizon performance under bounded memory constraints. The code is available at https://github.com/wangruoyu02/ARMem.",
+      "authors": [
+        "Ruoyu Wang",
+        "Qingdong He",
+        "Xu Peng",
+        "Yu Wu",
+        "Yabiao Wang"
+      ],
+      "url": "https://arxiv.org/abs/2612.12341",
+      "published": "2026-12-08T02:27:39Z",
+      "topics": [
+        "流式生成",
+        "视频生成",
+        "主体控制"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.12341v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 87,
+        "priority_topics": [
+          "流式生成",
+          "主体控制"
+        ],
+        "title_zh": "ARMem：随视频共同去噪并递归更新的潜在记忆",
+        "abstract_zh": "自回归视频扩展到长时间时，通常保留、选择或压缩历史视觉表示，但这种事后历史管理可能限制场景推进。ARMem将视频生成与记忆演化统一为自回归过程，在共享DiT中联合去噪当前视频和紧凑记忆token。当前视频读取上一记忆，新记忆融合旧状态与当前内容并传到下一块。作者以读写分离的LoRA缓解即时生成与记忆保存之间的优化冲突，再通过仅凭记忆重建历史主体的任务明确监督身份保留。在Wan与LTX骨干上，方法改善短视频质量和长时一致性，展示最长240秒的自回归生成。",
+        "reason": "直接研究流式生成中的学习式递归记忆，区别于裁剪已有KV；读写掩码、跨chunk训练梯度和身份读出监督均有方法与消融依据。",
+        "introduction_zh": "长视频既要记住人物，也要不断产生新事件。反复调用旧帧有时会把生成锁在已有画面，简单丢掉历史又会导致身份漂移。ARMem把记忆视为每个chunk需要重新生成的状态，使其能吸收新内容并保存长久属性。由于生成画面与写入记忆的目标不同，作者同时设计参数分工和历史重建监督，避免紧凑记忆成为无人约束的隐藏变量。",
+        "method_takeaway": "每生成一个视频chunk，同时生成下一份紧凑记忆，并用后续生成与历史身份重建共同教会它保留什么。",
+        "framework_zh": "每个chunk开始时，模型拥有上一块留下的16个记忆token、一个初始latent帧和六个最近latent帧。当前视频与待更新记忆分别从独立噪声开始，在同一DiT里逐步去噪。视频查询只读已经完成的旧记忆和保留画面；新记忆查询还可读取正在生成的视频，因此能把这次发生的事情写入。视频不能反过来读取尚未完成的新记忆，避免一边写、一边依赖自己未确定的内容。\n\n完成后，干净视频进入输出和最近窗口，新记忆替代旧记忆供下一chunk使用。它是学习得到的紧凑latent状态，并非从旧帧选出的16个像素块，也不是直接保存16份原始KV。注意力内的读和写使用不同LoRA，使同一骨干可以分别适应生成与记忆更新；每个分支根据自己的投影处理被允许读取的源token。\n\n训练不仅要求当前画面好看，还要让未来损失能回到早先的记忆更新。作者先无梯度生成轨迹，再顺序重算各块记忆，保留跨块梯度。另一个训练分支只读旧记忆，重建同一主体不同姿态、视角的图像裁块，禁止从当前视频偷看答案。这个辅助分支只在训练中使用，作用是明确告诉递归记忆：场景可以变化，人物身份需要长期可恢复。",
+        "pipeline": "旧记忆与短期画面 → 视频/新记忆联合去噪 → 视频输出、记忆替换 → 后续chunk",
+        "results": "Wan骨干30/60秒VBench-Long平均分为76.41/76.39；5秒T2V总分84.57。LTX的I2V动态程度由原双向模型18.94升至29.84，主体/背景指标略升。参数量匹配的Wan消融中，Dual-LoRA五项指标均高于共享LoRA；但部分消融指标并非全部改善，例如无记忆的30秒Quality为82.24，完整模型82.14。",
+        "limitations": "主要定量长视频评测为30和60秒，240秒展示不能当作同规模统计；LTX组对比的OmniForcing采用更旧LTX-2骨干，跨模型差距不能全部归因于记忆机制。16个状态token仍是容量瓶颈，身份重建监督也不保证复杂多对象事件被完整保存。",
+        "evidence": [
+          {
+            "section": "S3.SS2.SSS0.Px2",
+            "claim": "非对称读写与防泄漏"
+          },
+          {
+            "section": "S3.SS3.SSS0.Px1",
+            "claim": "Dual-LoRA与跨块顺序重放梯度"
+          },
+          {
+            "section": "S3.SS4",
+            "claim": "历史身份读出任务"
+          },
+          {
+            "section": "S4.SS2.SSS0.Px2",
+            "claim": "30/60秒结果"
+          },
+          {
+            "section": "S4.SS2.SSS0.Px3",
+            "claim": "消融和容量结果"
+          }
+        ],
+        "fulltext_hash": "ce5c24465de3d869834c684b7167a56cc823e908680e470404488514806e7ffa",
+        "analysed_at": "2026-12-10T03:21:09.979Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 97,
+      "evidence": [
+        {
+          "section": "S3.SS2.SSS0.Px2",
+          "claim": "非对称读写与防泄漏",
+          "url": "https://arxiv.org/html/2612.12341v1#S3.SS2.SSS0.Px2"
+        },
+        {
+          "section": "S3.SS3.SSS0.Px1",
+          "claim": "Dual-LoRA与跨块顺序重放梯度",
+          "url": "https://arxiv.org/html/2612.12341v1#S3.SS3.SSS0.Px1"
+        },
+        {
+          "section": "S3.SS4",
+          "claim": "历史身份读出任务",
+          "url": "https://arxiv.org/html/2612.12341v1#S3.SS4"
+        },
+        {
+          "section": "S4.SS2.SSS0.Px2",
+          "claim": "30/60秒结果",
+          "url": "https://arxiv.org/html/2612.12341v1#S4.SS2.SSS0.Px2"
+        },
+        {
+          "section": "S4.SS2.SSS0.Px3",
+          "claim": "消融和容量结果",
+          "url": "https://arxiv.org/html/2612.12341v1#S4.SS2.SSS0.Px3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F4",
+          "caption": "Figure 4: Overview of the proposed framework for joint autoregressive video generation and recurrent latent memory updating. We employ Dual-LoRA Self-Attention across token groups, enabling interactions between memory reading (video generation) and memory writing while mitigating gradient conflicts. The Historical Readout Task reconstructs identity targets from memory alone, providing explicit supervision for long-term identity retention.",
+          "url": "https://arxiv.org/html/2612.12341v1/method.png",
+          "source_url": "https://arxiv.org/html/2612.12341v1#S3.F4"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.13372",
+      "arxiv_id": "2612.13372",
+      "doi": "",
+      "title": "MotionMontage: Towards Controllable Cinematic Human-Camera Motion Generation",
+      "abstract": "Cinematic 3D performances require tightly coupling human motion with camera movement, part-level close-ups, and mid-action shot cuts. However, existing text-driven methods mostly generate human motion or camera trajectories separately and are restricted to single-shot, full-body framing. To bridge this gap, we construct MotionMontage, a large-scale dataset of 269K human-camera sequences spanning 540 hours, featuring continuous camera movements, part-level close-ups, and multi-shot transitions. Combining procedural synthesis with 3D movie reconstructions, it pairs each sequence with geometry-grounded descriptions of both the action and cinematographic intent. Building on this dataset, we propose MontageDiT, a flow-matching diffusion transformer that jointly denoises 3D human motion and multi-shot camera trajectories on a shared time grid. By combining subject-centric coordinates, shot-masked attention, and image-space framing supervision, MontageDiT handles within-shot dynamics, part-level close-ups, and hard cuts in a single generation process. Experiments on joint and motion-conditioned generation show marked gains in trajectory realism, framing accuracy, and temporal smoothness.",
+      "authors": [
+        "Ruizhang Xu",
+        "Yunqi Zhao",
+        "Zhongyuan Hu",
+        "Jun Dong",
+        "Jiazhi Shu",
+        "Lijie Guo",
+        "Ronghui Li",
+        "Jie Guo",
+        "Di Kang",
+        "Linchao Bao",
+        "Xiu Li"
+      ],
+      "url": "https://arxiv.org/abs/2612.13372",
+      "published": "2026-12-08T15:32:10Z",
+      "topics": [
+        "运动与运动控制",
+        "相机控制"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.13372v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 86,
+        "priority_topics": [
+          "运动与运动控制",
+          "相机控制"
+        ],
+        "title_zh": "MotionMontage：同步生成人物动作与多镜头运镜",
+        "abstract_zh": "电影式三维表演需要将人物动作、相机运动、局部特写和动作中途切镜紧密结合，但现有文本驱动方法多把人物与相机分开生成，并限于单镜头全身构图。作者构建包含约26.9万段、540小时的人物—相机序列数据集MotionMontage，融合程序合成和电影三维重建，提供动作及摄影意图的几何依据描述。MontageDiT在共享时间网格上同步去噪三维动作与多镜头相机轨迹，结合主体中心坐标、镜头屏蔽注意力和图像空间构图监督，在统一采样中处理镜头内动态、局部特写及硬切。实验在联合生成与给定动作生成两种设置下改善轨迹真实性、构图准确性和时间平滑性。",
+        "reason": "运动与相机协同是核心贡献，特别针对手部/面部特写和切镜边界；有明确的数据构造、同步采样消融及构图度量。",
+        "introduction_zh": "人物转身时镜头推向脸部，随后切到手部特写，需要身体动作与镜头精确配合。已有方法往往先生成动作再补相机，或只会连续拍摄全身。局部特写对小误差特别敏感，硬切又要求相机突然变化而人物仍连续。本文通过补足多镜头、局部构图数据，并让相机在人物动作逐步形成时同步跟随，解决这一组合需求。",
+        "method_takeaway": "保持人物动作连续，在每个去噪步把当前人体估计提供给按镜头隔离的相机网络，使特写能跟随身体、硬切不破坏动作。",
+        "framework_zh": "输入分为人物动作提示和带时间区间的镜头脚本。冻结的HY-Motion产生人物运动，Camera DiT产生相对骨盆的位置、旋转和视场角。两者沿同一去噪时间表前进：每一步先从人物分支得到当前干净动作估计，计算骨盆与关节位置，再按各镜头的时间范围交给相机分支。因此相机能从粗略位移到细致姿态持续跟随人物，而非只跟踪一个最终根节点轨迹。信息只从人物传向相机，所谓联合生成不是让人物反过来迎合镜头。\n\n相机内部在切镜处重启局部位置编码，并通过注意力掩码阻断跨镜头平滑；所有镜头仍共享同一条连续人物动作。镜头内用受约束的低通输出头减小抖动，避免把硬切当成应被平滑的噪声。训练时相机既见干净动作，也见与自己噪声水平一致的未完成动作，以减少部署时的条件分布差异。\n\n只回归三维相机参数不保证手或脸出现在画面中。构图损失把目标关节投影到二维图像，约束位置、中心和尺度；对已经出框的特写目标，额外的视线方向损失仍提供纠偏信号。角速度和角加速度匹配抑制抖动，同时保留有意的快速摇镜。输出是可渲染的三维人物与相机轨迹，不是直接输出写实RGB电影。",
+        "pipeline": "动作提示与分镜脚本 → 人物/相机同步去噪 → 镜头内构图与平滑 → 连续动作及多段相机轨迹",
+        "results": "同一单镜头测试集：给定GT动作时，相机FDCLaTr由DIRECTOR的14.85降为2.55；联合生成时对比PulpMotion，FDFraming由70.03降为2.32，出框率由4.768%降为0.045%。相同权重的先动作后相机两阶段采样FDCLaTr为10.12，同步采样为8.91。",
+        "limitations": "基线能力和输入不同：DIRECTOR没有完整姿态与目标部位，人物质量收益也部分来自冻结的HY-Motion。主要实验使用真实切镜时间；自动切镜规划仅比时长先验高0.5个F1百分点。尚未解决多人和相机反向影响人物表演。",
+        "evidence": [
+          {
+            "section": "S4.SS2.SSS0.Px1",
+            "claim": "单向人物至相机的同步采样"
+          },
+          {
+            "section": "S4.SS4.SSS0.Px1",
+            "claim": "二维投影与视线构图监督"
+          },
+          {
+            "section": "S5",
+            "claim": "单镜头与多镜头实验"
+          },
+          {
+            "section": "S5.SS3",
+            "claim": "切镜规划边界"
+          }
+        ],
+        "fulltext_hash": "2edd78dcc90b955b8b9402eee06f2a26c8b747931a42175dbe48db3ff93296f0",
+        "analysed_at": "2026-12-10T03:13:27.273Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 96,
+      "evidence": [
+        {
+          "section": "S4.SS2.SSS0.Px1",
+          "claim": "单向人物至相机的同步采样",
+          "url": "https://arxiv.org/html/2612.13372v1#S4.SS2.SSS0.Px1"
+        },
+        {
+          "section": "S4.SS4.SSS0.Px1",
+          "claim": "二维投影与视线构图监督",
+          "url": "https://arxiv.org/html/2612.13372v1#S4.SS4.SSS0.Px1"
+        },
+        {
+          "section": "S5",
+          "claim": "单镜头与多镜头实验",
+          "url": "https://arxiv.org/html/2612.13372v1#S5"
+        },
+        {
+          "section": "S5.SS3",
+          "claim": "切镜规划边界",
+          "url": "https://arxiv.org/html/2612.13372v1#S5.SS3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S4.F3",
+          "caption": "Figure 3: Overview of MontageDiT. Left: given a motion prompt and a camera shot script, the frozen Motion DiT (HY-Motion) and the Camera DiT are denoised on a shared time grid. At every step, the current motion estimate is split by shot and passed to the Camera DiT as motion tokens, which generates one camera trajectory per shot. Right: the Camera DiT. Positional encodings restart at each cut, shot-masked attention blocks attention across cuts, and a low-pass head smooths the output within each shot.",
+          "url": "https://arxiv.org/html/2612.13372v1/model_framework.png",
+          "source_url": "https://arxiv.org/html/2612.13372v1#S4.F3"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.12764",
+      "arxiv_id": "2612.12764",
+      "doi": "",
+      "title": "Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control",
+      "abstract": "Humanoid robots can imitate complex whole-body motions from kinematic demonstrations, but these demonstrations typically lack interaction-force information, making it difficult to construct diverse training loads compatible with a given motion. Random-force augmentation may introduce loads inconsistent with motion dynamics, whereas explicit-object training typically requires task-specific scene models. We propose a motion-conditioned load-augmentation method that provides interaction forces for existing motion demonstrations without explicitly modeling manipulated objects. The method combines centroidal linear and angular momentum balance, foot-support constraints, and arm interaction-torque budgets to construct phase-dependent feasible sets of bimanual hand forces for both static and dynamic motions. Temporally coupled sampling generates diverse force trajectories with bounded changes between successive time steps, which are paired with reference motions by phase for imitation training. To assess the utility of the generated data, we compare force distributions with those from object-contact simulations and evaluate policies trained within an existing motion-imitation framework through sim-to-sim tests and zero-shot hardware deployment. In simulation, each task policy succeeds in all 20 trials at every tested load while tracking reference motions, whereas motion-only and random-force baselines fail under several tested conditions. On a 35-kg Unitree G1 humanoid robot, a single policy per task supports pushing loads of 57-130 kg, pulling loads of 73-168 kg, carrying a 4 kg box bimanually, and holding loads up to 10 kg with both hands, while maintaining walking and reference-motion tracking.",
+      "authors": [
+        "Dixuan Jiang",
+        "Weitao Zhang",
+        "Gangyang Li",
+        "Xueyang Feng",
+        "Yunsong Zhang",
+        "Yuanyuan Li",
+        "Yu Wang",
+        "Zhongyuan Wang",
+        "Shiwu Zhang",
+        "Wei Gao",
+        "Shaqi Luo"
+      ],
+      "url": "https://arxiv.org/abs/2612.12764",
+      "published": "2026-12-08T09:02:36Z",
+      "topics": [
+        "运动与运动控制",
+        "具身智能"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.12764v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 84,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "Motion2Force：为已有动作补上物理可行的双手负载",
+        "abstract_zh": "运动学示范缺少交互力，同一动作又能对应不同负载，使人形机器人难以从单纯动作模仿学习推拉搬运。随机施力可能与动作动力学冲突，显式建模物体则需要逐任务搭建场景。本文结合质心线动量和角动量平衡、足部支撑约束及手臂交互力矩预算，构造随动作阶段变化的双手可行力集合，再用时间耦合采样生成变化受限的多样力轨迹，和参考动作按相位配对训练。作者比较场景接触力分布，并进行仿真及零样本硬件部署。在所有测试负载下，每任务策略均完成20次仿真试验；35公斤G1实机支持不同质量推拉、4公斤箱体搬运及总计10公斤双手负重。",
+        "reason": "从动作推导可行负载集合而非盲目随机扰动，运动控制贡献具体；包含仿真对比和真实G1部署。",
+        "introduction_zh": "模仿舞蹈只需要跟随运动学轨迹，搬运和推拉却必须在外力下维持平衡。动作数据通常没有记录这些力，而同一姿态也不存在唯一对应负载。随机加力可能根本不符合足部支撑与关节能力。Motion2Force将问题改写为：在给定动作阶段，哪些左右手力组合与机器人能力相容，再从这些集合生成训练时可使用的完整负载序列。",
+        "method_takeaway": "根据每段参考动作的动量、足底支撑与手臂力矩约束采样连续双手负载，让同一动作策略学会承受多种合理外力。",
+        "framework_zh": "输入是重定向到机器人上的动作示范。系统先计算质心动量变化及接触几何；关节到达限位时，重定向可能制造动量尖峰，因此只在相关邻域平滑动量估计，保留原参考姿态。随后对每个动作阶段建立约束：双手力、地面反作用力与重力要共同解释身体动量变化，足部接触满足单边接触和摩擦约束，手部负载产生的关节力矩不能超过预算。\n\n这样得到的是左右手相互耦合的六维可行力集合，并非唯一的估计力。系统再联合考虑相邻时间节点，限制单手和双手合力突变，采样出多条与同一动作兼容的负载轨迹。关键在于先限制物理可行范围，再增加多样性；若单独给两只手随机施力，可能迫使策略追踪一段根本无法保持平衡的动作。\n\n训练沿用现有动作模仿框架，把采样负载按动作相位施加到双手，critic额外观察真实施加力，actor沿用原观察配置。不同负载下继续追踪同一参考，使策略获得负载适应能力。部署时不需要在运行中生成这些力；它们是训练增强数据，机器人仍通过实际控制与环境交互。每项任务分别训练一个策略，不能解释为单个通用策略自动完成全部任务。",
+        "pipeline": "参考动作 → 阶段性可行双手力集合 → 连续负载采样与模仿训练 → 实机负载适应控制",
+        "results": "每任务3000条生成力轨迹，在5N容差下覆盖场景推、拉、搬运合力样本的99.78%、93.02%、96.12%。四类任务所有测试负载条件均完成20/20次仿真。实机为35kg G1，搬箱0.1–4kg，单手负重最高5kg、双手总重最高10kg；推拉重物质量不等于手臂承受同等垂直重量。",
+        "limitations": "可行域是质心及手臂交互力预算近似，不等于完整动力学可行性证明；合力分布覆盖也不证明完整接触轨迹等价。每项任务独立策略，实机测试范围有限，物体抓握细节并未由该方法解决。",
+        "evidence": [
+          {
+            "section": "S3.SS1",
+            "claim": "动量、足部和手臂约束构造可行力集合"
+          },
+          {
+            "section": "S3.SS3",
+            "claim": "时间耦合采样"
+          },
+          {
+            "section": "S3.SS4",
+            "claim": "力只用于训练增强"
+          },
+          {
+            "section": "S4.SS2",
+            "claim": "分任务仿真对比"
+          },
+          {
+            "section": "S4.SS3",
+            "claim": "真实机器人部署"
+          }
+        ],
+        "fulltext_hash": "3e2b13a3731da44bcbe00f10e7f03a3f7c866f36737cfe6a5985e0273049426b",
+        "analysed_at": "2026-12-10T03:13:27.276Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 94,
+      "evidence": [
+        {
+          "section": "S3.SS1",
+          "claim": "动量、足部和手臂约束构造可行力集合",
+          "url": "https://arxiv.org/html/2612.12764v1#S3.SS1"
+        },
+        {
+          "section": "S3.SS3",
+          "claim": "时间耦合采样",
+          "url": "https://arxiv.org/html/2612.12764v1#S3.SS3"
+        },
+        {
+          "section": "S3.SS4",
+          "claim": "力只用于训练增强",
+          "url": "https://arxiv.org/html/2612.12764v1#S3.SS4"
+        },
+        {
+          "section": "S4.SS2",
+          "claim": "分任务仿真对比",
+          "url": "https://arxiv.org/html/2612.12764v1#S4.SS2"
+        },
+        {
+          "section": "S4.SS3",
+          "claim": "真实机器人部署",
+          "url": "https://arxiv.org/html/2612.12764v1#S4.SS3"
+        }
+      ],
+      "figures": [
+        {
+          "id": "S3.F2",
+          "caption": "Fig. 2: Overview of the Motion2Force pipeline. (a) Motion-capture data retargeting and joint-limit-aware momentum processing. (b) Momentum balance, foot support, and interaction torque budgets constrain paired hand forces. The example hull shows sampled three-dimensional resultant forces, and the trajectory plots show per-hand force magnitudes. (c) Generated force trajectories provide phase-aligned external hand loads during Mimic training. (d) The trained policies are deployed on hardware for Walk, Move box, Push, and Pull.",
+          "url": "https://arxiv.org/html/2612.12764v1/fig2_pipeline.png",
+          "source_url": "https://arxiv.org/html/2612.12764v1#S3.F2"
+        }
+      ]
+    },
+    {
+      "key": "arxiv:2612.12622",
+      "arxiv_id": "2612.12622",
+      "doi": "",
+      "title": "MimicPhys: Execution-Aware Video Motion Capture for Humanoids with a Differentiable World Model",
+      "abstract": "Monocular motion capture recovers 3D human movement from video, providing whole-body demonstrations that humanoid robots can imitate. The robot's controller tracks a reference motion, a sequence of target poses inferred from the video. Even when the targets match the person in the video, the robot can miss a gesture or fall. Each action changes the state from which the controller tracks the next pose, so a later error can originate in an earlier target. MimicPhys uses a differentiable world model to predict the motion produced by a fixed controller. We compare predicted poses with synchronized motion capture and propagate pose and balance losses through the controller and world model to the video generator's output layer. The same losses train RefHead, a plug-and-play adapter for each external generator's exported G1 motion. In MuJoCo Warp tests on 451 held-out dance clips from AIST++, MimicPhys achieves 8.438,cm pelvis-local link error, 6.1% below the best baseline, and ties for the fewest falls. RefHead reduces executed joint-angle and local link-position errors for all eight external generators.",
+      "authors": [
+        "Zejian Kang",
+        "Mingyu Ma",
+        "Zekai Chen",
+        "Boyang Shen",
+        "Jianjie Zhang",
+        "Fan Zhou",
+        "Yeqiang Wang",
+        "Wentao Yang",
+        "Chentao Shen",
+        "Xiangbo Wang",
+        "Jinxiang Chai",
+        "Xiangru Huang"
+      ],
+      "url": "https://arxiv.org/abs/2612.12622",
+      "published": "2026-12-08T07:28:00Z",
+      "topics": [
+        "运动与运动控制",
+        "具身智能",
+        "世界模型"
+      ],
+      "sources": [
+        "arXiv"
+      ],
+      "discovery_dates": [],
+      "from_cache": false,
+      "fulltext_url": "https://arxiv.org/html/2612.12622v1",
+      "fulltext_format": "html",
+      "analysis": {
+        "decision": "include",
+        "score": 81,
+        "priority_topics": [
+          "运动与运动控制"
+        ],
+        "title_zh": "MimicPhys：用预测执行结果修正人形机器人视频动捕",
+        "abstract_zh": "单目动捕可从视频恢复人类动作，供人形机器人模仿，但参考姿态看似准确，实际追踪时仍可能漏掉手势或摔倒，后期误差也可能源于早期目标。MimicPhys使用可微世界模型预测固定控制器执行参考动作的结果，将预测姿态与同步动捕比较，并把姿态和平衡损失经控制器、世界模型反传至视频生成器输出层。同样的反馈用于训练RefHead，以修正外部生成器导出的G1动作。在AIST++的451个未见舞蹈片段上，MuJoCo Warp评测的骨盆局部连杆误差为8.438厘米，比最佳基线降低6.1%，跌倒数并列最低；RefHead改善全部八个外部生成器的执行关节和局部连杆误差。",
+        "reason": "以执行后的运动而非静态参考误差作为监督，运动控制贡献明确；同时提供短期世界模型可靠性和负面消融证据。",
+        "introduction_zh": "视频中的姿态相似，不等于机器人能沿相同轨迹稳定执行。参考动作的一次偏差会改变下一时刻的状态和控制器响应，最终影响后续姿态甚至平衡。现有动捕常只对齐视频里的几何目标，缺乏沿执行链条分配误差的机制。MimicPhys保留固定追踪器，用可微动力学近似实际执行，让晚些时候的姿态和平衡误差能够修正较早的参考目标，并通过只更新小范围参数控制适配风险。",
+        "method_takeaway": "把参考动作交给固定控制器在可微世界模型中预演，再用执行误差反向修正视频动捕的输出层。",
+        "framework_zh": "输入普通单目视频后，视觉特征和时序DiT先产生G1的骨盆位置、朝向及关节角参考，并转换到控制器50Hz时钟。通常动捕训练到这里就结束；本文继续让固定追踪器根据参考和当前状态给出动作，再由可微世界模型预测下一状态，重复展开20个控制步骤。\n\n预测得到的实际姿态与同步动作捕捉目标比较，同时对姿态不稳、过低骨盆和关节接近极限施加约束。因为状态预测和控制器计算都可求导，后段误差能沿整段展开返回前面的目标。例如抬手动作执行不到位，系统可以调整进入该动作之前的姿态，而不只修补最后一帧。训练更新生成器输出层，控制器与该次更新中的动力学参数固定；锚定损失约束修正别偏离视频本来表达的动作。\n\n对已有外部动捕器，不必改其网络：RefHead读取导出的姿态和帧差，以有界残差修正位置与关节，再接受相同执行反馈。世界模型只是训练中的可微近似，正式评测仍在MuJoCo Warp执行。作者也验证其短期判断比长时间无刷新预测可靠，因此不能把20步预测准确性外推到任意长任务。",
+        "pipeline": "视频 → G1参考动作 → 控制器与可微动力学预演 → 执行误差修正参考",
+        "results": "451个测试片段上，局部FK误差从最佳基线8.988降至8.438厘米，关节MAE从0.1843降至0.1784 rad，跌倒2/451。20步世界模型正确预测修正收益方向的比例为91.4%；200步不刷新时降为64.5%，接近简单基线64.7%。",
+        "limitations": "主要为平地G1舞蹈仿真实验，不能等同于真实机器人泛化验证；单独开启执行梯度的验证FK改善置信区间含零，完整流程收益不能全部归因于这一个组件；长期世界模型误差明显。",
+        "evidence": [
+          {
+            "section": "S3.SS2",
+            "claim": "20步预测执行"
+          },
+          {
+            "section": "S3.SS3",
+            "claim": "外部参考适配器"
+          },
+          {
+            "section": "S4.SS2",
+            "claim": "451片段评测"
+          },
+          {
+            "section": "S4.SS2.SSS0.Px1",
+            "claim": "世界模型短长程可靠性"
+          }
+        ],
+        "fulltext_hash": "69ff402d2ef93746c60135fdda46c98b0b73f9d63ac2a649d406f996e328d7c2",
+        "analysed_at": "2026-12-10T03:21:09.971Z"
+      },
+      "preference_bonus": 10,
+      "ranking_score": 91,
+      "evidence": [
+        {
+          "section": "S3.SS2",
+          "claim": "20步预测执行",
+          "url": "https://arxiv.org/html/2612.12622v1#S3.SS2"
+        },
+        {
+          "section": "S3.SS3",
+          "claim": "外部参考适配器",
+          "url": "https://arxiv.org/html/2612.12622v1#S3.SS3"
+        },
+        {
+          "section": "S4.SS2",
+          "claim": "451片段评测",
+          "url": "https://arxiv.org/html/2612.12622v1#S4.SS2"
+        },
+        {
+          "section": "S4.SS2.SSS0.Px1",
+          "claim": "世界模型短长程可靠性",
+          "url": "https://arxiv.org/html/2612.12622v1#S4.SS2.SSS0.Px1"
+        }
+      ],
+      "figures": []
+    }
+  ],
+  "screening": [
+    {
+      "key": "arxiv:2612.13428",
+      "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+      "decision": "include",
+      "reason": "直接研究流式视频的历史KV压缩与更新；联合写入和选层均有独立消融，适合与前期长时记忆论文对照。"
+    },
+    {
+      "key": "arxiv:2612.12622",
+      "title": "MimicPhys: Execution-Aware Video Motion Capture for Humanoids with a Differentiable World Model",
+      "decision": "include",
+      "reason": "以执行后的运动而非静态参考误差作为监督，运动控制贡献明确；同时提供短期世界模型可靠性和负面消融证据。"
+    },
+    {
+      "key": "arxiv:2612.12409",
+      "title": "MotionID: Motion-Aware Identity Anchoring for Identity-Preserving Video Generation",
+      "decision": "exclude",
+      "reason": "已阅读方法和实验；仅60个人类域样例、复杂多模型流水线且可靠性筛选单独加入后总分不升。相较本日直接研究流式记忆与可控生成的候选，证据范围有限，暂不推荐。"
+    },
+    {
+      "key": "arxiv:2612.12298",
+      "title": "UpBeat: Learning to Move Without Looking Ahead for Streaming Co-Speech Motion Generation",
+      "decision": "exclude",
+      "reason": "原论文HTML及PDF下载超时，未取得足够可核验全文；不依据摘要完成推荐。保留候选供后续网络恢复后重试。"
+    },
+    {
+      "key": "arxiv:2612.13372",
+      "title": "MotionMontage: Towards Controllable Cinematic Human-Camera Motion Generation",
+      "decision": "include",
+      "reason": "运动与相机协同是核心贡献，特别针对手部/面部特写和切镜边界；有明确的数据构造、同步采样消融及构图度量。"
+    },
+    {
+      "key": "arxiv:2612.12764",
+      "title": "Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control",
+      "decision": "include",
+      "reason": "从动作推导可行负载集合而非盲目随机扰动，运动控制贡献具体；包含仿真对比和真实G1部署。"
+    },
+    {
+      "key": "arxiv:2612.12697",
+      "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+      "decision": "exclude",
+      "reason": "原论文HTML及PDF下载超时，未取得足够可核验全文；不依据摘要完成推荐。保留候选供后续网络恢复后重试。"
+    },
+    {
+      "key": "arxiv:2612.12341",
+      "title": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+      "decision": "include",
+      "reason": "直接研究流式生成中的学习式递归记忆，区别于裁剪已有KV；读写掩码、跨chunk训练梯度和身份读出监督均有方法与消融依据。"
+    },
+    {
+      "key": "arxiv:2612.12018",
+      "title": "Plan2Stream: Real-Time Long Audio-Video Generation with Continuous Planning",
+      "decision": "include",
+      "reason": "核心贡献直接针对实时音视频流，包含规划窗口、RoPE、分模态蒸馏及端到端延迟证据；与此前长时位置编码讨论相关。"
+    },
+    {
+      "key": "arxiv:2612.11880",
+      "title": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+      "decision": "pending",
+      "reason": "尚未分析"
+    },
+    {
+      "key": "arxiv:2612.11712",
+      "title": "Code Any Shape: Feedforward 3D Program Generation from a Single Image",
+      "decision": "pending",
+      "reason": "尚未分析"
+    },
+    {
+      "key": "arxiv:2612.13205",
+      "title": "JanusWorld: Your World Generator is Also a World Memorizer",
+      "decision": "pending",
+      "reason": "尚未分析"
+    },
+    {
+      "key": "arxiv:2612.11717",
+      "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
+      "decision": "pending",
+      "reason": "尚未分析"
+    },
+    {
+      "key": "arxiv:2612.13700",
+      "title": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "decision": "pending",
+      "reason": "尚未分析"
+    },
+    {
+      "key": "arxiv:2612.13504",
+      "title": "What Memory Do World Models Need?",
+      "decision": "pending",
+      "reason": "尚未分析"
+    }
+  ],
+  "digest_id": "decdda866db1ea8e4cef"
+}

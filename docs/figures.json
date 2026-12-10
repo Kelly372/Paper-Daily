@@ -1612,7 +1612,77 @@
       "fulltext_hash": "6b9346c542a574578f48f6b577a548dfe189d00fa8d21bd9a5f1ce85af9dacc3",
       "extraction": "original-figure",
       "figure_id": "S1.F1"
+    },
+    "arxiv:2612.12018": {
+      "asset": "assets/figures/2612.12018-7914c6c8198a.webp",
+      "sha256": "7914c6c8198a8394366bb829a8824aba1d8502c59af55343277fa35ea44e5f3d",
+      "width": 1235,
+      "height": 398,
+      "label": "Figure 1",
+      "kind": "方法框架图",
+      "reading_tip": "规划块比合成块长，已完成计划持续领先输出；两阶段共享权重但各自保存历史。",
+      "source_url": "https://arxiv.org/html/2612.12018v1#S1.F1",
+      "source_hash": "882f8c969a8e576e26eb5d988b7ba7223242b33e00edc7ebd1180335f18e38c5",
+      "fulltext_hash": "3b418156f16ee914b569734ecea6d238efa6082fee30c178f1932151ea9f87f1",
+      "extraction": "original-figure",
+      "figure_id": "S1.F1"
+    },
+    "arxiv:2612.12622": {
+      "asset": "assets/figures/2612.12622-b3f9b46b5377.webp",
+      "sha256": "b3f9b46b537753eb2e7654f7580c2ecf37ce32d7bb42c4cf01da672d13a90d84",
+      "width": 1378,
+      "height": 654,
+      "label": "Fig. 2",
+      "kind": "方法框架图",
+      "reading_tip": "先区分上方部署流程与下方训练：执行误差通过固定控制器和世界模型反传，只修正参考动作输出。",
+      "source_url": "https://arxiv.org/html/2612.12622v1#S0.F2",
+      "source_hash": "9014d1e18dbbed7bd30aa06bc8e13340151e822a6abbf09cef7581b5d9508255",
+      "fulltext_hash": "69ff402d2ef93746c60135fdda46c98b0b73f9d63ac2a649d406f996e328d7c2",
+      "extraction": "original-figure",
+      "figure_id": "S0.F2"
+    },
+    "arxiv:2612.12764": {
+      "asset": "assets/figures/2612.12764-ed3d075edda8.webp",
+      "sha256": "ed3d075edda878a6d43647af16ac251633453240e99c23d77ea2de961ab3ff93",
+      "width": 2200,
+      "height": 826,
+      "label": "Fig. 2",
+      "kind": "方法框架图",
+      "reading_tip": "从动作推导左右手可行力集合，再采样连续负载用于训练；这些力轨迹不是部署时额外输入。",
+      "source_url": "https://arxiv.org/html/2612.12764v1#S3.F2",
+      "source_hash": "7589d9e62a2695dbbe2b44d5589fd9f5ce54c5b2928ba828188d24c519364be9",
+      "fulltext_hash": "3e2b13a3731da44bcbe00f10e7f03a3f7c866f36737cfe6a5985e0273049426b",
+      "extraction": "original-figure",
+      "figure_id": "S3.F2"
+    },
+    "arxiv:2612.13372": {
+      "asset": "assets/figures/2612.13372-2636078ad227.webp",
+      "sha256": "2636078ad2274b79bfb32ae3d1586827c4256aecc175642f159b4ea1dafab283",
+      "width": 2045,
+      "height": 770,
+      "label": "Figure 3",
+      "kind": "方法框架图",
+      "reading_tip": "看每个去噪步人物估计如何单向传给相机；右侧按镜头重置位置、隔离注意力，硬切不被平滑。",
+      "source_url": "https://arxiv.org/html/2612.13372v1#S4.F3",
+      "source_hash": "14151282e527526156a3dfe7821070a3d3eda0ba0e79d71409f3cc216d235666",
+      "fulltext_hash": "2edd78dcc90b955b8b9402eee06f2a26c8b747931a42175dbe48db3ff93296f0",
+      "extraction": "original-figure",
+      "figure_id": "S4.F3"
+    },
+    "arxiv:2612.13428": {
+      "asset": "assets/figures/2612.13428-9cd298e00911.webp",
+      "sha256": "9cd298e00911a9f44c9841046cc26aa3bbe868dc074240fab405bd0f4038dd0d",
+      "width": 2200,
+      "height": 1100,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "关注左侧：去噪时只读历史，完成后仅把离窗干净帧联合写入；下方三阶段说明哪些注意力层被替换。",
+      "source_url": "https://arxiv.org/html/2612.13428v1#S2.F2",
+      "source_hash": "fcc58e104e676f1281220120ab6f2ca1f60085f6bb7c2c2dd7ecac3645fe71a0",
+      "fulltext_hash": "c0eb3c63b3980c074a9ec07c8eb2d1883f621ab1086852485933a2dcfb3d84d0",
+      "extraction": "original-figure",
+      "figure_id": "S2.F2"
     }
   },
-  "revision": "2ec19dff5a170804d211"
+  "revision": "b75ff03e885bb56917c5"
 }
