@@ -1641,6 +1641,20 @@
       "extraction": "original-figure",
       "figure_id": "S0.F2"
     },
+    "arxiv:2612.12697": {
+      "asset": "assets/figures/2612.12697-a15a5adb75c3.webp",
+      "sha256": "a15a5adb75c358fa82a318c11c5e3a78b3315eafa19933ddf34e7b9528515d6d",
+      "width": 1600,
+      "height": 900,
+      "label": "Figure 3",
+      "kind": "方法框架图",
+      "reading_tip": "先读右上角每一行能看到哪些列，再看右下角两种颜色的虚线。红线标出较高噪声的当前查询如何读取更干净的历史。",
+      "source_url": "https://arxiv.org/html/2612.12697v2#S4.F3",
+      "source_hash": "da304b3455cca6abd1d44f6949e8846f7a55be6e182d954fd2f9e29c410aed9b",
+      "fulltext_hash": "0a2834434c317ef14e640f0f24935bd70ac74c55e67b3e4a270f937cc44cb481",
+      "extraction": "original-figure",
+      "figure_id": "S4.F3"
+    },
     "arxiv:2612.12764": {
       "asset": "assets/figures/2612.12764-ed3d075edda8.webp",
       "sha256": "ed3d075edda878a6d43647af16ac251633453240e99c23d77ea2de961ab3ff93",
@@ -1682,7 +1696,105 @@
       "fulltext_hash": "c0eb3c63b3980c074a9ec07c8eb2d1883f621ab1086852485933a2dcfb3d84d0",
       "extraction": "original-figure",
       "figure_id": "S2.F2"
+    },
+    "arxiv:2612.15199": {
+      "asset": "assets/figures/2612.15199-cc6833ddb943.webp",
+      "sha256": "cc6833ddb94333bcd39a4910de8d8885f21e7e52714a2003cc379a55613d0f51",
+      "width": 2042,
+      "height": 808,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "先看部署时如何固定最近一段，再看训练时两组上下文只换掉哪个片段。去噪损失的差异用来教检索器选择。",
+      "source_url": "https://arxiv.org/html/2612.15199v1#S3.F2",
+      "source_hash": "25732bbf51eb7e47e07110e6a844ce3daad2bcce30463f78828c83380e619637",
+      "fulltext_hash": "056638739870a070f4768075f60cb81e00d0d6c5708d4021b19b1dd3525a56a5",
+      "extraction": "original-figure",
+      "figure_id": "S3.F2"
+    },
+    "arxiv:2612.15909": {
+      "asset": "assets/figures/2612.15909-97076bb7a508.webp",
+      "sha256": "97076bb7a5081af238a22011828a74a24fa222cbb6f4b2394e3875174b79d207",
+      "width": 390,
+      "height": 246,
+      "label": "Figure 5",
+      "kind": "运镜顺序机制图",
+      "reading_tip": "对照实线和虚线。转向 20° 再前进，与先前进再转向，最终位移不同。右侧检查模型是否保留了这个差异。",
+      "source_url": "https://arxiv.org/html/2612.15909v1#S5.F5",
+      "source_hash": "04f29cbbf156cbcceab3f8ebf5b099d0bad5fa6b17109df6b6811dc8ef079fcc",
+      "fulltext_hash": "fe71dd4dbcc5b9bc8eb8b3ead9c6e40a4dbb6604c43c2872d79c31f481efdc03",
+      "extraction": "original-figure",
+      "figure_id": "S5.F5"
+    },
+    "arxiv:2612.16349": {
+      "asset": "assets/figures/2612.16349-b739aa190f4e.webp",
+      "sha256": "b739aa190f4e58cde48d77668b67dde4c75e5fdc3b672cb197cd2614cf3432ad",
+      "width": 825,
+      "height": 348,
+      "label": "Figure 3",
+      "kind": "帧内空间分布机制图",
+      "reading_tip": "横向比较同一注意力头在不同帧中的空间分布，再看换成别的头或打乱模板后误差如何变化。",
+      "source_url": "https://arxiv.org/html/2612.16349v1#S4.F3",
+      "source_hash": "d20ff3a31725bb9c27723f43ed8f9a8c67a8d070c336ed061651c84eb3856f54",
+      "fulltext_hash": "f3b08b12c105981bfaf05c82708b25b6550dfd0fa224ea8c8e4fa08d3ddda5c2",
+      "extraction": "original-figure",
+      "figure_id": "S4.F3"
+    },
+    "arxiv:2612.18685": {
+      "asset": "assets/figures/2612.18685-274f01552a82.webp",
+      "sha256": "274f01552a82a6f32d546f697a92a0545ce68a460b9454c02efca2593b490439",
+      "width": 1650,
+      "height": 720,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "上方看场景怎样拆成静态与运动部分，下方看每帧自己的盒子如何通过联合生成恢复相对位置。",
+      "source_url": "https://arxiv.org/html/2612.18685v1#S2.F2",
+      "source_hash": "d1dd02bb41b50de63f5c387ced9f79550474237890ee233ccdd5c8862e366d0c",
+      "fulltext_hash": "6b4e7fa04d8f5762c61a75153e4b4fb226ab0f35572d0a6c67b117380dcfa515",
+      "extraction": "original-figure",
+      "figure_id": "S2.F2"
+    },
+    "arxiv:2612.18985": {
+      "asset": "assets/figures/2612.18985-b52eacec1a71.webp",
+      "sha256": "b52eacec1a7186df4310b5560edaa311dec5e5338f35fffd90f41bae6681271e",
+      "width": 840,
+      "height": 516,
+      "label": "Figure 3",
+      "kind": "双臂动作控制示意图",
+      "reading_tip": "沿时间轴对照左右手的投影、夹爪开度和生成结果。曲线代表输入的指令，需另行检查画面是否执行了动作。",
+      "source_url": "https://arxiv.org/html/2612.18985v1#S3.F3",
+      "source_hash": "e07722e2458b180c7126f9fe36dddb9b65163a54a33d6d71e4b5d6f77e627ae7",
+      "fulltext_hash": "e08cecc4229269fab90ae922588cb37ae1ff01d7e0325911386c001fb3becc50",
+      "extraction": "original-figure",
+      "figure_id": "S3.F3"
+    },
+    "arxiv:2612.19683": {
+      "asset": "assets/figures/2612.19683-aa219f8b37a3.webp",
+      "sha256": "aa219f8b37a3928d4b8ae450e2eeba0a69ba569e6251102dcbbe4e7822fc087c",
+      "width": 1759,
+      "height": 975,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "沿字幕和视觉缓存两条路径读图。字幕只用来缩小时间范围，细节来自被选中帧的逐层键值。",
+      "source_url": "https://arxiv.org/html/2612.19683v1#S3.F2",
+      "source_hash": "2ef307b36e31523b6bf0c0d732e2fb19264477d2da4624f722bf4fd4ac5d480c",
+      "fulltext_hash": "83bb04c2d8d51021320e6a8f7c245cdf7e942a26919c1ae6e05752c425df3976",
+      "extraction": "original-figure",
+      "figure_id": "S3.F2"
+    },
+    "arxiv:2612.19717": {
+      "asset": "assets/figures/2612.19717-d50b5b5edb53.webp",
+      "sha256": "d50b5b5edb53b19890105fb5d04ca21ae2f66c762b63922690bc54471c04500c",
+      "width": 843,
+      "height": 349,
+      "label": "Figure 2",
+      "kind": "方法框架图",
+      "reading_tip": "先看叶子共享哪一段历史，再看分叉后各自增加的块。训练时沿相反方向理解，子分支的梯度在共同前缀汇合。",
+      "source_url": "https://arxiv.org/html/2612.19717v1#S1.F2",
+      "source_hash": "3bfbfdb4eaf535865e1a421d56911f55a95bf6d333ce17c929cf9668f5526285",
+      "fulltext_hash": "b6f020ff38cf4ceab8534821de5aa646c031ca4400ab25f970cc7d36ae950eb5",
+      "extraction": "original-figure",
+      "figure_id": "S1.F2"
     }
   },
-  "revision": "b75ff03e885bb56917c5"
+  "revision": "cb5ecff8027fc27db400"
 }

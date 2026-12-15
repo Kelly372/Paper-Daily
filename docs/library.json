@@ -2,6 +2,1524 @@
   "reports": [
     {
       "schema_version": 1,
+      "report_date": "2026-12-15",
+      "target_date": "2026-12-14",
+      "window": {
+        "from": "2026-12-12",
+        "to": "2026-12-14",
+        "timezone": "Asia/Shanghai"
+      },
+      "generated_at": "2026-12-15T04:24:39.321Z",
+      "retrieved_at": "2026-12-15T03:01:53.617Z",
+      "sources": [
+        {
+          "source": "arXiv",
+          "status": "ok",
+          "count": 288,
+          "total": 288,
+          "error": null,
+          "coverage": "2026-12-12 至 2026-12-14（Asia/Shanghai；API UTC 提交时间窗口 202612111600–202612151559；不等同于公告日）"
+        },
+        {
+          "source": "Hugging Face",
+          "date": "2026-12-14",
+          "status": "failed",
+          "count": 0,
+          "error": "huggingface.co: fetch failed (ECONNRESET)",
+          "url": "https://huggingface.co/api/daily_papers?date=2026-12-14"
+        },
+        {
+          "source": "Hugging Face",
+          "date": "2026-12-13",
+          "status": "failed",
+          "count": 0,
+          "error": "huggingface.co: fetch failed (ECONNRESET)",
+          "url": "https://huggingface.co/api/daily_papers?date=2026-12-13"
+        },
+        {
+          "source": "Hugging Face",
+          "date": "2026-12-12",
+          "status": "failed",
+          "count": 0,
+          "error": "huggingface.co: fetch failed (ECONNRESET)",
+          "url": "https://huggingface.co/api/daily_papers?date=2026-12-12"
+        },
+        {
+          "source": "Hugging Face",
+          "status": "browser_assisted",
+          "count": 13,
+          "url": "https://huggingface.co/papers/date/2026-12-14",
+          "date": "2026-12-14",
+          "retrieved_at": "2026-12-15T03:09:56.318Z",
+          "coverage": "12 月 14 日公开榜单人工补录 13 条，按社区发现日补漏，部分论文首发更早。12、13 日榜单无法核验，三天 API 均连接重置。"
+        },
+        {
+          "source": "机器之心",
+          "status": "browser_assisted",
+          "count": 1,
+          "url": "https://www.jiqizhixin.com/articles",
+          "date": "2026-12-14",
+          "retrieved_at": "2026-12-15T03:09:56.321Z",
+          "coverage": "检查 12 月 12–14 日公开文章库、产业资讯与日期站内检索。RSI-Compass 与 HF 重合，仅计一次。未覆盖仅公众号可读内容，非全量。"
+        }
+      ],
+      "candidates_count": 299,
+      "analysed_count": 19,
+      "quality_threshold": 70,
+      "papers": [
+        {
+          "key": "arxiv:2612.12697",
+          "arxiv_id": "2612.12697",
+          "doi": "",
+          "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+          "abstract": "We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the motion of each incoming frame while maintaining consistent character appearance across time, achieving real-time throughput under strict latency constraints. With Dual-Stream Asymmetric Attention, each frame query reads only the time-aligned latent from the driving stream. It also attends to the reference image, the first target frame as an attention sink, and a short window of target frames. The four denoising steps run in two pipeline stages on separate GPUs. With Stage-Local Forcing, both steps of each stage reuse the cleanest target history already in its local cache. The first step thus reads history one denoising step cleaner than its query without an extra forward pass or a cross-GPU cache transfer. Within Stage-Local Forcing, we introduce Cross-Timestep Fine-Tuning to learn this cross-timestep dependency before distillation, by jointly training on two copies of the same target sequence noised at the two timesteps of each stage. We synthesize paired training videos by animating two characters in the same scene using a shared source performance. On four RTX PRO 6000 GPUs, Loxi-Edit sustains 41 FPS at 480 x 832, with a mean steady-state latency of 397 ms per frame on a 24 fps input stream. It achieves the highest MLLM-Scores on the short- and long-video benchmarks: 4.397 and 4.372, respectively. In a blind study on 30 selected clips, its first-choice share among the three streaming methods is 64.4%",
+          "authors": [
+            "Dingcheng Zhen",
+            "Qian Qiao",
+            "Bo Hu",
+            "Tan Yu",
+            "Xinsheng Wang"
+          ],
+          "url": "https://arxiv.org/abs/2612.12697",
+          "published": "2026-12-08T08:06:52Z",
+          "topics": [
+            "流式生成",
+            "主体控制",
+            "视频生成"
+          ],
+          "sources": [
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.12697v2",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 93,
+            "priority_topics": [
+              "流式生成",
+              "主体控制"
+            ],
+            "title_zh": "Loxi-Edit 用一张参考图实时替换直播中的角色",
+            "abstract_zh": "Loxi-Edit 是一个 13 亿参数、四步去噪的自回归扩散模型，用参考图中的角色替换直播表演者，同时保留动作和场景。双流非对称注意力只读取同一时刻的驱动潜变量，同时参考角色图、首个目标帧和近期目标帧。两块 GPU 各执行两步去噪，每个阶段都复用本地已有噪声最少的历史。蒸馏之前，同一段目标视频会被加上两种强度的噪声联合微调。训练对由同一表演驱动同一场景中的两个角色合成。四张 RTX PRO 6000 在 480×832 下达到 41 FPS。24 fps 输入时平均稳态延迟 397 毫秒。短、长视频综合分分别为 4.397 和 4.372。摘要报告的三方法盲测首选率为 64.4%，正文统计口径另见下文。",
+            "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。优先阅读图 3 和表 10。作者把实时角色替换中的两个问题分开解决，动作从当前输入读取，外观从已生成画面的较低噪声缓存读取。",
+            "introduction_zh": "直播中演员抬起手臂，系统既要马上跟上手势，又要让替换角色袖口的条纹保持稳定。离线编辑可以读取未来画面并多次去噪，直播只能用已经到达的输入。若每步只参考上一个时刻在相同噪声下的状态，最早那一步甚至会读到纯噪声。若等到上一帧完全干净再回传缓存，多卡流水线又会被拖慢。作者从每张卡实际算过哪些历史状态入手，重新安排当前帧能看见的内容。",
+            "method_takeaway": "驱动视频只提供当下动作，角色外观从目标序列延续，每张去噪卡都让两步查询复用本卡已经算过的最低噪声历史。",
+            "framework_zh": "在稳定运行时，编码器每收齐 4 张 RGB 帧，就形成一个驱动潜变量。当前待生成的目标帧能看见参考角色、同一时刻的驱动内容、作为固定参照的首个目标帧，以及短窗口内的目标历史。过去的驱动帧不进入长期键值缓存。这样模型可以跟随演员此刻的动作，又持续看到替换后角色的外观。\n\n最关键的改变在图 3 右下角。第一张去噪卡处理噪声时刻 1000 和 750，第二张处理 500 和 250。一次前向留下的是这次输入对应的键和值。因此处理下一帧时，第一张卡已经有前帧在 750 的缓存，让 1000 和 750 两步都读它。第二张卡同理，两步都读前帧在 250 的缓存。每个阶段第一步都能多得到一次去噪带来的细节，无需专门回算干净帧，也不用把另一张卡的历史搬回来。\n\n为了让模型学会读取不同噪声级别的历史，训练时为同一目标视频准备两份加噪副本，通过注意力掩码让较吵的当前帧读取较干净的历史。微调后再做分布匹配蒸馏。上线时两张去噪卡同时处理相邻的潜变量帧，另两张卡分别负责编码、解码。流水线能增加单位时间输出量，收齐输入四帧的等待仍然存在。",
+            "pipeline": "直播画面与角色参考图 → 双流注意力 → 两阶段复用较干净的历史 → 解码替换视频",
+            "results": "表 10 固定 6,000 步训练，单用蒸馏时，改用阶段内历史使短片综合分从 3.609 升至 4.307，时间稳定性从 3.015 升至 3.840。改成 4,000 步跨时刻微调和 2,000 步蒸馏后综合分达 4.397。长片综合分 4.372，参考外观单项略低于 Vidu。",
+            "limitations": "摘要写的是 30 个片段、3 种方法、首选率 64.4%。正文 §5.6 以 40 个片段、4 种方法评测，表 13 报告 41.67%，两者不能混用。四卡吞吐也不能直接与单卡方案相比。397 毫秒包括 125 毫秒输入等待和 272 毫秒处理。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "直播因果性与延迟限制"
+              },
+              {
+                "section": "S3.SS1.SSS0.Px2",
+                "claim": "同一表演合成不同角色"
+              },
+              {
+                "section": "S4.SS2.SSS0.Px1",
+                "claim": "式 4 的可见范围"
+              },
+              {
+                "section": "S4.SS2.SSS0.Px2",
+                "claim": "目标历史缓存与驱动帧处理"
+              },
+              {
+                "section": "S4.SS3.SSS0.Px2",
+                "claim": "式 5 的跨时刻读缓存"
+              },
+              {
+                "section": "S4.SS4.SSS0.Px4",
+                "claim": "训练双副本与预测目标"
+              },
+              {
+                "section": "S4.SS5.SSS2",
+                "claim": "四卡调度和每组帧数"
+              },
+              {
+                "section": "S5.SS3",
+                "claim": "长片对照"
+              },
+              {
+                "section": "S5.SS5.SSS0.Px1",
+                "claim": "表 10 在相同训练步数下的消融"
+              },
+              {
+                "section": "S5.SS6.SSS0.Px1",
+                "claim": "正文盲测样本和评价方法"
+              },
+              {
+                "section": "S5.SS6.SSS0.Px4",
+                "claim": "表 13 的四方法首选率"
+              },
+              {
+                "section": "S6.SS0.SSS0.Px2",
+                "claim": "缓冲时间和硬件限制"
+              }
+            ],
+            "fulltext_hash": "0a2834434c317ef14e640f0f24935bd70ac74c55e67b3e4a270f937cc44cb481",
+            "analysed_at": "2026-12-15T03:50:48.379Z"
+          },
+          "preference_bonus": 10,
+          "ranking_score": 103,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "直播因果性与延迟限制",
+              "url": "https://arxiv.org/html/2612.12697v2#S1"
+            },
+            {
+              "section": "S3.SS1.SSS0.Px2",
+              "claim": "同一表演合成不同角色",
+              "url": "https://arxiv.org/html/2612.12697v2#S3.SS1.SSS0.Px2"
+            },
+            {
+              "section": "S4.SS2.SSS0.Px1",
+              "claim": "式 4 的可见范围",
+              "url": "https://arxiv.org/html/2612.12697v2#S4.SS2.SSS0.Px1"
+            },
+            {
+              "section": "S4.SS2.SSS0.Px2",
+              "claim": "目标历史缓存与驱动帧处理",
+              "url": "https://arxiv.org/html/2612.12697v2#S4.SS2.SSS0.Px2"
+            },
+            {
+              "section": "S4.SS3.SSS0.Px2",
+              "claim": "式 5 的跨时刻读缓存",
+              "url": "https://arxiv.org/html/2612.12697v2#S4.SS3.SSS0.Px2"
+            },
+            {
+              "section": "S4.SS4.SSS0.Px4",
+              "claim": "训练双副本与预测目标",
+              "url": "https://arxiv.org/html/2612.12697v2#S4.SS4.SSS0.Px4"
+            },
+            {
+              "section": "S4.SS5.SSS2",
+              "claim": "四卡调度和每组帧数",
+              "url": "https://arxiv.org/html/2612.12697v2#S4.SS5.SSS2"
+            },
+            {
+              "section": "S5.SS3",
+              "claim": "长片对照",
+              "url": "https://arxiv.org/html/2612.12697v2#S5.SS3"
+            },
+            {
+              "section": "S5.SS5.SSS0.Px1",
+              "claim": "表 10 在相同训练步数下的消融",
+              "url": "https://arxiv.org/html/2612.12697v2#S5.SS5.SSS0.Px1"
+            },
+            {
+              "section": "S5.SS6.SSS0.Px1",
+              "claim": "正文盲测样本和评价方法",
+              "url": "https://arxiv.org/html/2612.12697v2#S5.SS6.SSS0.Px1"
+            },
+            {
+              "section": "S5.SS6.SSS0.Px4",
+              "claim": "表 13 的四方法首选率",
+              "url": "https://arxiv.org/html/2612.12697v2#S5.SS6.SSS0.Px4"
+            },
+            {
+              "section": "S6.SS0.SSS0.Px2",
+              "claim": "缓冲时间和硬件限制",
+              "url": "https://arxiv.org/html/2612.12697v2#S6.SS0.SSS0.Px2"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S3.F2",
+              "caption": "Figure 2: Progressive synthetic data pipeline (symmetric synthesis branch). Left: source and reference screening. Middle: we make two edits of the same frame, one per reference character (rAr_{A}, rBr_{B}). One animator takes both approved edits and the source video ss to produce (VA,VB)(V_{A},V_{B}). Either clip of an accepted pair can serve as cc (“Source video,” bottom). Right: quality checks. After iterative training, Loxi-Edit-14B supplies CTFT targets for the 1.3B streaming model.",
+              "url": "https://arxiv.org/html/2612.12697v2/data_pipeline.png",
+              "source_url": "https://arxiv.org/html/2612.12697v2#S3.F2"
+            },
+            {
+              "id": "S4.F3",
+              "caption": "Figure 3: Overview of Loxi-Edit. Left: the two-expert streaming DiT from Bernini-R-1.3B [3] (“Low-SNR Model”: high-noise expert; “High-SNR Model”: low-noise expert; “DiT×\\timesN”: stacked blocks). Top right: the DSAA mask (rows: queries; “ref”, did_{i}, tit_{i} denote rr, did^{i}, xix^{i}). Bottom right: SLF context edges on the two GPUs (Eq. (5)); green/red dashed: same-step/one-step-cleaner context. Frames in this panel are numbered locally, excluding the sink.",
+              "url": "https://arxiv.org/html/2612.12697v2/pipe.png",
+              "source_url": "https://arxiv.org/html/2612.12697v2#S4.F3"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.18985",
+          "arxiv_id": "2612.18985",
+          "doi": "",
+          "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+          "abstract": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+          "authors": [
+            "Weiyang Jin",
+            "Haoyu Wu",
+            "Songchun Zhang",
+            "Jun-hao Zhuang",
+            "Yaowei Li",
+            "Zihan Su",
+            "Yuming Li",
+            "Haoran Li",
+            "Xinyu Lian",
+            "Xiaoxiao Ma",
+            "Sihan Xu",
+            "Shuai Liu",
+            "Haoyang Huang",
+            "Zeyue Xue",
+            "Nan Duan",
+            "Xihui Liu"
+          ],
+          "url": "https://arxiv.org/abs/2612.18985",
+          "published": "2026-12-11T18:42:05Z",
+          "topics": [
+            "运动与运动控制",
+            "具身智能",
+            "世界模型"
+          ],
+          "sources": [
+            "arXiv",
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.18985v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 88,
+            "priority_topics": [
+              "运动与运动控制"
+            ],
+            "title_zh": "Echo-RoboWorld 用受动作控制的视频为机器人构建训练数据",
+            "abstract_zh": "逼真的视频无法说明机器人收到了什么指令，也不能证明任务完成。Echo-RoboWorld 在头部相机视角下生成视频，将同步的双臂末端目标投影到画面。每个通过检查的数据包保留完整片段、原始指令和来源，任务成败保持未知。在 WorldArena 共享场景中，模型的美学质量更高，FID 和 FVD 更低。在强调动作的 ERWBench 中，综合分为 75.32，DreamDojo 为 58.79。作者还固定或反转轨迹来检验视频对动作的响应。固定更新次数，扩大训练窗口数量降低了留出动作损失。RoboTwin 小规模微调中，替换 20% 的头部视图对标准场景有利，替换更多则会损害标准场景表现。",
+            "reason": "同一张首帧配合停住、反向和正常三种指令，可以直接检查动作控制是否真的改变视频。下游实验也给出了合成数据比例的代价。",
+            "introduction_zh": "夹爪按时闭合、夹住物体、模型生成了一段看似抓取成功的视频，分别代表指令、结果与预测。用生成视频训练机器人时，如果将三者混在一起，就可能把一段看似成功的动作错误地当成成功示范。作者希望让同一个视频世界模型既能扩充预训练样本，又能给微调提供视觉变化。关键是让双臂指令对画面有明确的空间约束，并保留每条样本究竟能监督什么的信息。",
+            "method_takeaway": "把双臂目标投影到视频特征网格，让生成过程知道哪里该动，再将生成画面与原始指令配对，保留任务结果未知的标记。",
+            "framework_zh": "模型接收头部相机首帧、场景文字和两只机械臂末端的轨迹。文字说明桌上有什么，数值轨迹给出手如何移动、夹爪何时开合。但如果把一个动作向量平均送到整幅画面，模型仍然难以知道左手在画面哪一处。\n\n作者为每只手构造三张空间图。把末端投影到视频潜变量的图块网格，在落点周围画出平滑的热图，再分别乘以深度和夹爪开度。两只手合起来得到六个通道。减掉初始时刻的图后，将变化量经投影加到相应的视频特征上。这样同一个抓取命令既指定时机，也给出要改变的位置。把起始画面固定再反转轨迹，就能检查生成结果到底有没有跟随控制。\n\n生成后，系统检查片段能否解码、来源是否完整、轨迹与画面是否对齐，再把它与原始指令一起打包。训练策略时可以替换部分头部相机画面，手腕相机画面和动作标签保持不变。这样能单独测量增加视觉变化的收益，也避免把预测里的夹爪动作当作真机测量。",
+            "pipeline": "首帧及双臂指令 → 投影动作变化图 → 生成并核对视频 → 同动作配对训练",
+            "results": "固定 32,768 次更新，窗口数从 1 万增至 98.2 万，留出动作损失从 0.02561 降至 0.00781。图 11 中只替换 20% 的头部图像时标准场景 Elo 提高 52 分，替换 60% 时标准场景下降 101 分，随机化场景却提高 223 分。",
+            "limitations": "两组下游试验都只用一个随机种子，RoboTwin 只覆盖部分任务。作者明确区分动作损失与真实抓取成功率。单头部视角下手也可能被遮挡。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "动作指令与任务结果的区别"
+              },
+              {
+                "section": "S3.SS2",
+                "claim": "式 4 的六通道末端控制残差"
+              },
+              {
+                "section": "S3.SS4",
+                "claim": "检查数据来源、轨迹与成败标签"
+              },
+              {
+                "section": "S4.SS3",
+                "claim": "固定与反转轨迹测试"
+              },
+              {
+                "section": "S4.SS4",
+                "claim": "固定更新预算下的训练规模"
+              },
+              {
+                "section": "S4.SS5",
+                "claim": "头部画面替换比例与两类场景"
+              },
+              {
+                "section": "S5",
+                "claim": "单种子与遮挡限制"
+              }
+            ],
+            "fulltext_hash": "e08cecc4229269fab90ae922588cb37ae1ff01d7e0325911386c001fb3becc50",
+            "analysed_at": "2026-12-15T03:16:52.118Z"
+          },
+          "preference_bonus": 10,
+          "ranking_score": 98,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "动作指令与任务结果的区别",
+              "url": "https://arxiv.org/html/2612.18985v1#S1"
+            },
+            {
+              "section": "S3.SS2",
+              "claim": "式 4 的六通道末端控制残差",
+              "url": "https://arxiv.org/html/2612.18985v1#S3.SS2"
+            },
+            {
+              "section": "S3.SS4",
+              "claim": "检查数据来源、轨迹与成败标签",
+              "url": "https://arxiv.org/html/2612.18985v1#S3.SS4"
+            },
+            {
+              "section": "S4.SS3",
+              "claim": "固定与反转轨迹测试",
+              "url": "https://arxiv.org/html/2612.18985v1#S4.SS3"
+            },
+            {
+              "section": "S4.SS4",
+              "claim": "固定更新预算下的训练规模",
+              "url": "https://arxiv.org/html/2612.18985v1#S4.SS4"
+            },
+            {
+              "section": "S4.SS5",
+              "claim": "头部画面替换比例与两类场景",
+              "url": "https://arxiv.org/html/2612.18985v1#S4.SS5"
+            },
+            {
+              "section": "S5",
+              "claim": "单种子与遮挡限制",
+              "url": "https://arxiv.org/html/2612.18985v1#S5"
+            }
+          ],
+          "figures": []
+        },
+        {
+          "key": "arxiv:2612.18819",
+          "arxiv_id": "2612.18819",
+          "doi": "",
+          "title": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+          "abstract": "Humanoid motion retargeting often tracks independently mapped body landmarks. This representation is poorly suited to motions where meaning depends on spatial relationships between body parts rather than on individual landmark positions. For instance, in sign language, placing a hand at the chin rather than the chest changes the lexical meaning. We present DexAnchor, a video-to-robot system built around a relation-space retargeter that preserves these interactions across embodiments. The retargeter transfers semantic surface anchors from a parametric human model to the robot's own surface geometry. It then maps distances between anchor pairs so that contact is preserved while larger separations scale with reach. A sparse whole-trajectory optimization uses these relational targets to generate smooth motions while accounting for joint limits and self-collision. DexAnchor combines this with fused body and hand reconstruction from monocular video and a gloss-conditioned policy covering 5,348 signs, and we demonstrate execution on a physical humanoid. Compared to prior baselines, DexAnchor reaches 77% of the labeled body contacts against 50%, with contact error 41 to 60% lower in every relation class, while matching them on standard whole-body metrics. We further demonstrate the applicability of the same retargeting formulation to conversational co-speech gestures and two additional humanoid embodiments. Additional material can be found at: https://leggedrobotics.github.io/dexanchor/",
+          "authors": [
+            "Gilbert Tanner",
+            "Matthias Heyrman",
+            "Mayank Mittal",
+            "Shengzhi Wang",
+            "Marco Hutter"
+          ],
+          "url": "https://arxiv.org/abs/2612.18819",
+          "published": "2026-12-11T16:57:15Z",
+          "topics": [
+            "运动与运动控制",
+            "具身智能"
+          ],
+          "sources": [
+            "arXiv"
+          ],
+          "discovery_dates": [],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.18819v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 87,
+            "priority_topics": [
+              "运动与运动控制"
+            ],
+            "title_zh": "DexAnchor 让人形机器人复现手势中手与身体的接触关系",
+            "abstract_zh": "逐个跟踪人体关键点容易丢掉动作中决定语义的相对位置，例如手语中手靠近下巴或胸口可能代表不同的词。DexAnchor 把人体表面的语义锚点映射到机器人表面，重新标定锚点间距离，保留近距离接触，并按可触及范围缩放较大的间隔。稀疏的整段轨迹优化兼顾平滑性、关节限制和自碰撞。系统融合单目身体与手部重建，训练覆盖 5,348 个手语词目的控制策略并在实体机器人展示。在整体姿态指标相近时，标注接触的达成率从 50% 提升到 77%，各类接触误差降低 41% 至 60%。作者还测试了伴随讲话的手势和另外两种人形机器人。",
+            "reason": "运动控制的目标直接落在手与身体的关系上。表 III 把碰到哪里和何时接近分开测量，能发现整体姿态误差掩盖的问题。 网页版缺图，可在原文 PDF 图 2 查看从视频到真机的流程。",
+            "introduction_zh": "视频里的人把指尖碰到下巴。换成手臂更短、头部轮廓不同的机器人，照搬手腕位置可能让指尖悬空。对手语而言，这几厘米就足以改变含义。单纯对全身关键点求平均误差，很难体现一次局部接触失败。作者因此把手指摆成什么形状、手相对于身体处在什么位置分开处理，再让整段运动同时服从机器人手臂的关节限制和碰撞约束。这里尤其关注接触是否发生在正确的部位和时刻。",
+            "method_takeaway": "先固定机器人手形，再用指尖与下巴等表面点之间的距离约束整段手臂动作，让换了身体比例的机器人也能复现接触。",
+            "framework_zh": "系统先从单目视频恢复身体和手。全身模型确定手腕和躯干位置，专门的手部模型补上手指弯曲细节。作者先把人的手形转换为机器人能做到的手指关节角，并在下一步保持这些角度。此时问题就变成怎样移动两条手臂，把这个手形送到身体上正确的地方。\n\n在人和机器人身上各标出 44 个对应的表面点，包括指尖、掌心、下巴和胸骨。以指尖碰下巴为例，人的两点已经接触时，机器人只需达到自身安全间隙。人手离开后，超出接触范围的那一段距离才按两者的触及能力换算。越接近接触，相关点对的权重越大，因此远处身体部位的轻微误差不容易把指尖拉偏。\n\n接着把整段视频中每帧的 14 个手臂关节角一起求解，同时约束手腕朝向、关节范围、自碰撞和连续性。所得动作按手语词目标记分段，用来训练控制策略。真机演示时，策略接收词目和机器人自身状态，可以直接执行手势及转场，省去在线跟随完整参考轨迹。",
+            "pipeline": "单目手势 → 恢复手形和表面关系 → 联合优化手臂轨迹 → 词目驱动控制",
+            "results": "表 III 每类取 200 个接近事件。与各类最强对照相比，空间误差下降 41% 至 60%，时间误差下降 32% 至 56%。面部最近位置误差从 2.27 厘米降至 1.35 厘米。接触率与表 III 的距离误差是不同指标。",
+            "limitations": "作者指出重定向阶段主要优化手臂，腰腿服从预设姿态。需要躯干大幅参与的动作可能无法准确还原。接触准确率也不能直接当成手语理解率。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "手势语义与触碰部位"
+              },
+              {
+                "section": "S2.SS1",
+                "claim": "融合身体与手部重建"
+              },
+              {
+                "section": "S4.SS1",
+                "claim": "表面锚点定义"
+              },
+              {
+                "section": "S4.SS2",
+                "claim": "接触间隙与可达范围映射"
+              },
+              {
+                "section": "S4.SS4",
+                "claim": "完整轨迹上的优化变量"
+              },
+              {
+                "section": "S6.SS3",
+                "claim": "表 III 的距离和时间误差"
+              },
+              {
+                "section": "S6.SS7",
+                "claim": "实体部署时的策略输入"
+              },
+              {
+                "section": "S8",
+                "claim": "腰腿限制"
+              }
+            ],
+            "fulltext_hash": "3f8fa8340ffc77208c34e4eaac775418f7ce55e2ffb0f674624afc2dfd16f9fb",
+            "analysed_at": "2026-12-15T03:16:52.114Z"
+          },
+          "preference_bonus": 10,
+          "ranking_score": 97,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "手势语义与触碰部位",
+              "url": "https://arxiv.org/html/2612.18819v1#S1"
+            },
+            {
+              "section": "S2.SS1",
+              "claim": "融合身体与手部重建",
+              "url": "https://arxiv.org/html/2612.18819v1#S2.SS1"
+            },
+            {
+              "section": "S4.SS1",
+              "claim": "表面锚点定义",
+              "url": "https://arxiv.org/html/2612.18819v1#S4.SS1"
+            },
+            {
+              "section": "S4.SS2",
+              "claim": "接触间隙与可达范围映射",
+              "url": "https://arxiv.org/html/2612.18819v1#S4.SS2"
+            },
+            {
+              "section": "S4.SS4",
+              "claim": "完整轨迹上的优化变量",
+              "url": "https://arxiv.org/html/2612.18819v1#S4.SS4"
+            },
+            {
+              "section": "S6.SS3",
+              "claim": "表 III 的距离和时间误差",
+              "url": "https://arxiv.org/html/2612.18819v1#S6.SS3"
+            },
+            {
+              "section": "S6.SS7",
+              "claim": "实体部署时的策略输入",
+              "url": "https://arxiv.org/html/2612.18819v1#S6.SS7"
+            },
+            {
+              "section": "S8",
+              "claim": "腰腿限制",
+              "url": "https://arxiv.org/html/2612.18819v1#S8"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S1.F2",
+              "caption": "Fig. 2: DexAnchor system overview. We fuse and refine body and hand reconstructions from monocular video, then retarget handshapes and body-relative interactions to the robot. The resulting motions are segmented by gloss to train a signing policy that executes gloss commands without reference trajectories at deployment.",
+              "url": "https://arxiv.org/html/2612.18819v1#S1.F2",
+              "source_url": "https://arxiv.org/html/2612.18819v1#S1.F2"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.15909",
+          "arxiv_id": "2612.15909",
+          "doi": "",
+          "title": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+          "abstract": "Latent actions learned from unlabeled video are a promising alternative to action labels for training controllable video world models. However, a latent action only relates a pair of views, so a set of latent actions can be locally sound yet globally unsound: each is valid for its own pair of views, but together they may not correspond to any globally consistent whole. Recent methods address this by regularizing latent actions to be compositional, but such regularization is often too strict and does not necessarily make the model exploit this structure. We instead let compositionality emerge from the way the model uses latent actions. To this end, we introduce Latent Transform Attention (LTA), which represents latent actions as orthogonal matrices and uses them inside attention as relative transformations between views. In this way, reconstruction itself depends on compositions of latent actions, which encourages compositionality without explicit regularization. We learn compositional, order-dependent actions through novel view synthesis with only a reconstruction loss and transfer them to a pretrained video diffusion model to train the camera-controllable video world model. Across novel view synthesis and video world models, LTA controls camera motion more accurately than prior latent action models, with larger gains for more views and longer videos than seen in training. It is also competitive with conditioning on estimated SE(3) camera poses, suggesting that an explicit SE(3) parameterization may not be required.",
+          "authors": [
+            "Youngjoon Jeong",
+            "Hyunwoo Ryu",
+            "Jinwoo Kim",
+            "Thomas W. Mitchel",
+            "Floor Eijkelboom",
+            "Gihoon Kim",
+            "Takeru Miyato",
+            "Vincent Sitzmann",
+            "Taesup Kim"
+          ],
+          "url": "https://arxiv.org/abs/2612.15909",
+          "published": "2026-12-09T23:42:51Z",
+          "topics": [
+            "相机控制",
+            "视频生成",
+            "世界模型"
+          ],
+          "sources": [
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.15909v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 91,
+            "priority_topics": [
+              "相机控制"
+            ],
+            "title_zh": "用潜在变换注意力自监督学习可控运镜的世界模型",
+            "abstract_zh": "无标签视频可以提供潜在动作，但两两视角间合理的动作放在一起，未必能对应同一场全局一致的运动。显式约束动作可组合可能过强，也无法确保模型会使用该结构。作者将动作表示成正交矩阵，在注意力内部表达视角间的相对变换，使重建依赖动作组合。仅用新视角合成的重建损失便能学到与顺序有关的动作，再将其迁移至预训练视频扩散模型。与已有潜在动作方法相比，视角更多、视频更长时优势更明显，控制效果也可与估计相机位姿的方案竞争。",
+            "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。重点看如何让两段运镜的先后顺序直接影响注意力，以及这种设计在三倍训练长度下的表现。",
+            "introduction_zh": "假设相机先转头再前进，交换顺序后终点通常会变。若用两个向量相加表示这两步，交换顺序却得到同一个结果。即使能分别从两帧中学到可信的位移，拼成长镜头时也可能互相矛盾。以往会额外惩罚不一致的动作，解码器却未必真的用它们来生成画面。作者把动作放进跨视角注意力里，让模型必须借助相对变换去找另一张图中可用的内容。",
+            "method_takeaway": "将相机变化编码为可按顺序相乘的正交矩阵，让每个视角在读其他视角的特征时先完成相对变换。",
+            "framework_zh": "训练时先找一张参考图，再将它与每张上下文图、目标图配对。编码器从每对图的一部分估计视角变化，并将其映射为正交矩阵。解码器用互补部分做新视角重建，目标位置只给可学习的查询。这样就能从视频本身获得监督，无需相机轨迹标注。\n\n假设视角 A 和 B 相对参考图的变换分别为 U_A 和 U_B。A 要读取 B 时，先用 U_A 的转置乘以 U_B，将 B 的键和值变换到 A 的表示坐标系，再判断哪里相似、该取回什么信息。正交矩阵的转置就是逆，连续相乘能保留顺序，也不会把特征长度越乘越大。实际计算把各视角的查询、键和值先变到公共坐标系，做一次标准注意力，再将结果变回来。\n\n迁移到 Wan2.1 时冻结动作编码器和矩阵映射，保留原来带三维位置编码的注意力，另加一条使用矩阵的分支。为匹配视频潜变量，每 4 帧提取一次动作，每 8 帧更换局部参考。例如第 0 帧和第 12 帧几乎没有重合时，可以依次组合 0 到 8、8 到 12 的矩阵，把这段相机运动迁移给另一场景。",
+            "pipeline": "无标注视角对 → 学习相对变换 → 串联局部运镜 → 视频扩散生成",
+            "results": "表 2 在 13 个上下文视角下生成 192 帧，以三个 64 帧窗口取均值。30° 阈值下，LTA 与 XFactor+Compose 的相对平移准确率分别为 83.60 和 74.64，AUC 为 46.07 和 39.80，FVD 从 787.63 降到 699.72，越低越好。",
+            "limitations": "作者指出，超出训练长度更多时如何稳定画质与控制仍未解决。长片主要来自 DL3DV，矩阵也不直接输出可测量的物理位姿。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "局部视角动作的全局一致性问题"
+              },
+              {
+                "section": "S3.SS1",
+                "claim": "式 1 的相对矩阵如何作用于键和值"
+              },
+              {
+                "section": "S3.SS2",
+                "claim": "通过新视角重建学习潜在动作"
+              },
+              {
+                "section": "S3.SS3",
+                "claim": "Wan 并行分支与局部参考切换"
+              },
+              {
+                "section": "S4.SS3",
+                "claim": "192 帧迁移对照及表 2"
+              },
+              {
+                "section": "S6",
+                "claim": "超长生成与其他动作的边界"
+              }
+            ],
+            "fulltext_hash": "fe71dd4dbcc5b9bc8eb8b3ead9c6e40a4dbb6604c43c2872d79c31f481efdc03",
+            "analysed_at": "2026-12-15T03:14:28.528Z"
+          },
+          "preference_bonus": 2.5,
+          "ranking_score": 93.5,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "局部视角动作的全局一致性问题",
+              "url": "https://arxiv.org/html/2612.15909v1#S1"
+            },
+            {
+              "section": "S3.SS1",
+              "claim": "式 1 的相对矩阵如何作用于键和值",
+              "url": "https://arxiv.org/html/2612.15909v1#S3.SS1"
+            },
+            {
+              "section": "S3.SS2",
+              "claim": "通过新视角重建学习潜在动作",
+              "url": "https://arxiv.org/html/2612.15909v1#S3.SS2"
+            },
+            {
+              "section": "S3.SS3",
+              "claim": "Wan 并行分支与局部参考切换",
+              "url": "https://arxiv.org/html/2612.15909v1#S3.SS3"
+            },
+            {
+              "section": "S4.SS3",
+              "claim": "192 帧迁移对照及表 2",
+              "url": "https://arxiv.org/html/2612.15909v1#S4.SS3"
+            },
+            {
+              "section": "S6",
+              "claim": "超长生成与其他动作的边界",
+              "url": "https://arxiv.org/html/2612.15909v1#S6"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S0.F1",
+              "caption": "Figure 1: Overview. (a) An encoder maps a pair of views to a latent action, which is expressed as an orthogonal matrix. The encoder is trained through novel view synthesis, where the decoder uses these matrices as relative transformations in attention. (b) With the encoder frozen, a video world model (Wan2.1) is fine-tuned to generate a video from context views and matrix-valued latent actions. (c) At inference, the camera motion comes from any source video and the scene from the context views.",
+              "url": "https://arxiv.org/html/2612.15909v1#S0.F1",
+              "source_url": "https://arxiv.org/html/2612.15909v1#S0.F1"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.16349",
+          "arxiv_id": "2612.16349",
+          "doi": "",
+          "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+          "abstract": "Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3$\\times$ faster than FlashAttention and 1.7$\\times$ faster end to end. Code is available at https://github.com/JusenD/FrameAttention",
+          "authors": [
+            "Jusen Du",
+            "Yuyang Zhao",
+            "Yu Cheng",
+            "Song Han",
+            "Han Cai"
+          ],
+          "url": "https://arxiv.org/abs/2612.16349",
+          "published": "2026-12-10T08:39:49Z",
+          "topics": [
+            "视频生成"
+          ],
+          "sources": [
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.16349v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 88,
+            "priority_topics": [],
+            "title_zh": "Frame Attention 用帧内空间模板补回稀疏视频注意力遗漏的信息",
+            "abstract_zh": "稀疏视频扩散通常只对少数键块精算注意力，其余部分被丢弃或根据当前查询和键近似。作者把区域收到的注意力总量与区域内部如何分配分开研究。每个头在单帧内归一化后的空间模式常在不同帧和输入间复现。离线校准的逐头模板比均匀分配降低了 66.3% 的条件 KL 散度。Frame Attention 精算选中的块，用模板和池化查询、键估计的权重重建其余贡献。实验覆盖 Wan2.1-1.3B、LTX-Video 和 330 亿参数的 MiniMax-H3。约一成精算预算下，该方法在所测稀疏方案中最接近密集生成，VBench 总分最高，注意力和端到端速度分别约为原来的 5.3 倍和 1.7 倍。",
+            "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。适合与 KV 压缩对照阅读。作者保留未选区域的一部分信息，同时分别测量了注意力算子和整条生成流程的加速。",
+            "introduction_zh": "在 Wan 中，81 帧的 480p 视频就有 32,760 个时空词元。只挑最相关的部分精确计算能省下大量算力，但许多得分不高的区域加起来也可能影响画面。作者观察到，注意力落在哪一帧常随输入变化，可一旦限定在一帧里，同一个头在空间上偏好看哪里却相对稳定。这个现象提供了一条思路，让每次推理负责预测变化较大的部分，把反复出现的分布提前统计出来。",
+            "method_takeaway": "对重要图块精算注意力，其余图块借助每个注意力头的空间偏好模板估算内容，再按当前查询决定两部分各占多少。",
+            "framework_zh": "把一次注意力读取想成两个问题。当前查询应该给某一帧多少权重？分给这一帧的权重又主要落在哪些位置？作者在预训练模型上逐头统计第二个问题，得到各自的空间模板。模板保存的是权重分布，每段新视频的图像特征仍由当前输入提供。\n\n实际运行时，每帧先分成小块。对查询和键分别做块内平均，通过内积挑出最相关的块，按标准方式精确计算这些位置的注意力。对倾向读取首帧的头，还会从相同预算中留出一些首帧名额。\n\n落选块的值向量也有用。模板给出块内各位置如何汇总，池化得到的匹配分数帮助估计块之间的相对权重。汇总结果在一次注意力计算中可以跨查询帧复用。最后，一个根据当前查询特征学习的门控系数决定，输出里留多少给精算结果、多少给近似结果。读图时要把空间模板与门控分开，前者说明看哪里，后者决定近似信息占多大比重。",
+            "pipeline": "离线统计逐头模板 → 按块挑选精算区域 → 汇总其余区域 → 学习融合权重",
+            "results": "图 4 在单张 H100、9.4% 精算预算、32K 词元下，相对 FlashAttention-2 推理算子加速 5.3 倍。Wan2.1-1.3B 生成 81 帧 480p 用时 56.7 秒，端到端加速 1.74 倍。Wan 与 LTX 的 VBench 总分为 84.94% 和 81.69%。",
+            "limitations": "对照模型都经过适配训练。模板的统计规律不能保证适用于未经验证的模型。仅 VAE 解码就花了 10.3 秒，算子提速不能直接推算成整片提速。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "时空序列规模"
+              },
+              {
+                "section": "S4.SS1",
+                "claim": "图 3 的空间分布与模板校准"
+              },
+              {
+                "section": "S4.SS2",
+                "claim": "式 7 至 12 的精算、近似与门控"
+              },
+              {
+                "section": "S4.SS3",
+                "claim": "跨帧复用"
+              },
+              {
+                "section": "S5.SS2.SSS0.Px3",
+                "claim": "生成质量对照"
+              },
+              {
+                "section": "S5.SS4",
+                "claim": "算子与整段耗时"
+              },
+              {
+                "section": "A1.SS0.SSS0.Px1",
+                "claim": "训练预算"
+              }
+            ],
+            "fulltext_hash": "f3b08b12c105981bfaf05c82708b25b6550dfd0fa224ea8c8e4fa08d3ddda5c2",
+            "analysed_at": "2026-12-15T03:50:48.383Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 88,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "时空序列规模",
+              "url": "https://arxiv.org/html/2612.16349v1#S1"
+            },
+            {
+              "section": "S4.SS1",
+              "claim": "图 3 的空间分布与模板校准",
+              "url": "https://arxiv.org/html/2612.16349v1#S4.SS1"
+            },
+            {
+              "section": "S4.SS2",
+              "claim": "式 7 至 12 的精算、近似与门控",
+              "url": "https://arxiv.org/html/2612.16349v1#S4.SS2"
+            },
+            {
+              "section": "S4.SS3",
+              "claim": "跨帧复用",
+              "url": "https://arxiv.org/html/2612.16349v1#S4.SS3"
+            },
+            {
+              "section": "S5.SS2.SSS0.Px3",
+              "claim": "生成质量对照",
+              "url": "https://arxiv.org/html/2612.16349v1#S5.SS2.SSS0.Px3"
+            },
+            {
+              "section": "S5.SS4",
+              "claim": "算子与整段耗时",
+              "url": "https://arxiv.org/html/2612.16349v1#S5.SS4"
+            },
+            {
+              "section": "A1.SS0.SSS0.Px1",
+              "claim": "训练预算",
+              "url": "https://arxiv.org/html/2612.16349v1#A1.SS0.SSS0.Px1"
+            }
+          ],
+          "figures": []
+        },
+        {
+          "key": "arxiv:2612.15199",
+          "arxiv_id": "2612.15199",
+          "doi": "",
+          "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+          "abstract": "Scaling action-conditioned world models across robots and environments requires interpreting what actions mean in each setup. The same numerical command can produce different visual consequences across embodiments, camera configurations, and control conventions, complicating both learning from heterogeneous robot data and adaptation to unfamiliar setups. We introduce DejaWorld, a framework for training and adapting action-conditioned video world models through in-context dynamics grounding. During training, DejaWorld learns to select relevant video-action examples from each query's setup and use them as context for prediction, enabling a shared model to learn across heterogeneous robot data. At inference time, the same mechanism enables in-context adaptation to unseen setups without parameter updates or dedicated calibration. Experiments show that prediction quality improves as experience accumulates during deployment. Policy experiments further show that DejaWorld improves task success by enabling a GPT-based vision-language policy to preview the visual consequences of candidate actions before deciding which to execute. DejaWorld thus extends world-model scaling beyond training, turning accumulated experience into more accurate predictions and better robot decisions.",
+          "authors": [
+            "Zheng Cao",
+            "Yuncong Yang",
+            "Jiaben Chen",
+            "Kushaan Naskar",
+            "Haoyu Zhen",
+            "Chuang Gan"
+          ],
+          "url": "https://arxiv.org/abs/2612.15199",
+          "published": "2026-12-09T15:55:27Z",
+          "topics": [
+            "多模态",
+            "具身智能",
+            "世界模型"
+          ],
+          "sources": [
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.15199v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 87,
+            "priority_topics": [],
+            "title_zh": "DejaWorld 用历史动作与视频片段适配新机器人",
+            "abstract_zh": "同一数值指令在不同机器人、相机和控制约定下可能产生不同的视觉结果。DejaWorld 学习从同一配置中选择相关的视频与动作示例，作为世界模型预测未来的上下文，让共享模型能利用异构机器人数据。面对没见过的配置时，系统可以在推理中使用积累的交互经验，无需更新参数或执行专门的校准。随着可选经验增多，模型预测质量提高。基于 GPT 的视觉语言策略在选择动作之前预览候选动作的后果，任务成功率也得到改善。",
+            "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。表 2 始终只给模型八段上下文，单独改变可检索经验的数量，便于判断提升来自更多候选还是输入变长。",
+            "introduction_zh": "机械臂沿正方向移动十厘米，在一台相机里向左，在另一台相机里却可能向右。只看当前图像和数值指令，世界模型很难确定这台机器人会怎样运动。让模型直接看同一设备过去执行过什么、画面随之怎样变化，能够提供缺少的对应关系。难点是最近的视频未必包含有用动作，外观上最像的画面也未必有帮助。作者让预测误差来指导检索器学习选哪一段经验。",
+            "method_takeaway": "训练时只替换一段历史示例，比较两次预测的去噪损失，让检索器逐渐学会为具体动作挑选真正有帮助的历史。",
+            "framework_zh": "经验库把一段真实视频与当时执行的动作配对，并按机器人、相机和动作坐标约定区分配置。预测未来时，模型先保留紧挨当前时刻的一段观察，说明桌面现在是什么状态。其余位置由检索器从同配置记录中挑选，排除未来画面、重叠片段和重复素材。\n\n例如，机器人准备旋转手腕，历史上一次相似的旋转能说明同一个控制量在画面里是什么方向。训练检索器时，作者固定生成器，构造两组历史，保持最近片段不变，只交换其中一个较早的示例。在相同噪声和去噪时刻下预测同一段未来，损失较低的一组给出偏好信号。接着固定检索器训练生成器，交替进行。\n\n部署时两者都冻结。被选中的历史片段保留干净画面和对应动作，通过时间标记与近期观察区分。生成器读取这些证据，对未来视频去噪。执行后的真实记录还能加入经验库。即便每次只读八段，可选范围扩大后也更容易找到能解释当前动作的例子。",
+            "pipeline": "当前画面与候选动作 → 检索同配置历史 → 预测视觉后果 → 策略选择动作",
+            "results": "表 2 固定参数和八段上下文，从只看本回合前缀到额外提供 64 回合经验，LIBERO-Pro2.0 的 PSNR 从 28.90 升至 30.23 dB，ManiSkill 从 25.56 升至 26.50 dB，AnchorZ 从 24.98 升至 26.64 dB。",
+            "limitations": "§4.3 显示，改用其他配置的记录没有带来同样的提升。分析上，完全没有同配置经验时仍有冷启动问题，像素预测改善也不等同于每条计划都更可靠。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "同一动作在不同视角下的歧义"
+              },
+              {
+                "section": "S3.SS1.SSS0.Px1",
+                "claim": "同配置经验库"
+              },
+              {
+                "section": "S3.SS2.SSS0.Px2",
+                "claim": "保留相邻片段和排除未来泄漏"
+              },
+              {
+                "section": "S3.SS3.SSS0.Px1",
+                "claim": "干净上下文和未来视频去噪"
+              },
+              {
+                "section": "S3.SS3.SSS0.Px2",
+                "claim": "控制变量交换示例"
+              },
+              {
+                "section": "S3.SS3.SSS0.Px3",
+                "claim": "冻结部署"
+              },
+              {
+                "section": "S4.SS3.SSS0.Px1",
+                "claim": "固定输入预算的扩库实验"
+              },
+              {
+                "section": "S4.SS5.SSS0.Px3",
+                "claim": "用预览辅助决策"
+              }
+            ],
+            "fulltext_hash": "056638739870a070f4768075f60cb81e00d0d6c5708d4021b19b1dd3525a56a5",
+            "analysed_at": "2026-12-15T03:54:58.972Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 87,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "同一动作在不同视角下的歧义",
+              "url": "https://arxiv.org/html/2612.15199v1#S1"
+            },
+            {
+              "section": "S3.SS1.SSS0.Px1",
+              "claim": "同配置经验库",
+              "url": "https://arxiv.org/html/2612.15199v1#S3.SS1.SSS0.Px1"
+            },
+            {
+              "section": "S3.SS2.SSS0.Px2",
+              "claim": "保留相邻片段和排除未来泄漏",
+              "url": "https://arxiv.org/html/2612.15199v1#S3.SS2.SSS0.Px2"
+            },
+            {
+              "section": "S3.SS3.SSS0.Px1",
+              "claim": "干净上下文和未来视频去噪",
+              "url": "https://arxiv.org/html/2612.15199v1#S3.SS3.SSS0.Px1"
+            },
+            {
+              "section": "S3.SS3.SSS0.Px2",
+              "claim": "控制变量交换示例",
+              "url": "https://arxiv.org/html/2612.15199v1#S3.SS3.SSS0.Px2"
+            },
+            {
+              "section": "S3.SS3.SSS0.Px3",
+              "claim": "冻结部署",
+              "url": "https://arxiv.org/html/2612.15199v1#S3.SS3.SSS0.Px3"
+            },
+            {
+              "section": "S4.SS3.SSS0.Px1",
+              "claim": "固定输入预算的扩库实验",
+              "url": "https://arxiv.org/html/2612.15199v1#S4.SS3.SSS0.Px1"
+            },
+            {
+              "section": "S4.SS5.SSS0.Px3",
+              "claim": "用预览辅助决策",
+              "url": "https://arxiv.org/html/2612.15199v1#S4.SS5.SSS0.Px3"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S3.F2",
+              "caption": "Figure 2: The DejaWorld framework. (a) At deployment, each query (an anchor frame with future actions) is grounded in retrieved history: the frozen selector retrieves up to K−1K-1 informative segments τ1,…,τK−1\\tau_{1},\\ldots,\\tau_{K-1} from the experience bank; with the segment next to the anchor, τt\\tau_{t} (orange), they form the context of the frozen world model. Each segment is shown by its first and last frame. The episode then joins the bank, which keeps growing during deployment. (b) Training alternates two steps. Selector step (left): the selector picks a context A for a query, and a change of its weights gives a second context B, in which one segment is swapped. The frozen world model denoises the query under both; the two denoising losses (bars) show which context serves the prediction better, and the weights of the selector are updated to prefer it. World-model step (right): with the selector frozen, the world model trains on the contexts it selects.",
+              "url": "https://arxiv.org/html/2612.15199v1/method_arxiv.png",
+              "source_url": "https://arxiv.org/html/2612.15199v1#S3.F2"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.19683",
+          "arxiv_id": "2612.19683",
+          "doi": "",
+          "title": "CapKV: Caption-Indexed Sparse Visual KV Memory for Streaming Video Understanding",
+          "abstract": "Streaming video models must archive past observations before seeing future questions. Single-modality memories struggle to satisfy event localization, visual fidelity, and query-time reuse simultaneously: text memory locates events yet omits fine-grained visual attributes not anticipated during captioning, whereas visual key-value (KV) caches support prefix reuse yet lack high-level event boundaries. Hybrid designs pairing text with raw frames still require visual re-encoding and language-model prefill upon retrieval. We present CapKV, a training-free framework linking periodic timestamped captions with layer-wise sparse visual KV states in a single frozen vision-language model. During ingestion, CapKV maintains a sliding recent buffer while archiving timestamped captions alongside sparse decoder K/V states selected via pre-rotary position embedding (pre-RoPE) key clustering. At query arrival, an on-demand router checks the question's temporal scope and recent buffer, answering directly from recent frames when sufficient. When lookback is required, CapKV matches question terms against captions to isolate candidate intervals, then ranks frames via caption-conditioned pre-RoPE query-key similarity. Selected sparse KV states retain their original streaming multimodal RoPE coordinates as a cache prefix ahead of recent frames, captions, and the question, reaching 67.2% on OVO-Bench and 84.0% on StreamingBench RTVU with 5.9x KV compression.",
+          "authors": [
+            "Chaohong Guo",
+            "Chuming Li"
+          ],
+          "url": "https://arxiv.org/abs/2612.19683",
+          "published": "2026-12-12T06:03:17Z",
+          "topics": [
+            "多模态",
+            "大模型"
+          ],
+          "sources": [
+            "arXiv"
+          ],
+          "discovery_dates": [],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.19683v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 86,
+            "priority_topics": [],
+            "title_zh": "CapKV 用带时间戳的字幕检索流式视频的稀疏视觉缓存",
+            "abstract_zh": "流式视频模型在不知道未来问题时就要保存历史。文字方便定位事件，却可能漏掉视觉细节。视觉键值缓存可以复用，却缺少事件边界。CapKV 在一个冻结的视觉语言模型中同时记录带时间戳的描述和逐层稀疏键值。视频到达时保留近期窗口，并用旋转位置编码前的键做聚类。提问时先判断要不要回看，再用字幕定位片段，以字幕为条件匹配查询和键。入选缓存保留原始多模态位置，作为近期帧、字幕和问题的前缀。模型在两项评测中分别达到 67.2% 和 84.0%，视觉缓存压缩至约原来的 1/5.9。",
+            "reason": "从视频理解角度看清稀疏缓存的两个空间。检索比较内容，真正读缓存时仍保留原来的时间与空间坐标。",
+            "introduction_zh": "摄像头记录了有人拿起杯子的过程。几分钟后用户问杯子上有什么标志，文字摘要可能只写了拿杯子，近期窗口里也已看不到它。保存原图能找回标志，却要在回答时重新编码。作者把任务分成找到事件和看清细节两部分。前者由一份带时间戳的文字目录负责，后者通过直接复用模型早先看视频时算出的视觉特征来完成。同时，询问眼前状态时应尽量少受旧画面干扰。",
+            "method_takeaway": "用字幕确定回看的时间段，用未旋转的键匹配内容，再把保留原坐标的稀疏键值交给模型回答。",
+            "framework_zh": "视频持续到达时，模型保留最近 8 帧。每满 32 帧就均匀抽取 4 帧，写一段带起止时间的描述。同时，每帧进入模型时都会产生各层的键和值。作者从三个内部层拿出还没加入旋转位置编码的键，将同一位置的内容特征拼起来聚类，从每簇挑出代表位置。\n\n这些位置像一张取样清单。所有层都按这张清单，从已经完成位置编码的历史缓存中取出对应的键和值，连同边界位置存入主存。显存只留少量未旋转的键作为检索索引。选择位置与实际读取记忆用的是两个不同阶段的数据。\n\n用户问杯子上的标志时，模型先判断近期画面是否足够。需要回看时，先用问题里的词找到提及杯子的字幕，再结合字幕形成查询，与候选帧的未旋转键比较。最多取回 4 帧的稀疏缓存。虽然它们紧挨着放进缓存，原本相隔的时间仍保留在键中。模型对齐后续输入的坐标后，就能一起读取过去的视觉细节、近期画面和问题，省去重算历史画面。",
+            "pipeline": "流式视频 → 字幕目录与稀疏键值 → 按问题定位历史 → 复用缓存回答",
+            "results": "Qwen3-VL-8B 上，OVO-Bench 总分 67.2%，其中回看任务 63.3%。StreamingBench RTVU 为 84.0%。每帧 768 个位置压到最多 130 个，BF16 缓存从 108 降到 18.28 MiB。取回四帧最多读取 520 个位置。",
+            "limitations": "作者说明主存档案和检索索引仍随视频时长线性增长。短暂事件若没有被字幕采样覆盖，精排也无法找回。任务是流式问答，无法据此推断视频生成的稳定性。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "历史细节回看与预填充成本"
+              },
+              {
+                "section": "S3.SS2.SSS0.Px3",
+                "claim": "式 3 按未旋转键选位置、从原缓存取值"
+              },
+              {
+                "section": "S3.SS4.SSS0.Px2",
+                "claim": "带字幕条件的帧排序"
+              },
+              {
+                "section": "S3.SS5",
+                "claim": "历史坐标与后缀对齐"
+              },
+              {
+                "section": "S4.SS2.SSS0.Px1",
+                "claim": "OVO-Bench 对照"
+              },
+              {
+                "section": "S4.SS2.SSS0.Px2",
+                "claim": "RTVU 准确率"
+              },
+              {
+                "section": "S4.SS3",
+                "claim": "主存、索引及前缀开销"
+              },
+              {
+                "section": "S5.SS0.SSS0.Px1",
+                "claim": "线性增长与漏召回"
+              }
+            ],
+            "fulltext_hash": "83bb04c2d8d51021320e6a8f7c245cdf7e942a26919c1ae6e05752c425df3976",
+            "analysed_at": "2026-12-15T03:14:28.531Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 86,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "历史细节回看与预填充成本",
+              "url": "https://arxiv.org/html/2612.19683v1#S1"
+            },
+            {
+              "section": "S3.SS2.SSS0.Px3",
+              "claim": "式 3 按未旋转键选位置、从原缓存取值",
+              "url": "https://arxiv.org/html/2612.19683v1#S3.SS2.SSS0.Px3"
+            },
+            {
+              "section": "S3.SS4.SSS0.Px2",
+              "claim": "带字幕条件的帧排序",
+              "url": "https://arxiv.org/html/2612.19683v1#S3.SS4.SSS0.Px2"
+            },
+            {
+              "section": "S3.SS5",
+              "claim": "历史坐标与后缀对齐",
+              "url": "https://arxiv.org/html/2612.19683v1#S3.SS5"
+            },
+            {
+              "section": "S4.SS2.SSS0.Px1",
+              "claim": "OVO-Bench 对照",
+              "url": "https://arxiv.org/html/2612.19683v1#S4.SS2.SSS0.Px1"
+            },
+            {
+              "section": "S4.SS2.SSS0.Px2",
+              "claim": "RTVU 准确率",
+              "url": "https://arxiv.org/html/2612.19683v1#S4.SS2.SSS0.Px2"
+            },
+            {
+              "section": "S4.SS3",
+              "claim": "主存、索引及前缀开销",
+              "url": "https://arxiv.org/html/2612.19683v1#S4.SS3"
+            },
+            {
+              "section": "S5.SS0.SSS0.Px1",
+              "claim": "线性增长与漏召回",
+              "url": "https://arxiv.org/html/2612.19683v1#S5.SS0.SSS0.Px1"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S3.F2",
+              "caption": "Figure 2: Overview of CapKV. (1) Streaming video: As frames arrive, a frozen VLM performs visual prefill to maintain recent state ℛτ\\mathcal{R}_{\\tau}, clusters pre-RoPE keys per frame to select representative token positions, and routes arriving queries qq at time τ\\tau based on qq and recent frames. (2) Caption memory 𝒯τ\\mathcal{T}_{\\tau}: Periodic block captions are matched against query terms WqW_{q} to retrieve relevant captions 𝒞⋆\\mathcal{C}^{\\star} and bound candidate intervals. (3) Visual KV memory: Within candidate intervals, caption-conditioned pre-RoPE queries Q¯\\bar{Q} score GPU-indexed keys K¯\\bar{K} to load top-kk sparse K/V states ℋ⋆\\mathcal{H}^{\\star} from the CPU archive ℋτ\\mathcal{H}_{\\tau}. (4) Answer generation: Queries either reuse ℋ⋆\\mathcal{H}^{\\star} with original streaming mRoPE coordinates as a cached prefix ahead of (ℛ⋆,𝒞⋆,q,𝒪)(\\mathcal{R}^{\\star},\\mathcal{C}^{\\star},q,\\mathcal{O}), or answer directly from (ℛ⋆,q,𝒪)(\\mathcal{R}^{\\star},q,\\mathcal{O}) on the recent-only path.",
+              "url": "https://arxiv.org/html/2612.19683v1/fig/overview_new.jpg",
+              "source_url": "https://arxiv.org/html/2612.19683v1#S3.F2"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.19717",
+          "arxiv_id": "2612.19717",
+          "doi": "",
+          "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+          "abstract": "Interactive robot world models let policies be trained and evaluated without real-world interaction, but a policy is only as good as the physics of its model. Reinforcement learning (RL) post-training can optimize physical consistency, yet it is prohibitively expensive for these autoregressive models, and mostly wasted: physically critical moments are sparse, so most frames carry little signal yet cost as much as the rest. We present KeyTree, which organizes each clip's rollouts as a physics-aware prefix tree: rooted at a key moment, it generates its shared prefix once and branches only where the physical outcomes of its leaves can diverge. Rollouts share one copy of the key-value cache, and training computes and back-propagates each shared prefix once. Since sharing favors a late branch, which narrows reward spread, KeyTree decides per clip when to branch, with a speculative fork that keeps a branch only if its probes differ, and where to inject noise, with a noise head that predicts the reward-sensitive region. On a 1B-parameter DROID world model, with the same frames and scored steps as vanilla GRPO, KeyTree runs each update up to 9.0$\\times$ faster, and a policy trained in the world model post-trained by KeyTree succeeds in 65.0% of real-robot trials, against 40.0% for the same policy trained in the pretrained world model on the same tasks.",
+          "authors": [
+            "Wenqi Jia",
+            "Sian Jin",
+            "Sheng Di",
+            "Miao Yin"
+          ],
+          "url": "https://arxiv.org/abs/2612.19717",
+          "published": "2026-12-12T07:03:21Z",
+          "topics": [
+            "具身智能",
+            "世界模型"
+          ],
+          "sources": [
+            "arXiv"
+          ],
+          "discovery_dates": [],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.19717v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 86,
+            "priority_topics": [],
+            "title_zh": "KeyTree 让交互式机器人世界模型的强化学习共享视频前缀",
+            "abstract_zh": "交互式世界模型可以在没有真机交互时训练策略，但物理一致性影响策略表现。强化学习后训练代价高，多数画面又缺少能区分轨迹的信号。KeyTree 把多次模拟组织成前缀树，共同历史只生成一次，在可能出现不同物理结果处展开分支。生成时共享键值缓存，训练时共享前缀计算并汇总梯度。两条短探测轨迹帮助判断是否值得分叉，噪声预测头寻找影响奖励的区域。在 10 亿参数的 DROID 模型上，保持帧数和评分步数一致时，相对普通 GRPO 每次更新最高加速 9 倍。在两种世界模型中训练同一类策略，真机成功率从 40% 提高到 65%。",
+            "reason": "它说明多条自回归视频怎样共用历史，也解释了为什么推理缓存无法直接拿去反向传播。速度数字对应强化学习更新。",
+            "introduction_zh": "如果同一条机械臂轨迹模拟多次，靠近物体前的画面往往几乎相同。重复生成和训练这段历史会浪费算力。但若等到抓取动作结束才分叉，各条视频的物理结果可能已经确定，强化学习失去了可比较的差异。作者把这个矛盾拆成何时分开、在哪里改变噪声两个问题，并让同一棵树服务于生成和参数更新，尽量减少共同历史在显存和计算上的重复。",
+            "method_takeaway": "先让两条短轨迹试走一个视频块，只有奖励拉开差距时才保留分叉，其余轨迹继续共用历史。",
+            "framework_zh": "以夹爪接近积木为例，系统把已经生成的视频块各保存一次，分支只记录自己会读取哪些块。到候选分叉点时先让两个子分支各去噪一个块。如果得到的奖励足够不同，两条探测就直接成为后续分支。若结果过于相似，丢弃一条，另一条接着充当主干，已算出的画面仍可复用。\n\n同样的随机扰动加在空白桌面和接触位置上，影响可能完全不同。作者在离线试验中把画面分成 3×4 的网格，分别测试各区域的扰动会让奖励变化多少。用这些信号训练一个小预测头，帮助后续采样把噪声集中到更敏感的位置。\n\n生成时可以共用历史键值，但当时的缓存没有训练所需的计算图，权重更新后也会过时。因此训练保留视频潜变量，按当前参数重算共享节点。多条分支对同一节点的梯度先求和，再沿主干回传一次。共享既减少了重复存储，也减少了重复前向与反向计算。",
+            "pipeline": "历史视频块 → 试探分叉与局部扰动 → 共享缓存生成 → 汇总梯度更新",
+            "results": "§5.2 的 10% 设置中，历史构建从 320 次降至 34 次，完整更新加速 6 倍。表 8 在 Piper 上每个任务 20 次，三个任务的平均成功率为基础策略 33.3%、在预训练模型内强化学习 40.0%、在 KeyTree 后训练模型内强化学习 65.0%。",
+            "limitations": "作者使用二维掩码评价接触与物体变化，深度错误可能漏检。噪声头需要离线试验产生标签。三项桌面任务的成功率不能直接外推到任意机械臂任务。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "自回归世界模型的后训练成本"
+              },
+              {
+                "section": "S3.SS2",
+                "claim": "按块共享历史缓存"
+              },
+              {
+                "section": "S3.SS3",
+                "claim": "重算前缀并汇总梯度"
+              },
+              {
+                "section": "S4.SS1",
+                "claim": "试探和保留分支的条件"
+              },
+              {
+                "section": "S4.SS2",
+                "claim": "学习奖励敏感区域"
+              },
+              {
+                "section": "S5.SS2",
+                "claim": "单次更新分解"
+              },
+              {
+                "section": "S5.SS7",
+                "claim": "策略对比"
+              },
+              {
+                "section": "S7",
+                "claim": "表 8 与二维奖励局限"
+              }
+            ],
+            "fulltext_hash": "b6f020ff38cf4ceab8534821de5aa646c031ca4400ab25f970cc7d36ae950eb5",
+            "analysed_at": "2026-12-15T03:54:58.976Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 86,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "自回归世界模型的后训练成本",
+              "url": "https://arxiv.org/html/2612.19717v1#S1"
+            },
+            {
+              "section": "S3.SS2",
+              "claim": "按块共享历史缓存",
+              "url": "https://arxiv.org/html/2612.19717v1#S3.SS2"
+            },
+            {
+              "section": "S3.SS3",
+              "claim": "重算前缀并汇总梯度",
+              "url": "https://arxiv.org/html/2612.19717v1#S3.SS3"
+            },
+            {
+              "section": "S4.SS1",
+              "claim": "试探和保留分支的条件",
+              "url": "https://arxiv.org/html/2612.19717v1#S4.SS1"
+            },
+            {
+              "section": "S4.SS2",
+              "claim": "学习奖励敏感区域",
+              "url": "https://arxiv.org/html/2612.19717v1#S4.SS2"
+            },
+            {
+              "section": "S5.SS2",
+              "claim": "单次更新分解",
+              "url": "https://arxiv.org/html/2612.19717v1#S5.SS2"
+            },
+            {
+              "section": "S5.SS7",
+              "claim": "策略对比",
+              "url": "https://arxiv.org/html/2612.19717v1#S5.SS7"
+            },
+            {
+              "section": "S7",
+              "claim": "表 8 与二维奖励局限",
+              "url": "https://arxiv.org/html/2612.19717v1#S7"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S1.F1",
+              "caption": "Figure 1. Robot world model pipeline: (a) RL post-training, which KeyTree accelerates; (b) policy training in the world model; (c) real-robot evaluation. Fire: trained; ice: frozen.Three panels, each a closed loop. In the first, a world model generates video, a rewarder scores the video, and its physical reward updates the world model. In the second, a policy model sends actions to the physics-aware world model and receives generated video. In the third, the policy model sends actions to a real robot and receives real video.",
+              "url": "https://arxiv.org/html/2612.19717v1/background_loop.png",
+              "source_url": "https://arxiv.org/html/2612.19717v1#S1.F1"
+            },
+            {
+              "id": "S1.F2",
+              "caption": "Figure 2. Overview of KeyTree. (a) Rollout tree: the world model forks a shared prefix twice, into two branches and four leaves; red outlines mark where siblings differ. (b) Physics-aware tree runtime: rollout keeps each committed chunk as one block that the leaves refer to and rebases positions on read; latent replay hands the scored steps to training, which runs one forward and backward pass per node. (c) Branching policies: a speculative fork keeps a branch only if its two probes differ, and a noise head predicts from the clean frame cells where noise spreads the leaf rewards most and adds noise only there.",
+              "url": "https://arxiv.org/html/2612.19717v1/intro_overview.png",
+              "source_url": "https://arxiv.org/html/2612.19717v1#S1.F2"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.18685",
+          "arxiv_id": "2612.18685",
+          "doi": "",
+          "title": "Mosaic4D: Ray-Anchored 4D Mesh Generation",
+          "abstract": "Generating high-quality 4D meshes from video, a key step toward building dynamic virtual worlds, requires a precise correspondence between each frame's image evidence and the generated geometry. Existing 4D generators generate the whole sequence in one canonical box, which costs resolution and quality under large translations and deformations. We introduce Mosaic4D, which generates every frame in its own tight box anchored on the frame's camera rays and solves for the placement of all boxes jointly, so the geometry always projects exactly onto its pixels while the frames exchange information implicitly in latent space. By design, this per-frame conditioning avoids inconsistent feature aggregation, remains valid under deformation, and enables single-image, multi-view and dynamic generation in one unified architecture. We further propose a novel box token from which the model resolves each frame's relative scale, which moves the box along its rays and recovers the object's relative depth; at test time, a ray-anchored box optimization places a tight box around the object. Mosaic4D generates high-quality 4D meshes and sets the state of the art on ActionBench and on our new, more challenging Mosaic4DBench with large deformations. Anchored in the input camera, Mosaic4D also generates 4D scenes by decomposing a single video into its static part and moving objects.",
+          "authors": [
+            "Robin Borth",
+            "Matthias Nießner"
+          ],
+          "url": "https://arxiv.org/abs/2612.18685",
+          "published": "2026-12-11T15:24:53Z",
+          "topics": [
+            "3D 重建"
+          ],
+          "sources": [
+            "Hugging Face"
+          ],
+          "discovery_dates": [
+            "2026-12-14"
+          ],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.18685v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 85,
+            "priority_topics": [],
+            "title_zh": "Mosaic4D 让每帧网格沿相机射线定位，重建动态场景",
+            "abstract_zh": "从视频生成高质量动态网格，需要让每帧几何与图像证据准确对应。整个序列共用一个标准包围盒时，大幅移动和变形会降低可用分辨率。Mosaic4D 为每帧生成一个贴近物体、沿相机射线定位的盒子，联合求解所有盒子的位置，并在潜变量空间交换信息。模型用一个专门的盒子词元估计各帧相对尺度，沿射线调整位置并恢复相对深度。推理阶段进一步优化盒子范围。该设计支持单图、多视角和动态生成。作者在 ActionBench 与大形变的 Mosaic4DBench 上报告领先结果，并将单视频拆成静态背景和移动物体生成四维场景。",
+            "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。表 3 把逐帧裁剪和尺度恢复分开比较。只做裁剪可能令时间对齐更差，射线和尺度如何配合才是重点。",
+            "introduction_zh": "一只小狗从画面左边跑到右边。如果让一个固定三维盒子容纳它的整段轨迹，大部分网格都用来表示空地，真正描述耳朵和爪子的格子就变少了。改成每帧都把狗裁到最大，又会丢掉它在场景里的相对距离和位置。作者让各帧拥有自己的紧凑空间，同时把空间固定在对应像素延伸出去的射线上，再从多帧证据里推断物体沿射线应该放在多远的位置。",
+            "method_takeaway": "每帧用贴近物体的盒子保留几何细节，再沿相机射线联合调整这些盒子的尺度和深度，让局部网格重新落回同一场景。",
+            "framework_zh": "从单帧看，只知道物体投影有多大，往往分不清它是小而近，还是大而远。Mosaic4D 将每帧的生成空间绑定到裁剪区域对应的相机射线上。只要按投影关系沿射线调整深度和范围，网格位置仍能读到原来对应的像素。\n\n模型在每帧的体素特征之外，增加一个专门描述盒子的向量。生成器让各帧一起去噪，体素读取本帧图像信息，跨帧注意力帮助推断哪些形状在别的视角里出现过。盒子向量预测相对尺度，以及深度范围还需要放宽或缩紧多少。推理时再根据这个预测修正范围，避免把伸向纵深的物体截掉。\n\n若后续需要各帧具有相同的顶点连接关系，可以沿相机射线将二维跟踪点落到各帧网格上，得到三维对应，再共同调整源网格。处理多物体场景时，系统分别重建运动物体和静态部分。由于各物体已经落在输入相机的坐标中，可以重新组合到一起。",
+            "pipeline": "视频与物体区域 → 沿射线建立逐帧空间 → 联合估计尺度和形状 → 组合动态网格",
+            "results": "表 3 在 Mosaic4DBench 环绕视角上，整段共用盒子的 CD-4D 为 0.246，逐帧射线盒使用默认尺度时为 0.416，加上尺度预测后降至 0.150。大平移子集从共享盒子的 0.586 降至 0.309。该距离越小越好。",
+            "limitations": "真实视频依赖掩码、焦距估计和遮挡补全。物体背面缺少跟踪点时，固定拓扑拟合可能失败，也无法表示真实的分裂或合并。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "视频证据与动态几何的矛盾"
+              },
+              {
+                "section": "S3.SS2",
+                "claim": "逐帧射线盒"
+              },
+              {
+                "section": "S3.SS2.SSS0.Px2",
+                "claim": "测试时调整深度覆盖"
+              },
+              {
+                "section": "S3.SS3",
+                "claim": "盒子词元与共同去噪"
+              },
+              {
+                "section": "S3.SS4",
+                "claim": "固定拓扑拟合"
+              },
+              {
+                "section": "S3.SS5",
+                "claim": "动态场景合成"
+              },
+              {
+                "section": "S4.SS1",
+                "claim": "表 3 尺度消融"
+              },
+              {
+                "section": "S5.SS0.SSS0.Px1",
+                "claim": "遮挡及拓扑限制"
+              }
+            ],
+            "fulltext_hash": "6b4e7fa04d8f5762c61a75153e4b4fb226ab0f35572d0a6c67b117380dcfa515",
+            "analysed_at": "2026-12-15T03:54:58.978Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 85,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "视频证据与动态几何的矛盾",
+              "url": "https://arxiv.org/html/2612.18685v1#S1"
+            },
+            {
+              "section": "S3.SS2",
+              "claim": "逐帧射线盒",
+              "url": "https://arxiv.org/html/2612.18685v1#S3.SS2"
+            },
+            {
+              "section": "S3.SS2.SSS0.Px2",
+              "claim": "测试时调整深度覆盖",
+              "url": "https://arxiv.org/html/2612.18685v1#S3.SS2.SSS0.Px2"
+            },
+            {
+              "section": "S3.SS3",
+              "claim": "盒子词元与共同去噪",
+              "url": "https://arxiv.org/html/2612.18685v1#S3.SS3"
+            },
+            {
+              "section": "S3.SS4",
+              "claim": "固定拓扑拟合",
+              "url": "https://arxiv.org/html/2612.18685v1#S3.SS4"
+            },
+            {
+              "section": "S3.SS5",
+              "claim": "动态场景合成",
+              "url": "https://arxiv.org/html/2612.18685v1#S3.SS5"
+            },
+            {
+              "section": "S4.SS1",
+              "claim": "表 3 尺度消融",
+              "url": "https://arxiv.org/html/2612.18685v1#S4.SS1"
+            },
+            {
+              "section": "S5.SS0.SSS0.Px1",
+              "claim": "遮挡及拓扑限制",
+              "url": "https://arxiv.org/html/2612.18685v1#S5.SS0.SSS0.Px1"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S2.F2",
+              "caption": "Figure 2: Method overview. Top: 4D scene generation. Moving objects are segmented and their occluded parts completed, a 3D scene generator reconstructs the static background, Mosaic4D generates the objects one by one, and a scale alignment places them in the scene. Bottom: Mosaic4D. Each frame’s DINOv3 features ft=Φ⁡(It)f_{t}=\\Phi(I_{t}) are anchored along its camera rays in its own box. First, we perform ray-anchored box optimization (Stage 0): a shared structure transformer jointly denoises the latents and box tokens 𝐛t\\mathbf{b}_{t} of all frames, the box tokens predict the pad ptp_{t}, relative scale sts_{t} and depth dtd_{t}, and the box is optimized for KK iterations. Then we jointly generate the sparse structure, shape and texture (Stages 1–3), and finally the meshes can be fitted to a single topology (Stage 4).",
+              "url": "https://arxiv.org/html/2612.18685v1/pptx_v17_c.png",
+              "source_url": "https://arxiv.org/html/2612.18685v1#S2.F2"
+            },
+            {
+              "id": "A1.T1",
+              "caption": "Table S1: Image conditioning and joint attention. Four structure generators with the same transformer architecture, training data and schedule (1010k steps), which differ only in how the image features enter the voxels (cross-attention to all image tokens, as in TRELLIS.2, or ray-anchored projection, as in Mosaic4D) and in whether the frames are generated per frame or jointly (Sec. A.3). The last row is the design of Mosaic4D; the final model is in Tab. 1.",
+              "url": "https://arxiv.org/html/2612.18685v1#A1.T1",
+              "source_url": "https://arxiv.org/html/2612.18685v1#A1.T1"
+            }
+          ]
+        },
+        {
+          "key": "arxiv:2612.19612",
+          "arxiv_id": "2612.19612",
+          "doi": "",
+          "title": "Learning Where to Look: Privileged Observation-Goal Distillation for Active VLA Manipulation",
+          "abstract": "Existing vision-language-action (VLA) policies primarily rely on passive visual observations, which may lack the evidence required for manipulation when targets are occluded or outside the field of view. We propose Privileged Observation-Goal Distillation (POGD), a framework that equips pretrained VLA policies with active wrist-camera viewpoint adjustment. During training, a teacher uses privileged RGB-D and geometric information to predict observation goals, while a student learns to infer these goals from wrist images, proprioception, and motion history through demonstration supervision and goal-level distillation. The student learns where to look rather than imitating teacher actions: predicted goals guide short-horizon viewpoint adjustments, while a separate manipulation branch learns task execution from demonstrations. By transferring privileged perception into deployable active observation, POGD acquires task-relevant visual evidence in a closed loop before manipulation, without additional cameras or privileged inputs at deployment. Across four RoboTwin scenarios, POGD improves average task success from 24.50% to 42.25% over fine-tuned π0.5. Controlled experiments show that privileged information improves goal prediction and task performance beyond non-privileged teacher supervision. Real-world experiments further validate the framework in deep-container retrieval and out-of-view grasping.",
+          "authors": [
+            "Jingzhou You",
+            "Cong Wan",
+            "Renbin Zhu",
+            "SongLin Dong",
+            "Zeyu Guo",
+            "Zeyang Zhao",
+            "Zhiheng Ma",
+            "Xinyuan Chang",
+            "Lin Peng",
+            "Jizhou Han",
+            "Qiang Wang",
+            "Chenfei Xu",
+            "Yihong Gong"
+          ],
+          "url": "https://arxiv.org/abs/2612.19612",
+          "published": "2026-12-12T03:51:06Z",
+          "topics": [
+            "多模态",
+            "具身智能"
+          ],
+          "sources": [
+            "arXiv"
+          ],
+          "discovery_dates": [],
+          "from_cache": false,
+          "fulltext_url": "https://arxiv.org/html/2612.19612v1",
+          "fulltext_format": "html",
+          "analysis": {
+            "decision": "include",
+            "score": 83,
+            "priority_topics": [],
+            "title_zh": "POGD 让机器人先学会把腕部相机移到能看清目标的位置",
+            "abstract_zh": "目标在遮挡后或视野外时，被动获取图像的视觉语言动作策略可能缺少操作所需的信息。POGD 在训练中让教师利用额外的彩色深度图和几何信息预测观察目标，学生则根据腕部图像、本体状态和运动历史，通过示范与目标蒸馏学习这些目标。学生按照预测的目标短距离调节视角，独立操作分支再根据示范学习任务。部署时不需要额外相机或特权信息。四个 RoboTwin 场景的平均成功率由微调版 π0.5 的 24.50% 提升至 42.25%。对照实验显示额外空间信息有助于预测和执行，实机实验验证了深容器取物与视野外抓取。",
+            "reason": "论文把看清目标和成功抓取分开统计，能定位主动观察到底帮到了哪一步。该任务控制真实机械臂上的传感器，属于具身操作。 请对照原文图 2 查看训练和部署的输入差异。",
+            "introduction_zh": "站在深箱外侧，手腕相机可能只拍到箱壁。直接要求模型预测抓取姿势，会迫使它在缺少目标信息时猜测。如何让机器人知道该把相机移到哪里，又能在部署时只依靠腕部现有的传感器？作者在训练期给教师一个更完整的视野，把适合观察的相机位姿作为可传递的知识。学生从自己有限的视野中预测这个目标，移动一小步后再看一次，最后把操作留给专门的策略。",
+            "method_takeaway": "让有额外深度信息的教师示范观察目标，学生每次只朝预测的观察位姿移动一小步，连续两次确认到位才开始抓取。",
+            "framework_zh": "训练时，教师能读取头部相机的彩色图、深度和标定信息，利用它们把图像位置还原到三维空间。物体和腕部相机各自的姿态也会提供给教师。教师据此预测从当前位置到合适观察点还差多少平移和旋转。\n\n学生只能看到部署时能得到的信息。结合腕部画面、自身状态、指令和运动历史，它先预测六维位姿差，再以这个目标为条件输出下一小段移动。示范提供短程动作标签，教师提供目标层面的指导。这样，即便手腕起点略有变化，学生仍然有机会根据新画面修正方向。\n\n以深箱取物为例，腕部先越过箱沿，拍到新画面后重新估计还需要向前或向下多少。当预测平移差不超过 3.5 厘米、旋转差不超过 0.15 弧度，且连续两个周期满足条件，系统就切到 π0.5 操作分支。此后根据更新的腕部画面分段执行抓取，不再返回主动观察阶段。",
+            "pipeline": "腕部图像与状态 → 预测观察目标 → 闭环调节视角 → 操作策略接管",
+            "results": "在 RoboTwin 四个场景中，平均成功率提高 17.75 个百分点。柜中取物从 54% 升至 86%，深容器取物从 20% 升至 44%。实机视野外角落抓取从 27.5% 升至 50%，两者都使用了真机示范做适配。",
+            "limitations": "附录 8.4 显示，失败案例中 82.68% 在已稳定观察后仍操作失败。观察误差阈值无法直接保证抓取成功，且操作阶段不能主动切回观察。",
+            "evidence": [
+              {
+                "section": "S1",
+                "claim": "目标可触及但视觉证据不足"
+              },
+              {
+                "section": "S3.SS3",
+                "claim": "六维目标与短程动作"
+              },
+              {
+                "section": "S3.SS4",
+                "claim": "仅训练时使用的几何信息"
+              },
+              {
+                "section": "S3.SS7",
+                "claim": "单向切换阈值和推理输入"
+              },
+              {
+                "section": "S4.SS2",
+                "claim": "仿真分场景结果"
+              },
+              {
+                "section": "S4.SS3",
+                "claim": "实机适配与结果"
+              },
+              {
+                "section": "S8.SS4",
+                "claim": "失败阶段分析"
+              }
+            ],
+            "fulltext_hash": "3fc77c67f3cc1f6b522b60d25e4fec477ffc38805d79c63c60de481ceae0e33e",
+            "analysed_at": "2026-12-15T03:36:01.612Z"
+          },
+          "preference_bonus": 0,
+          "ranking_score": 83,
+          "evidence": [
+            {
+              "section": "S1",
+              "claim": "目标可触及但视觉证据不足",
+              "url": "https://arxiv.org/html/2612.19612v1#S1"
+            },
+            {
+              "section": "S3.SS3",
+              "claim": "六维目标与短程动作",
+              "url": "https://arxiv.org/html/2612.19612v1#S3.SS3"
+            },
+            {
+              "section": "S3.SS4",
+              "claim": "仅训练时使用的几何信息",
+              "url": "https://arxiv.org/html/2612.19612v1#S3.SS4"
+            },
+            {
+              "section": "S3.SS7",
+              "claim": "单向切换阈值和推理输入",
+              "url": "https://arxiv.org/html/2612.19612v1#S3.SS7"
+            },
+            {
+              "section": "S4.SS2",
+              "claim": "仿真分场景结果",
+              "url": "https://arxiv.org/html/2612.19612v1#S4.SS2"
+            },
+            {
+              "section": "S4.SS3",
+              "claim": "实机适配与结果",
+              "url": "https://arxiv.org/html/2612.19612v1#S4.SS3"
+            },
+            {
+              "section": "S8.SS4",
+              "claim": "失败阶段分析",
+              "url": "https://arxiv.org/html/2612.19612v1#S8.SS4"
+            }
+          ],
+          "figures": [
+            {
+              "id": "S1.F1",
+              "caption": "Figure 1: Motivation and overview of POGD. General-purpose VLA policies rely primarily on passive observations and may fail when targets are occluded or outside the initial field of view, while some active-vision approaches require additional sensing hardware. POGD distills observation-goal predictions from a privileged teacher into a wrist-only student, enabling closed-loop viewpoint adjustment before manipulation without additional cameras or privileged inputs at deployment.",
+              "url": "https://arxiv.org/html/2612.19612v1/figure/result_01.png",
+              "source_url": "https://arxiv.org/html/2612.19612v1#S1.F1"
+            },
+            {
+              "id": "S3.F2",
+              "caption": "Figure 2: Overview of the POGD framework. During training, a privileged RGB-D teacher predicts observation goals using head-camera observations and geometric information, providing goal-level supervision to the wrist-only student. The student predicts observation goals and short-horizon viewpoint adjustments from wrist observations and motion history, while a separate π0.5\\pi_{0.5} action expert handles manipulation. At deployment, the teacher is removed, and the robot transitions from active observation (LOOK) to manipulation (TASK) based on the predicted observation-goal residual.",
+              "url": "https://arxiv.org/html/2612.19612v1/figure/figure2_01_01.png",
+              "source_url": "https://arxiv.org/html/2612.19612v1#S3.F2"
+            }
+          ]
+        }
+      ],
+      "screening": [
+        {
+          "key": "arxiv:2612.19612",
+          "title": "Learning Where to Look: Privileged Observation-Goal Distillation for Active VLA Manipulation",
+          "decision": "include",
+          "reason": "论文把看清目标和成功抓取分开统计，能定位主动观察到底帮到了哪一步。该任务控制真实机械臂上的传感器，属于具身操作。 请对照原文图 2 查看训练和部署的输入差异。"
+        },
+        {
+          "key": "arxiv:2612.15909",
+          "title": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+          "decision": "include",
+          "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。重点看如何让两段运镜的先后顺序直接影响注意力，以及这种设计在三倍训练长度下的表现。"
+        },
+        {
+          "key": "arxiv:2612.19683",
+          "title": "CapKV: Caption-Indexed Sparse Visual KV Memory for Streaming Video Understanding",
+          "decision": "include",
+          "reason": "从视频理解角度看清稀疏缓存的两个空间。检索比较内容，真正读缓存时仍保留原来的时间与空间坐标。"
+        },
+        {
+          "key": "arxiv:2612.19425",
+          "title": "Floating-Base Distillation: Accelerating RL Skill Training over Humanoid Whole-Body Controllers",
+          "decision": "exclude",
+          "reason": "研究人形机器人技能训练的仿真效率，本期优先选取直接验证接触重定向与动作跟随的论文。"
+        },
+        {
+          "key": "arxiv:2612.19342",
+          "title": "3D Value Maps from Human Demonstrations for Learning Scene-Aware Humanoid Locomotion",
+          "decision": "exclude",
+          "reason": "场景价值图有启发，但主要是初步仿真和评估计划，验证范围有限。"
+        },
+        {
+          "key": "arxiv:2612.18985",
+          "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+          "decision": "include",
+          "reason": "同一张首帧配合停住、反向和正常三种指令，可以直接检查动作控制是否真的改变视频。下游实验也给出了合成数据比例的代价。"
+        },
+        {
+          "key": "arxiv:2612.19566",
+          "title": "MERA: Learning to Remember and Respond in Streaming Video",
+          "decision": "exclude",
+          "reason": "重在主动问答的触发门和响应时机。本期视觉记忆方向优先保留有缓存坐标及显存拆解的 CapKV。"
+        },
+        {
+          "key": "arxiv:2612.18819",
+          "title": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+          "decision": "include",
+          "reason": "运动控制的目标直接落在手与身体的关系上。表 III 把碰到哪里和何时接近分开测量，能发现整体姿态误差掩盖的问题。 网页版缺图，可在原文 PDF 图 2 查看从视频到真机的流程。"
+        },
+        {
+          "key": "arxiv:2612.18778",
+          "title": "Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting",
+          "decision": "exclude",
+          "reason": "重点是负载耦合下的全身动力学优化，与本期视频记忆及生成的关联较弱。"
+        },
+        {
+          "key": "arxiv:2612.12697",
+          "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+          "decision": "include",
+          "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。优先阅读图 3 和表 10。作者把实时角色替换中的两个问题分开解决，动作从当前输入读取，外观从已生成画面的较低噪声缓存读取。"
+        },
+        {
+          "key": "arxiv:2612.15490",
+          "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
+          "decision": "exclude",
+          "reason": "流式监测和通知延迟属于视频交互，未直接解决视频合成和运动控制问题。"
+        },
+        {
+          "key": "arxiv:2612.19475",
+          "title": "Bri4Dge: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering",
+          "decision": "exclude",
+          "reason": "用可编辑四维点作机器人任务计划，属值得跟踪的仿真工作。本期优先展示有指令干预和下游对照的机器人视频模型。"
+        },
+        {
+          "key": "arxiv:2612.19032",
+          "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+          "decision": "exclude",
+          "reason": "视频预训练迁移到机器人策略与本期选题有交集，有限篇幅优先保留对照更直接的经验检索与后训练研究。"
+        },
+        {
+          "key": "arxiv:2612.15199",
+          "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+          "decision": "include",
+          "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。表 2 始终只给模型八段上下文，单独改变可检索经验的数量，便于判断提升来自更多候选还是输入变长。"
+        },
+        {
+          "key": "arxiv:2612.19717",
+          "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+          "decision": "include",
+          "reason": "它说明多条自回归视频怎样共用历史，也解释了为什么推理缓存无法直接拿去反向传播。速度数字对应强化学习更新。"
+        },
+        {
+          "key": "arxiv:2612.16349",
+          "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+          "decision": "include",
+          "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。适合与 KV 压缩对照阅读。作者保留未选区域的一部分信息，同时分别测量了注意力算子和整条生成流程的加速。"
+        },
+        {
+          "key": "arxiv:2612.18685",
+          "title": "Mosaic4D: Ray-Anchored 4D Mesh Generation",
+          "decision": "include",
+          "reason": "12 月 14 日 HF 榜单补漏，首发早于本期窗口。表 3 把逐帧裁剪和尺度恢复分开比较。只做裁剪可能令时间对齐更差，射线和尺度如何配合才是重点。"
+        },
+        {
+          "key": "arxiv:2612.18396",
+          "title": "$Σ$-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+          "decision": "exclude",
+          "reason": "HTML 与 PDF 均连接超时，无法独立核验方法及实验，暂不入选。"
+        },
+        {
+          "key": "arxiv:2612.19271",
+          "title": "TokCap: All-in-Tokens Real-Time World-Grounded Video Motion Capture",
+          "decision": "exclude",
+          "reason": "正文连接超时，未用摘要中的估算吞吐代替实验核对。"
+        }
+      ],
+      "digest_id": "b75115cc9eaf7fffbe1a"
+    },
+    {
+      "schema_version": 1,
       "report_date": "2026-12-10",
       "target_date": "2026-12-09",
       "window": {
@@ -57945,7 +59463,7 @@
         "submitted_at": "2026-09-21T01:31:20Z"
       }
     ],
-    "last_sync": "2026-12-15T01:20:32.973Z",
-    "revision": "1806f2ca80353039f38b"
+    "last_sync": "2026-12-15T03:00:46.371Z",
+    "revision": "bf057e68a7b8f9f773ca"
   }
 }
